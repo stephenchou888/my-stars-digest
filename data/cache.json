@@ -1,15 +1,15 @@
 {
   "genspark-ai/genoffice": {
-    "last_tag": "v0.13.886",
+    "last_tag": "v0.14.96",
     "desc_zh": "免费的开源 AI Office 套件：带有内置 AI 代理的文档、表格、幻灯片、PDF、Markdown 和 HTML 编辑器，以及“genoffice”CLI 和代理技能，以便 Claude Code、Codex 和 Cursor 可以在本地创建和编辑真正的 .docx/.xlsx/.pptx 文件。带上你自己的钥匙。 macOS、Windows 和 Linux。",
-    "summary_zh": "- **文档：** Word for Mac 的键盘快捷键和窗口菜单；右键菜单包含Word 所包含的内容；使用“编辑”>“链接”链接文件和图片；比较并组合下表；设计主题和风格集；标题崩溃；拼写错误的单词会出现红线；页眉和页脚像在 Word 中一样编辑，固定标尺和书写视图 , ; MathType 方程。\n- **工作表：**数字分隔符遵循系统区域；复制表保留其注释、图画、图表和表格； GROUPBY 和 PIVOTBY；对大型工作簿进行更快的自动筛选；评论线程保存后仍可保存。\n- **幻灯片：** 自动保存会在键入演讲者笔记时保存它们；更快的每操作编辑。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **幻灯片：** PowerPoint for Mac 的菜单栏、功能区选项卡、右键菜单和按键；真正的 SmartArt，带有“转换为 SmartArt”和“SmartArt 设计”选项卡；方程； PowerPoint 的 48 种过渡、动画效果、运动路径以及单词或字符变形； 3-D、树形图、旭日图、直方图、瀑布图、漏斗图、库存图、气泡图和曲面图；带斜角和 3D 旋转的图片格式和形状格式；表格单元格编辑；演示者视图、演示中的笔、荧光笔和橡皮擦、自定义演示；笔记和讲义大师； `.potx` 模板； AI 幻灯片遵循幻灯片样式和幻灯片大小。\n- **文档：**更快地输入大型文档；拼写和语法检查涉及页眉、页脚和文本框；撤消和重做命名他们的步骤；有自己面孔的书写视图； MathType 方程保持可编辑并保留其数字；更快的比较；保存后阅读位置保持不变。\n- **工作表：**分页符在分页预览中拖动；文本数字跟随会话的分隔符；高工作表上的网格线。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "robbietilton/Compositor": {
-    "last_tag": "v1.8.1",
+    "last_tag": "v1.8.2",
     "desc_zh": "适用于 Mac 的 Photoshop 替代品",
-    "summary_zh": "- 灯光模式优化：色阶、曲线和 Camera Raw 中的图形更亮，滑块末端更清晰，以及您可以看到的面板标题\n- 更清晰的 MCP 设置，文本大小一致\n- 当合成器移动或更新时，克劳德连接更可靠",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- 导出大型 16 位 PSD 文件时内存使用量较低（#344，谢谢\n- MCP：调整和过滤层现在在 get_project 中公开自己的参数，支持 set_ adjustment 中的部分更新，并在错误时命名无效字段 (#347)",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "guohuiyuan/go-music-dl": {
     "last_tag": "v1.1.8",
@@ -48,10 +48,10 @@
     "updated_at": "2026-10-09T02:22:53.722442+00:00"
   },
   "linshenkx/prompt-optimizer": {
-    "last_tag": "v2.17.2",
+    "last_tag": "v2.18.0",
     "desc_zh": "人工智能提示优化器，用于编写更好的提示并获得更好的人工智能结果。",
-    "summary_zh": "- 在桌面应用程序中的**模型连接 → 文本**下连接 ChatGPT。当您在 OpenAI 的登录页面上授予计划访问权限后，该应用程序会同步您的帐户可用的文本模型。在工作区中选择一个模型，或编辑连接的默认模型和参数。请求计入关联帐户的计划津贴。选择**管理使用情况**进行查看。\n- 在视频工作区中选择**复制**，然后选择本地剪辑或粘贴视频 URL。使用生成的提示作为您的创意简介，然后对其进行编辑或修改。在 **模型连接 → 功能默认值**下，选择接受视频输入的 **视频理解模型**。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **灵活的参考视频复制**：在分析之前修剪开始/结束片段，获取直接视频 URL，或在 **本机视频分析**（视频理解模型）和 **帧提取分析**（未配置本机视频模型时对视觉模型的关键帧进行采样）之间切换。\n- **更清晰的入门和快速卡片帮助**：新会话默认为 **用户提示优化** (`/#/basic/user`)，空输出卡和设置对话框显示可操作的工作流程指南，比较评估使用简单的产品术语而不是学术 ML 术语，每个“?”帮助模式都会打开一个可扫描的快速卡片，并具有一键式完整指南扩展功能。\n- **本机 Windows ARM64 桌面版本**：Windows 版本现在随“win-x64”一起提供“PromptOptimizer-<version>-win-arm64.exe”和“.zip”，共享统一的“latest.yml”源，以便“x64”和“arm64”安装都能收到匹配的应用内更新。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "amir1376/ab-download-manager": {
     "last_tag": "v1.11.4",
@@ -78,10 +78,10 @@
     "updated_at": "2026-11-13T00:45:41.150847+00:00"
   },
   "jgraph/drawio-desktop": {
-    "last_tag": "v32.7.4",
+    "last_tag": "v32.8.0",
     "desc_zh": "Draw.io 的官方电子版本",
-    "summary_zh": "- 使用电子44.11.3\n- 修复了从命令行导出 HTML 失败或挂在非常大的图表上的问题\n- 一旦 PNG 或 PDF 文件中嵌入的图表长于应用程序可以容纳的最长文本，就停止读取该图表，而不是先解压缩所有内容",
-    "updated_at": "2026-11-22T11:22:10.056605+00:00"
+    "summary_zh": "- 使用电子44.12.0\n- 发布新的 Fusion 界面：新安装从该界面开始，现有安装保留其界面并无需重新启动即可尝试，返回经典界面的方法位于 ... 菜单中\n- 在 macOS 菜单栏中显示编辑器的菜单 [jgraph/drawio-desktop#2551]",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "microsoft/graphrag": {
     "last_tag": "v3.3.0",
@@ -108,10 +108,10 @@
     "updated_at": "2026-10-09T02:22:53.722442+00:00"
   },
   "unslothai/unsloth": {
-    "last_tag": "v0.1.925-beta",
-    "desc_zh": "用于运行和训练法学硕士和扩散模型的本地 UI。支持 GGUF、MLX、Qwen3.8、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。",
-    "summary_zh": "- **微调 Inkling 2 Mini 的错误修复** + 其他错误，MXC 沙箱升级\n- **在 Unsloth Desktop 中微调 Inkling 2 Mini，速度提高 3 倍 + VRAM 减少 50%**。 [指南](https://unsloth.ai/docs/models/inkling-2-mini/finetuning-inkling-2-mini)\n- **更快的 Inkling 2 Mini 推理** 修复了不正确的最大上下文长度（推理速度加快 2-3 倍）",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "last_tag": "v0.1.929-beta",
+    "desc_zh": "用于运行和训练法学硕士和扩散模型的本地 UI。支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。",
+    "summary_zh": "- **运行 Qwen4-35B-A3B**：具有视觉 + 1M 上下文。 Unsloth 自动设置印迹以获得最佳性能。 [指南](https://unsloth.ai/docs/models/qwen4)\n- **Qwen4 修复** MLX 视觉支持 + Mac 修复、Windows 修复、训练修复、默认保留思维\n- **新引擎**：适用于 EXL3 型号的 ExLlamaV3 和适用于 GGUF 的 Strata",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "arc53/DocsGPT": {
     "last_tag": "1.2.0",
@@ -120,10 +120,10 @@
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
   },
   "lobehub/lobehub": {
-    "last_tag": "v2.3.6",
+    "last_tag": "v2.3.7",
     "desc_zh": "🤯 LobeHub - 您团队中的超级代理。将超级代理添加到您的团队已使用的聊天中。他们自己承担工作，并且每周都会变得更好。",
-    "summary_zh": "- **团队和联系人的代理共享** — 通过卡片共享代理，向联系人或知道链接的任何人打开其设备，并在自己的页面上阅读访客对话。 （＃23524，＃23495，＃23738，＃23472，＃23741）\n- **代理可以采取行动的渠道** - 代理通过一键卡请求连接器，列出并引导他们的线程，并将``变成真正的提及；人们可以搜索、静音和删除消息。 （＃23611，＃23699，＃23341，＃23288，＃23293，＃23602，＃23298）\n- **市场** — 技能、连接器和代理现在位于一个目录中，拥有 175 个官方 MCP 服务器、GitHub 技能导入和已安装技能的更新。 （#23509、#23702、#23409、#23453、#23563）",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **代理运行 API** — 开始异步运行，通过 SSE 跟踪其状态，然后取消、引导、应答干预或从您自己的代码发送工具结果。您可以将上下文添加到运行中并在运行中替换它，并为每个调用设置“reasoningEffort”、“toolChoice”或不同的模型。 （#23253、#24103、#24296、#24298、#24125）\n- **代理的云计算机** — 选择新代理在创建时运行的位置，包括云主机。云计算机在设备设置和选择器中拥有自己的标签，休眠的计算机会显示唤醒提示，而不是默默地失败。 （＃24150，＃24245，＃24289，＃24268，＃24325）\n- **主题中的 A2UI 卡片** — 客服人员可以使用交互式卡片进行答复，并可以通过 Webhook 和任务交付在回复之外张贴卡片。外部运行时使用“lh 卡渲染”渲染相同的卡。 （#23825、#23867、#23874）",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Dooy/chatgpt-web-midjourney-proxy": {
     "last_tag": "v2.26.9",
@@ -144,10 +144,10 @@
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
   },
   "SagerNet/sing-box": {
-    "last_tag": "v1.14.6",
+    "last_tag": "v1.14.7",
     "desc_zh": "通用代理平台",
     "summary_zh": "* 修复和改进",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "LorenEteval/Furious": {
     "last_tag": "0.8.2",
@@ -156,10 +156,10 @@
     "updated_at": "2026-10-09T02:22:53.722442+00:00"
   },
   "sub-store-org/Sub-Store": {
-    "last_tag": "2.44.35",
+    "last_tag": "2.44.39",
     "desc_zh": "QX、Loon、Surge、Stash、Egern 和 Shadowrocket 的高级订阅管理器！",
-    "summary_zh": "* feat: Loon VLESS、VMess 和 Trojan 新增 gRPC ([08b272c](https://github.com/sub-store-org/Sub-Store/commit/08b272c))",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "* feat: Loon XHTTP alpn 逻辑优化 ([838bf24](https://github.com/sub-store-org/Sub-Store/commit/838bf24))",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "1Panel-dev/1Panel": {
     "last_tag": "v2.5.1",
@@ -168,16 +168,16 @@
     "updated_at": "2026-11-13T00:45:41.150847+00:00"
   },
   "kenzok8/compile-package": {
-    "last_tag": "2026.11.29-22/48_arm_cortex-a9_vfpv3-d16",
+    "last_tag": "2026.12.04-14/43_aarch64_cortex-a76",
     "desc_zh": "small-package仓库，每日更新插件编译",
-    "summary_zh": "定时更新插件，推送发布 💤:\n\n[下载链接] (https://dllkids.xyz/packages/arm_cortex-a9_vfpv3-d16/)",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "定时更新插件，推送发布 💤:\n\n[下载链接] (https://dllkids.xyz/packages/aarch64_cortex-a76/)",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "jxxghp/MoviePilot": {
-    "last_tag": "v3.2.17",
+    "last_tag": "v3.3.0",
     "desc_zh": "NAS媒体库自动化管理工具",
-    "summary_zh": "- **媒体库观看状态**：支持为绑定的 Emby、Jellyfin、Plex 账号手动标记或取消已播放，完善按当前账号查询的真实未看集数，减少观看状态与媒体服务器不一致的问题。\n- **媒体服务器兼容**：恢复旧版 Emby 绑定用户的最近入库，补充不同播放版本对应的章节信息。\n- **音乐整理**：修复本地音乐整理后繁简信息不一致、年份或日期标签缺失的问题，并保留已有完整日期。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **多实例存储**：同类存储可配置多个独立实例；下载、整理、监控、刮削和工作流按选定账号执行，同时兼容原有配置与插件。\n- **个人 MCP API 密钥**：个人资料页可创建和管理专属密钥，并设置只读权限与访问范围；调用实时遵循用户权限，同时增加来源校验和限流。\n- **媒体服务器播放**：章节预览支持代理缩略图；个人绑定账号用于播放记录和媒体库访问，代理播放跨 302 跳转仍会传递浏览器标识，提升不同服务端的兼容性。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "invoke-ai/InvokeAI": {
     "last_tag": "v6.14.4",
@@ -192,22 +192,22 @@
     "updated_at": "2026-11-22T11:22:10.056605+00:00"
   },
   "langchain-ai/langchain": {
-    "last_tag": "langchain-core==1.8.5",
+    "last_tag": "langchain-core==1.9.0",
     "desc_zh": "代理工程平台。",
-    "summary_zh": "自 langchain-core==1.8.4 以来的变化\n\n版本（核心）：1.8.5 (42103)\n修复（核心）：在以后的流块上重用提供者消息 ID（42050）\n文档（核心）：澄清 v3 运行时警告行为 (42040)\n文档（核心）：阐明支持的流事件 API (42038)\nr",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "自 langchain-core==1.8.5 以来的变化\n\n版本（核心）：1.9.0 (42242)\nfeat(core)：默认给每个 `BaseMessage` 一个 id (42073)\nfeat(core)：为自动生成的默认值准备消息 ID (42069)\n修复（核心）：标准化更多内容块形状",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Significant-Gravitas/AutoGPT": {
-    "last_tag": "autogpt-platform-beta-v0.12.1",
-    "desc_zh": "AutoGPT 的愿景是为每个人提供易于使用和构建的人工智能。我们的使命是提供工具，以便您可以专注于重要的事情。",
-    "summary_zh": "- **从您登录的那一刻起就已连接。** 继续使用 Google 或继续使用 Microsoft 现在会在同一屏幕上连接您的电子邮件、文件和日历，因此 Otto 可以在第一次聊天时使用它们，无需额外的设置步骤。 (#16882)\n- **为 Otto 提供更多服务。** Otto 现在可以连接到 Attio 和 Neon。技能会以自己的名称和徽标显示每个服务，并识别您已连接的服务，而不是要求您再次连接它。 （#16950、#17265、#17340、#17333、#17347）\n- **与您保持联系的聊天。** 如果您在点击“发送”时连接断开，Otto 现在可以再次发送，而不会丢失您的消息。当 Otto 仍在完成答案时发送的消息会在与 Otto 聊天、构建器和内存中得到自己的回复。在另一个选项卡中打开的聊天会显示新回复，无需重新加载，按“停止”后，您的下一条消息将直接通过。 （＃17369，＃17249，＃17251，＃16504，＃17365，＃17292）",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "last_tag": "autogpt-platform-beta-v0.12.2",
+    "desc_zh": "AutoGPT 为您提供一支由 AI 专家组成的团队，负责研究、内容、销售和运营。使用具有您自己的基础设施和模型访问权限的托管平台或自托管平台。",
+    "summary_zh": "- **#16861** - 奥托通过固定的操作集驱动桌面浏览器（通过\n- **#17450** - 移动聊天操作、专家管理、日常通知、本机连接、设置和分析（通过\n- **#17641** - 选择从编辑器运行聊天的位置（通过",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "pionxzh/chatgpt-exporter": {
-    "last_tag": "userscript-v2.40.1",
+    "last_tag": "userscript-v2.40.3",
     "desc_zh": "导出并分享您的 ChatGPT 对话历史记录",
-    "summary_zh": "* 格式化官方导出中的写入块([0cf6b87](https://github.com/pionxzh/chatgpt-exporter/commit/0cf6b876619f38a05e5e0fa6d1cb4ed05b35827d))\n* 在所有对话中包含固定项目的聊天 ([#426](https://github.com/pionxzh/chatgpt-exporter/issues/426)) ([b1f70cf](https://github.com/pionxzh/chatgpt-exporter/commit/b1f70cf8544507330218ade7f799c16b024fc285))",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "* 嵌入使用文件服务指针的旧对话中的图像 ([#431](https://github.com/pionxzh/chatgpt-exporter/issues/431)) ([3cb8dbf](https://github.com/pionxzh/chatgpt-exporter/commit/3cb8dbf7ed8ec1ca48fb4c438f82a9ac9705000b))\n* 在交互式回复中显示图像轮播 ([#431](https://github.com/pionxzh/chatgpt-exporter/issues/431)) ([33b8e4e](https://github.com/pionxzh/chatgpt-exporter/commit/33b8e4e98c12dee4d7c3d2bc9e0abda49599311e))",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "zhayujie/CowAgent": {
     "last_tag": "2.3.0",
@@ -216,10 +216,10 @@
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
   },
   "emoacht/Monitorian": {
-    "last_tag": "4.16.15-Installer",
+    "last_tag": "4.16.16-Installer",
     "desc_zh": "轻松调节多台显示器亮度的 Windows 桌面工具",
-    "summary_zh": "- 探头暴露输出技术",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- 修改灰区监视器的扫描功能",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "enfein/mieru": {
     "last_tag": "v3.40.0",
@@ -252,28 +252,28 @@
     "updated_at": "2026-11-13T00:45:41.150847+00:00"
   },
   "v2rayA/v2rayA": {
-    "last_tag": "v2.5.16",
+    "last_tag": "v2.5.17",
     "desc_zh": "一个基于 Xray 的核心的 Web 客户端，在 Linux、Windows 和 macOS 上具有全局透明代理。",
-    "summary_zh": "* build(docker)：通过 https://github.com/v2rayA/v2rayA/pull/2124 在镜像中安装发行版的 Alpine 包\n* 壮举：在 https://github.com/v2rayA/v2rayA/pull/2058 中添加按订阅更新策略和恢复\n* 修复：通过 https://github.com/v2rayA/v2rayA/pull/2140 到达 Docker 内部环回的核心代理端口",
-    "updated_at": "2026-11-22T11:22:10.056605+00:00"
+    "summary_zh": "* 修复：在 https://github.com/v2rayA/v2rayA/pull/2145 中取消对开始/停止和页面退出的 HTTP 延迟检查\n* 修复（iptables）：在 https://github.com/v2rayA/v2rayA/pull/2147 中阐明旧版 nftables 的 DNS 重定向优先级\n* 修复：在 https://github.com/v2rayA/v2rayA/pull/2132 中丢弃过时的 GeoIP 缓存生成",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "mack-a/v2ray-agent": {
-    "last_tag": "v3.5.42",
+    "last_tag": "v3.5.44",
     "desc_zh": "Xray、Tuic、hysteria2、sing-box 八合一一键脚本",
-    "summary_zh": "- 修复 Hysteria2 端口跳跃链接和二维码，使用单一连接端口，并通过 mport 传递跳跃范围\n- Hysteria2 上下行带宽可分别填 0，订阅和二维码省略对应字段\n- 修复 sing-box 未设置默认出站时误用 SOCKS5 节点的问题，保留原有默认出站，无原有出站时回退直连",
-    "updated_at": "2026-11-23T08:42:14.759201+00:00"
+    "summary_zh": "- 添加落地机时可一并创建分流规则，编辑时同步更新所选规则的入站和账号\n- 修复 sing-box 合并配置后重复生成同一条分流规则的问题\n- 保存时自动清理残留锁，卸载时同时清除节点、规则、备份和临时文件",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "electerm/electerm": {
-    "last_tag": "v5.20.0",
+    "last_tag": "v6.0.6",
     "desc_zh": "免费开源终端/ssh/sftp/ftp/telnet/serialport/RDP/VNC/Spice客户端(Linux, Mac, Windows, Android, HarmonyOS, iOS)",
-    "summary_zh": "- **新的桌面更新程序。** 启动更新，Electterm 会自动从最快的可用镜像下载新版本。确认安装后，更新程序将关闭 Electterm，替换旧文件，然后重新打开应用程序 (#4812)\n- **使用多个关键字搜索书签。** 输入“prod web”以查找与两个单词匹配的书签。添加 `!backup` 以将备份条目排除在结果之外 (#4830)\n- **启动时恢复工作区。** 在“设置”中启用工作区恢复，以便在下次启动 Electterm 时重新打开布局和书签选项卡 (#4822)",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- 重新设计的 SFTP 浏览：记住最近的文件夹和选择，并以本地时间显示远程文件时间戳\n- SSH书签可以禁用远程监控（部分旧设备不支持）\n- 终端：当命令生成大量文本时暂停输出，切换每个会话的关键字突出显示，并从工具栏访问每个会话的输入设置",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "TDesktop-x64/tdesktop": {
-    "last_tag": "v1.2.13",
+    "last_tag": "v1.2.14",
     "desc_zh": "64Gram（非官方 Telegram 桌面）",
-    "summary_zh": "* **Windows:** 将 `%APPDATA%\\Telegram Desktop` 重命名为 `%APPDATA%\\64Gram`\n* **macOS:** 将 `~/Library/Application Support/Telegram Desktop` 重命名为 `~/Library/Application Support/64Gram`\n* **Linux：** 无需执行任何操作（数据路径已于 2022 年迁移回）。",
-    "updated_at": "2026-11-16T07:44:57.026792+00:00"
+    "summary_zh": "v1.2.14 (TDesktop v7.4.7)\r\n\r\n没有变更日志:)",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "jerrykuku/luci-theme-argon": {
     "last_tag": "v3.2.0",
@@ -294,16 +294,16 @@
     "updated_at": "2026-11-16T07:44:57.026792+00:00"
   },
   "FreeCAD/FreeCAD": {
-    "last_tag": "1.1.4",
+    "last_tag": "26.3",
     "desc_zh": "FreeCAD 的官方源代码，一个免费的开源多平台 3D 参数化建模器。",
-    "summary_zh": "* 在 #30899 中修复 coin 4.0.10 的 COIN3D_MICRO_VERSION 正则表达式（由 PR [#31571](https://github.com/FreeCAD/FreeCAD/pull/31571) 反向移植）\n* 核心：通过 #29628 提高 fps 标签的性能（由 PR [#31657](https://github.com/FreeCAD/FreeCAD/pull/31657) 反向移植）\n* Gui：在 #31559 中修复链接组子项的可见性图标（由 PR [#31684](https://github.com/FreeCAD/FreeCAD/pull/31684) 反向移植）",
-    "updated_at": "2026-10-09T02:22:53.722442+00:00"
+    "summary_zh": "- **核心**：可以同时编辑多个文档，每个文档都有自己的任务和撤消/重做堆栈，重新计算在后台运行并且是细粒度的，因此大型模型保持响应，并且表达式编辑器中的自动完成现在使用模糊匹配。\n- 用于体积、质量、密度、表面积、重心和惯性的新**质量属性**命令，具有材料感知结果。\n- **零件设计**：参数化特征去除、孔、点、路径和圆形图案上的修饰螺纹、垫、型腔、孔、旋转和凹槽的起始偏移、减材特征的常见操作以及创建新草图时的附件对话框。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "microsoft/vscode": {
-    "last_tag": "1.148.0",
+    "last_tag": "1.149.0",
     "desc_zh": "视觉工作室代码",
-    "summary_zh": "https://code.visualstudio.com/updates/v1_148",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "https://code.visualstudio.com/updates/v1_149",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "sandboxie-plus/Sandboxie": {
     "last_tag": "v1.19.1",
@@ -324,16 +324,16 @@
     "updated_at": "2026-10-26T05:51:29.899945+00:00"
   },
   "Loyalsoldier/v2ray-rules-dat": {
-    "last_tag": "202611292204",
+    "last_tag": "202612032204",
     "desc_zh": "🦄 🎃 👻 V2Ray 路由规则文件加强版，可代替 V2Ray 官方 geoip.dat 和 geosite.dat，适用于 V2Ray、Xray-core、mihomo(Clash-Meta)、hysteria、Trojan-Go 和 leaf。Enhanced edition of V2Ray rules dat files, applicable to V2Ray, Xray-core, mihomo(Clash-Meta), hysteria, Trojan-Go and leaf.",
     "summary_zh": "该版本未提供详细更新说明。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Openwrt-Passwall/openwrt-passwall": {
-    "last_tag": "26.11.23-1",
+    "last_tag": "26.12.1-1",
     "desc_zh": "暂无项目描述",
     "summary_zh": "* 请按照 [openwrt-passwall-build](https://github.com/moetayuko/openwrt-passwall-build) 仓库的说明，将其提供的软件源添加到设备中，然后直接使用包管理器安装。\n* 从 [SourceForge](https://sourceforge.net/projects/openwrt-passwall-build/files/) 下载预构建的软件包。\n* 将文件上传到您的设备，使用 Shell 命令进行安装。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "2dust/v2rayN": {
     "last_tag": "7.25.6",
@@ -342,22 +342,22 @@
     "updated_at": "2026-10-19T10:45:51.818977+00:00"
   },
   "DIYgod/RSSHub": {
-    "last_tag": "v2026.11.30-8798.ge5108a1",
+    "last_tag": "v2026.12.4-8815.g2f79f11",
     "desc_zh": "🧡 一切都是RSSible",
-    "summary_zh": "-ghcr.io/diygod/rsshub:e5108a139727a08ac8fdb45a349b824bbc104fa8\n- ghcr.io/diygod/rsshub:chromium-bundled-e5108a139727a08ac8fdb45a349b824bbc104fa8\n-diygod/rsshub:e5108a139727a08ac8fdb45a349b824bbc104fa8",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- 2f79f11 修复（route/wmpvp）：在提要中保留没有标签的新闻\n-ghcr.io/diygod/rsshub:2f79f11ed5436fb75dbb8b4b7c916d5954269f24\n- ghcr.io/diygod/rsshub:chromium-bundled-2f79f11ed5436fb75dbb8b4b7c916d5954269f24",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "rockbenben/ChatGPT-Shortcut": {
-    "last_tag": "v4.5.2",
+    "last_tag": "v4.5.3",
     "desc_zh": "Stop writing prompts from scratch — a searchable prompt library for ChatGPT, Claude, Gemini and Cursor · Русский 한국어 العربية हिन्दी ไทย ｜ 别再从头写提示词：现成的拿来就用，好用的收进自己的库",
-    "summary_zh": "**完整变更日志**：https://github.com/rockbenben/ChatGPT-Shortcut/compare/v4.5.1...v4.5.2",
-    "updated_at": "2026-11-09T07:43:43.601919+00:00"
+    "summary_zh": "- **复制前填写提示变量。** 单击提示中突出显示的“[占位符]”可跳转到其字段。预览会在您键入时更新，并且复制按钮包含您输入的值。这适用于提示对话框以及官方和社区提示页面。\n- **在较小的屏幕上浏览和过滤。** 主页和“我的空间”的布局焕然一新，为手机上的搜索和过滤提供了更多空间。通过键盘或触摸可以更轻松地使用搜索、过滤器和卡片操作。\n- **保持收藏夹同步。** 添加或删除收藏夹会更新主页卡及其顺序。当您滚动时，筛选结果会批量加载。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "qier222/YesPlayMusic": {
-    "last_tag": "v3.0.0",
-    "desc_zh": "一个更美观的桌面音乐播放器，用于本地文件、媒体服务器和插件。适用于 macOS、Windows 和 Linux。",
-    "summary_zh": "- **唱片架音乐库**：专辑像实体唱片一样排列在架子上，配合底部时间轴快速定位\n- **Coverflow**：复刻 iPod 和 iTunes 上的经典 Coverflow，翻阅专辑、歌手和歌曲\n- **本地音乐**：添加音乐文件夹即可播放，自动读取封面和歌词",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "last_tag": "v3.1.1",
+    "desc_zh": "您的所有音乐尽在一台精致的播放器中。适用于 macOS、Windows 和 Linux 的开源桌面音乐播放器 - 具有插件支持。",
+    "summary_zh": "- **Dock 封面**（macOS）：播放时 Dock 图标变成当前专辑封面，裁成和应用图标一致的圆角形状；暂停或没有封面时立刻恢复应用图标，可在设置里关闭\n- **8 种新语言**：应用和官网新增印尼语、意大利语、荷兰语、波兰语、葡萄牙语、泰语、土耳其语、越南语\n- **Windows ARM64**：Surface Pro X 等 Windows on ARM 设备现在有原生安装包和便携包，带独立的自动更新通道",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "ventoy/Ventoy": {
     "last_tag": "v1.1.18",
@@ -372,10 +372,10 @@
     "updated_at": "2026-10-12T07:04:03.739718+00:00"
   },
   "hypit-ai/hypit": {
-    "last_tag": "v0.3.5",
+    "last_tag": "v0.3.7",
     "desc_zh": "使用人工智能代理克隆任何病毒视频。不仅仅是一个脚本，而是整个工作流程：交换面孔、文字、幕后花絮，在一个命令中发送 100 个变体，并获得 1 亿次观看。",
-    "summary_zh": "添加 Noiz 文本转语音（`noiz-tts`、`<noiz:Tts/>`）和语音克隆（`noiz-voice-clone`、`<noiz:VoiceClone/>`）支持到 `@hypit/noiz-audio@0.1.1`、`@hypit/provider-hypihub@0.2.4`、`@hypit/video@0.2.4` 和`@hypit/hypit@0.3.5`。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "Hypit 0.3.7 在 Noiz Audio 包及其 SVML 参考中添加了 15 种内置 Noiz 声音。该目录包括英语、普通话和日语语音 ID、名称和风格。 [语音目录](https://github.com/hypit-ai/hypit/blob/v0.3.7/pa",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "HBAI-Ltd/Toonflow-app": {
     "last_tag": "v2.0.12",
@@ -390,16 +390,16 @@
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
   },
   "chatfire-AI/huobao-drama": {
-    "last_tag": "v4.0.11",
+    "last_tag": "v5.0.4",
     "desc_zh": "🎬 火宝短剧 - 基于AI的一站式短剧生成平台 《一句话生成完整短剧，从剧本到成片全自动化》  Huobao Drama - An AI-Powered End-to-End Short Drama Generator \"One Sentence to Complete Drama: Fully Automated from Script to Final Video\"",
-    "summary_zh": "- 安装包和自动更新源迁移到 `installer.firemux.site`。\n- 更新检查优先使用国内 CDN，保留 GitHub Releases 备用更新源。\n- 同步内置服务的版本检查地址。",
-    "updated_at": "2026-11-09T07:43:43.601919+00:00"
+    "summary_zh": "v5.0.4: 修复新增 Skill 使用纯数字（如 121212）、布尔词或日期作为目录名时因 YAML 隐式类型转换导致的元数据校验失败问题（frontmatter name 统一加引号转义）。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "yetone/magpie": {
-    "last_tag": "v0.1.5182",
+    "last_tag": "v0.1.5584",
     "desc_zh": "汇集您支付的每个计划 - Claude、ChatGPT、Copilot、GLM Coding Plan、Kimi Code 等 - 并在任何代理中使用它们：Claude Code、Codex、Claude Desktop……当一个计划用完时，下一个将接管。",
-    "summary_zh": "- 修复了无密钥恢复，以便保留 Bark 和 Telegram 服务器密钥。\n- 更新了 Kiro 提供程序以使用 opencode-kiro-auth 0.1.45。\n- 更新了贡献者卡开放图图像以使用没有阴影的石墨背景。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- 更新了 Kiro 和 Devin 移动器提供商，要求版本为 0.1.52。\n- **macOS（Apple Silicon）：** `magpie-darwin-arm64.dmg`\n- **macOS（英特尔）：** `magpie-darwin-amd64.dmg`",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "paulrosen/abcjs": {
     "last_tag": "v6.7.3",
@@ -408,10 +408,10 @@
     "updated_at": "2026-11-22T11:22:10.056605+00:00"
   },
   "NousResearch/hermes-agent": {
-    "last_tag": "v0.23.5",
+    "last_tag": "v0.23.6",
     "desc_zh": "与您共同成长的代理商",
-    "summary_zh": "- Microsoft Store 应用程序：通过商店更新。\n- 从安装程序安装的桌面应用程序（.exe / .dmg）：此版本中没有变化；它会随着下一个捆绑版本的更新而更新。\n- CLI：`hermes update`，或重新运行安装程序一行。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- 飞书/飞书、QQ Bot、钉钉和微信现在作为插件运行，而不是在核心中运行。使用它们的现有家庭会自动安装该插件；飞书默认安装并在配置前保持空闲状态。\n- 删除了 ByteRover 和 RetainDB 内存提供程序。\n- Microsoft Store 应用程序：通过商店更新。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Makememo/MemoAI": {
     "last_tag": "v1.8.11",
@@ -444,10 +444,10 @@
     "updated_at": "2026-10-19T10:45:51.818977+00:00"
   },
   "Hsiung-Shao/exile-appraiser": {
-    "last_tag": "v0.5.1",
+    "last_tag": "v0.6.0",
     "desc_zh": "ExileAppraiser / 流亡鑑價:Path of Exile 1/2 查價器,支援國際服與台服(繁中/英文客戶端)",
-    "summary_zh": "修正\n\n・**PoE1 命運卡「冒險犯難」查價失敗**:複製這張卡會顯示「無法解析物品文字」,現在可以正常查價。\n\n新增\n\n・**macOS 遊戲視窗偵測**:在 macOS 用 CrossOver 執行遊戲時偵測得到遊戲視窗。(感謝 cxloi 貢獻)\n  ⚠ 目前只能從原始碼執行,沒有 macOS 安裝檔,自動辨識也還不支援。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "新增\n\n・**物價追蹤**：懸浮選單可以釘選常看的通貨與物品，直接看 poe.ninja 價格與 7 天走勢。（感謝 cxloi 貢獻）\n  ・「全部」只列釘選的物品，預設顯示 5 列，列數可在設定調整，多的用滾輪捲動。\n  ・「物價」分頁可以瀏覽全部價格、依分類篩選、切換計價單位、點名稱貼進倉庫搜尋。\n・**設定 › 物價追蹤**：工具組新增一頁，可搜尋全部物品價格、管理釘選、調整單位與選單列數。（聯盟跟著全域設定）\n・**macOS 自動辨識**：褻瀆辨識與符文塑形在 macOS 也能使用。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "JustAResearcher/gpu-unlock-ada": {
     "last_tag": "v1.1.1",
@@ -462,22 +462,22 @@
     "updated_at": "2026-11-17T11:50:00.481580+00:00"
   },
   "Ebony-Vinyl/dsh-our-free-model": {
-    "last_tag": "v2.9.2",
+    "last_tag": "v2.9.3",
     "desc_zh": "在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的前沿模型——完全免费，不限量。 All you do is install this plugin in dsh: no login, no sign-up, no API key — the frontier models are just there, DeepSeek V4.1 Flash and Kimi K3 among them. Completely free, with no usage cap.",
-    "summary_zh": "- `eacAuthRootOf` / `rootOf` 本体 —— `status()`、`logout()`、`pool()` 仍在用，必须继续走 https\n- `src/eac-login.js` 的 `prepare()` —— 插件自己的通道，走 https 才有内嵌 CA 保障\n- `src/eac.js` 的内嵌 CA 与指纹校验",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- 统一插件和独立版的 EAC 登录路径，预登记、回调、轮询与状态查询使用同一挂载前缀。\n- 授权状态暂时无法核验时，客户端保留最近一次确认的状态和账号，并显示核验提示。\n- 网关只提交一次 GitHub 授权码。遇到确认限流时，浏览器显示等待时间和关联编号。换码结果不明时，可以从插件重新发起登录。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "LibreSpark/LibreTV": {
-    "last_tag": "v2.24.0",
+    "last_tag": "v2.24.1",
     "desc_zh": "一分钟搭建影视站，支持Docker等部署方式",
-    "summary_zh": "获取方式\n\nDocker（多架构 linux/amd64 / linux/arm64）\n\n```bash\ndocker pull docker.io/bestzwei/libretv:2.24.0\ndocker pull ghcr.io/librespark/libretv:2.24.0\n```\n\n两个 registry 的镜像内容一致（同一组 digest），`latest` 也指向本版本。\n\n免 Docker（下方附件，Node 18+）\n\n```bash\nsha256sum -c SHA2",
-    "updated_at": "2026-11-22T11:22:10.056605+00:00"
+    "summary_zh": "获取方式\n\nDocker（多架构 linux/amd64 / linux/arm64）\n\n```bash\ndocker pull docker.io/bestzwei/libretv:2.24.1\ndocker pull ghcr.io/librespark/libretv:2.24.1\n```\n\n两个 registry 的镜像内容一致（同一组 digest），`latest` 也指向本版本。\n\n免 Docker（下方附件，Node 18+）\n\n```bash\nsha256sum -c SHA2",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "nextai-translator/nextai-translator": {
-    "last_tag": "v0.6.55",
+    "last_tag": "v0.6.74",
     "desc_zh": "基于 ChatGPT API 的划词翻译浏览器插件和跨平台桌面端应用    -    Browser extension and cross-platform desktop application for translation based on ChatGPT API.",
-    "summary_zh": "- Windows OCR：当英语是第一 Windows 显示语言时识别中文（以及其他已安装的 OCR 语言）；以前只返回数字和拉丁单词，或者什么也没有返回（#1902，#1950，谢谢\n- Windows OCR：识别文本中每个中文/日文字符之间不再有空格 (#1950)",
-    "updated_at": "2026-11-09T07:43:43.601919+00:00"
+    "summary_zh": "- 设置标题（应用程序名称和选项卡）在 macOS 上再次显示，并且“保存”按钮不再位于翻译器页脚下方 (#1999)",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "zyx0814/dzzoffice": {
     "last_tag": "2.4.2",
@@ -498,10 +498,10 @@
     "updated_at": "2026-11-22T11:22:10.056605+00:00"
   },
   "agalwood/Motrix": {
-    "last_tag": "v2.4.8",
+    "last_tag": "v2.5.2",
     "desc_zh": "功能齐全的下载管理器。",
-    "summary_zh": "* 修复（synology）：通过 https://github.com/agalwood/Motrix/pull/2568 避免 DSM 目录身份中的birthtimeNs ctime 回退\n* 修复（最终确定）：在 https://github.com/agalwood/Motrix/pull/2570 中最终确定之前规范化符号链接的桌面 saveDir\n* 修复（引擎）：在 https://github.com/agalwood/Motrix/pull/2572 中触发无法访问的路由错误的自动 DNS 回退",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "* 修复（媒体）：在显示下载预览之前检查视频工具 https://github.com/agalwood/Motrix/pull/2594\n* 修复（引擎）：改进 Windows 探针恢复并通过 https://github.com/agalwood/Motrix/pull/2595 刷新过时的 aria2 DNS\n* 杂务（发布）：在 https://github.com/agalwood/Motrix/pull/2596 中准备 2.5.2",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "subhra74/xdm": {
     "last_tag": "9.0.12",
@@ -516,16 +516,16 @@
     "updated_at": "2026-11-09T07:43:43.601919+00:00"
   },
   "akitaonrails/ai-memory": {
-    "last_tag": "v3.6.5",
+    "last_tag": "v3.7.1",
     "desc_zh": "用于代理编码 CLI 的长期记忆解决方案，并促进不同代理供应商之间的切换",
-    "summary_zh": "校验和 (SHA256)\n````\nc76e65f379430ed44582712aa7da469ea2662a86d411f2cea475b5d712d07980 ai-memory-3.6.5-1.aarch64.rpm\n8b7d253b8b4884753e932e22f7d445e13ca5b91db59e308c46825539914583c7 ai-内存-3.6.5-1.x86_64.rpm\n0e443719b7c360080c7deb9c73a36154fbbe",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "校验和 (SHA256)\n````\n79a52f33a9a8327a95c5f00f197a7789d98296914575cc3893437a36b0d7568c ai-内存-3.7.1-1.aarch64.rpm\n5517af0ea61ac6258036742560bc7c3822ff3a4e342d71cec282eb6c0f3f704c ai内存-3.7.1-1.x86_64.rpm\nffd77cd2b35009c7a2f0d33fdd8df42e6dc3",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "HKUDS/DeepTutor": {
-    "last_tag": "v1.7.4",
+    "last_tag": "v1.7.5",
     "desc_zh": "DeepTutor：终身个性化辅导。 https://deeptutor.info/。",
-    "summary_zh": "- **macOS：** 下载适用于您的 Mac（Apple Silicon 或 Intel）的 v1.7.4 DMG，退出 DeepTutor，并在应用程序中替换旧应用程序。如果 macOS 阻止旧应用程序启动，请直接安装替换应用程序。\n- **Windows：** 退出 DeepTutor 并使用 v1.7.4 安装程序或便携式 ZIP。 Windows 安装程序和便携式应用程序使用相同的新运行时验证密钥。\n- 安装桌面应用程序本身以接收新的公钥。早期的桌面版本仍然信任已停用的密钥。在升级之前，请避免将核心更新导入到这些版本中。",
-    "updated_at": "2026-11-22T11:22:10.056605+00:00"
+    "summary_zh": "- **完整应用程序：** 停止 DeepTutor 并备份运行时主目录，然后运行 ​​`python -m pip install --upgrade \"deeptutor[full]==1.7.5\"`。保持相同的`DEEPTUTOR_HOME`；在重新启动之前使用“python -m pip check”和“deeptutor module list”进行验证。附加功能轮必须匹配“1.7.5”。\n- **旧版安装：**版本“1.6.15”及更早版本需要在安装模块化系列之前卸载旧的“deeptutor-cli”软件包。请按照 [v1.7.0](past_releases/ver1-7-0.md) 中的迁移步骤进行操作。\n- **源和 Docker：**源用户安装 `requirements/full.txt`，然后安装 `python -m pip install -e 。 --no-deps`，并在 Node.js 22 上使用 `npm ci --legacy-peer-deps` 刷新 `web/`。Docker 用户拉取 `ghcr.io/hkuds/deeptutor:1.7.5` 或 `:latest` 并使用现有数据卷重新创建容器。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Panniantong/Agent-Reach": {
     "last_tag": "v1.6.1",
@@ -534,16 +534,16 @@
     "updated_at": "2026-11-02T07:27:42.593992+00:00"
   },
   "The-Vibe-Company/quivr": {
-    "last_tag": "v2.10.1",
+    "last_tag": "v2.20.0",
     "desc_zh": "一个开源引擎，可将连续的内容流转化为搜索和监控。持久摄取、混合搜索、警报以及格式、模型和业务规则的插件。",
-    "summary_zh": "* **模态：** 在 CUDA 上保留 float32 像素值，以获得 >=0.999999 多模态余弦奇偶校验 ([#4169](https://github.com/The-Vibe-Company/quivr/issues/4169)) ([d50efb4](https://github.com/The-Vibe-Company/quivr/commit/d50efb479f3329ea7fdd94c854a667a4e6dac516))\n* **postgres:** 当生成缺乏所有者覆盖时短路 spaceOwnerPresence ([#4168](https://github.com/The-Vibe-Company/quivr/issues/4168)) ([f8fbb0c](https://github.com/The-Vibe-Company/quivr/commit/f8fbb0c2bfddacc572390e2a929f8274c18e3063))\n* **批量摄取：** 提高可配置的批量限制器上限，扩大提交批处理，并删除调度股票停顿 ([#4164](https://github.com/The-Vibe-Company/quivr/issues/4164)) ([e488912](https://github.com/The-Vibe-Company/quivr/commit/e48891295a0f36259255c977ab53bc16c2cb966f))",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "* **摄取：**解释缓慢的派生尝试（[#4286](https://github.com/The-Vibe-Company/quivr/issues/4286)） ([139562a](https://github.com/The-Vibe-Company/quivr/commit/139562a5932b894a47e0788763dbb31f01321bb0))",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "openai/codex": {
-    "last_tag": "rust-v0.172.0",
+    "last_tag": "rust-v0.174.0",
     "desc_zh": "在您的终端中运行的轻量级编码代理",
-    "summary_zh": "- 按照搜索结果和记录中的线索链接打开终端中保存的对话和嵌套代理。 (#62332)\n- 按“Tab”键完成支持的斜杠命令的参数。例如，“/mcp lo”完成“/mcp login”。 (#62343)\n- 使用“Shift+Up”和“Shift+Down”在代理命令中心的任务组之间跳转。 (#62200)",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- 使用“codex --cloud”启动云聊天，或使用“codexresume--cloud”重新打开云聊天。使用“--env <ENV_ID>”为新聊天选择环境。终端还会记住您为每个项目选择的环境。 （＃65063，＃65033）\n- 在代理命令中心中一起浏览本地和连接的云任务。启用“features.tui_workspace”后，您可以在宽终端上的全屏对话旁边停靠任务列表并调整其大小。 （#64930、#62986、#62990）\n- 查看聊天旁边的“/diff”并打开文件引用，并突出显示整个引用行范围。支持的终端还可以直接在回复中预览本地 Markdown 图片。 （#64258、#64211、#64254）",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "233boy/Xray": {
     "last_tag": "v1.37",
@@ -552,10 +552,10 @@
     "updated_at": "2026-11-02T07:27:42.593992+00:00"
   },
   "duyunzhoudyz/dyz-gongwen-skills": {
-    "last_tag": "v1.3.0",
+    "last_tag": "v1.3.1",
     "desc_zh": "公文写作 Skills｜面向机关、公立医院、国企、高校、中小学与基层的 22 个 AI 公文套件：只用给定素材防编造，三方同源涉密闸门与实名识别遮蔽，300 篇公文语料校准文风，13 类规则机检（覆盖 41 种文书）与行业专检，GB/T 9704 七种版式 Word、零依赖 HTML 排版与 OFD 体检；支持 Claude Code / Codex / Cursor 等 7 种 Agent、网页提示词、Dify/MaxKB 内网知识库及信创本机零联网工具箱。Chinese official-document AI skills for agents, web LLMs & air-gapped intranets.",
-    "summary_zh": "- **快路径不再豁免涉密扫描**：`gongwen-draft` 极简快路径有 Python 时先跑 `secret_check.py`，命中即停；此前快路径跳过该步。\n- **密级识别补全**：识别独立成行的“机密”“【机密】”、带期限的“机密（10年）”“秘密（★5年）”、页眉页脚里的密级、“此件机密”“该件秘密”，以及不带星号的“机密级”“密级：机密”“本件属机密”“标注机密”等表述；并列枚举（“绝密级、机密级、秘密级”“秘密、机密、绝密”）和制度性表述（“秘密级以上文件管理”“国家秘密的密级分为……”）不误拦。\n- **v1.3.0 提交前复审补入的形态**（此前登记为“三处都不认”，现在三处一致拦截）：“密级　秘密”（空格或全角空格代替冒号）、“保密期限：至2030年12月31日”、标题行开头的方括号密级“【秘密】关于加强值班工作的通知”、“机密（解密时间：2030年1月1日）”、“绝密·启用前”（与已拦截的“绝密★启用前”同类，按密级标识处理）。不误拦：“密级 的确定应当遵循最小化原则”“保密期限 届满后自行解密”“【秘密载体管理】各部门……”（方括号必须紧贴密级词）；`tests/secret/test_three_way.py` 的应识别、应放行样例相应补了正反例，三方一致性测试照常通过。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **安装器升级与备份修复**：重新运行当初的安装命令即可升级，不用再加 `--force`。内容相同的 skill 显示“已是最新”，有变化的先备份再更新，以前装过的行业包也会一起更新（计在“顺带更新”里，避免新旧版本混用）；旧版本集中备份到 skills 目录旁的 `gongwen-backups/<时间戳>/`，以前散落在 skills 目录里的 `.bak-` 旧备份会自动移到 `gongwen-backups/legacy/`，无变化时提示“本次没有产生备份。”；旧目录里用户自己加的文件会随旧版保留在备份中并列出路径。本次修复了旧安装器“重装全部跳过”“行业包停在旧版”“备份留在 skills 目录里导致新旧版本同时生效”三个问题。\n- **公文起草网页版提示词恢复**：恢复 v1.3.0 为压缩字数裁掉的保密、脱敏、输出规范、自检项和文种速查规则原文，只省略需要在本机执行的保密检查命令；`dist/prompts/gongwen-draft.md` 字符数由 25998 变为 28085。\n- **README 更新**：删除“v1.3.0 发布后才可下载”的过期提示，新增“从旧版升级”说明，恢复“30 秒按轻重选用法”表（中英文同步）。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "RongleCat/grok-bot-anywhere": {
     "last_tag": "v0.1.5",
@@ -564,10 +564,10 @@
     "updated_at": "2026-11-16T07:44:57.026792+00:00"
   },
   "vercel-labs/agent-desktop": {
-    "last_tag": "v1.3.1",
+    "last_tag": "v1.4.0",
     "desc_zh": "计算机使用 CLI 进行 AI 代理",
-    "summary_zh": "* 修复：在 https://github.com/vercel-labs/agent-desktop/pull/672 中，启动器退出后保持已启动的沙箱运行\n* 杂务（发布）：1.3.1 来自 https://github.com/vercel-labs/agent-desktop/pull/680",
-    "updated_at": "2026-11-16T07:44:57.026792+00:00"
+    "summary_zh": "* 修复（沙箱）：限制主机密钥写入并绑定访客探测回复，网址为 https://github.com/vercel-labs/agent-desktop/pull/673\n* 修复（沙盒）！：通过 https://github.com/vercel-labs/agent-desktop/pull/675 中的访客代理而不是 SSH 访问 macOS 访客\n* 修复：在 tmux 下的权限指南中通过 https://github.com/vercel-labs/agent-desktop/pull/681 命名启动应用程序",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "a3974892-cmd/wakeloom": {
     "last_tag": "v1.21.5",
@@ -576,16 +576,16 @@
     "updated_at": "2026-11-13T00:45:41.150847+00:00"
   },
   "JimLiu/baocut": {
-    "last_tag": "baocut-v3.21.0-build.102",
+    "last_tag": "baocut-v3.21.2-build.104",
     "desc_zh": "BaoCut：具有可编辑时间线的人工智能视频代理。转录、字幕、翻译、配音、剪辑和动画。",
-    "summary_zh": "- **内置浏览器。** 将 Web 选项卡交给对话代理以阅读页面、点击链接或填写表格。浏览器步骤出现在对话中。接管用于登录或人工检查的选项卡，然后将其交还。设置 > 隐私控制代理访问。\n- **Web 注释和文件。** 选择页面上的元素并将注释和屏幕截图发送到对话。元素屏幕截图中排除了敏感字段。上传批准会识别正常权限下的文件和目标。代理下载显示在对话工作区中，您自己的下载将转到您配置的下载文件夹中。\n- **CLI 和 MCP。** 在匿名会话中以 Markdown 或纯文本形式读取 URL，包括在桌面窗口关闭时。这些读取使用与您登录的选项卡不同的会话。 CLI 帮助还对简短命令进行分组，以便于扫描。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **从导出对话框烘焙动态图形：** 当由于代码组合未烘焙或过时而拒绝导出时，导出对话框（桌面和 Web 审阅页面）现在提供一个“烘焙这些”按钮，其中包含进度、停止和“烘焙·准备导出”注释。烘焙作业在其任务标题中命名视频，并且对其他提交者隐藏。 CLI 获得“baocut Compositions Baker <video> [--items a,b] [--no-wait]”，代理获得“compositions_bake”工具；出口拒收现在将矛头指向代理商。 ([从拒绝中烘焙](https://github.com/JimLiu/baocut/commit/0d4efce7f)，[评审作业可见性和标题](https://github.com/JimLiu/baocut/commit/600e5cac9)，[CLI命令](https://github.com/JimLiu/baocut/commit/49b13e366)，[代理指导](https://github.com/JimLiu/baocut/commit/2a10e3cf9))\n- **Web 选项卡中的本地开发服务器：** 一旦您仅允许该选项卡的来源，桌面 Web 选项卡就可以打开本地页面 (127.0.0.1 / localhost)； “停止允许”会撤销它。新允许的来源不再显示上一页。代理仍然无法使用本地页面。 （[#146]（https://github.com/JimLiu/baocut/issues/146），[权限]（https://github.com/JimLiu/baocut/commit/625e8a5d5），[过时页面修复]（https://github.com/JimLiu/baocut/commit/d4ca62dd5））\n- macOS：Apple Silicon、macOS 14 或更高版本。 Windows：AVX2 和 [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/)。 Windows 软件包未签名； CUDA 和 Vulkan 变体需要兼容的 GPU 驱动程序。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "milind-soni/OpenMausBot": {
-    "last_tag": "v0.1.187",
+    "last_tag": "v0.1.194",
     "desc_zh": "开源 Grok Bot 替代品，带有机器人可以使用的虚拟机",
-    "summary_zh": "- **单击某个房间会在其提要旁边重新打开您上次在那里阅读的线程**。\n- **⌘⇧K / Ctrl+Shift+K 在当前对话中重新开始**。\n- **在机器人对话中键入“/compact”或“/context”**以压缩它或查看其上下文，而无需发送消息。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **机器人使用您连接的任何 API 密钥（OpenAI、Gemini、OpenRouter、xAI 或 ModelGo）制作图像、编辑图像，并制作短视频剪辑和配音**。聊天中的一张卡片会显示每张卡片的制作情况，并提供下载和编辑功能，并且在没有密钥的情况下，机器人会要求在安全卡片上提供一张卡片。设置 → AI → 视频生成（高级）设置每次回复的剪辑和每日支出上限（默认为 20 美元），并且在机器人第一次付费剪辑之前，聊天会按按键进行提示。新的 Video Studio 技能在制作任何内容之前都会对故事板中的每个镜头进行定价。\n- **桌面上每个人的导轨。** 它的脚支撑着计划和计费，并有一个环显示您的云计划的使用量，以及公告和帮助，因此这三个将帐户菜单留在旁边。\n- **首次启动在聊天中打开。** 连接 AI 后，新用户将进入与 MausBot 的聊天中，并且新用户不会获得“最新消息”。邀请人员位于帐户菜单和侧边栏的 + 菜单中，单人用户可以在团队地图所在的位置找到“创建团队”。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "yuchen-ya/reelterminal": {
     "last_tag": "v1.5.0",
@@ -600,22 +600,22 @@
     "updated_at": "2026-11-22T11:22:10.056605+00:00"
   },
   "ziyuanhuishequ/release-downloader": {
-    "last_tag": "v1.6.9",
+    "last_tag": "v1.7.2",
     "desc_zh": "批量下载 GitHub Release 并自动归档：免安装 exe（Windows/macOS）+ 浏览器扩展（Chrome/Edge/Firefox）。扩展国内免魔法直连 GitHub，下载走 20 条加速线路池 + 多线程分片，实测可破50M/S",
-    "summary_zh": "- **新增 Android 分类**：`.apk / .aab / .apks / .xapk`，文件名里带 `android` 的也算；\n- **新增 Linux 分类**：`.deb / .rpm / .AppImage / .snap / .flatpak`，\n- **补上 win7 / win8 / win10 / win11 的识别**：`xxx-win7-x64-portable.zip` 以前认不出是 Windows；",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- `stop_then_resume_keeps_progress`：4MB 文件下到 31% 时点停止 → 断点必须在 →\n- `norange_route_does_not_wipe_progress`：先造 31% 断点，再把「不吃 Range 的镜像」",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "physicsdolphin/nv-uefi-unlocker": {
-    "last_tag": "v2.1.11",
+    "last_tag": "v2.2.0",
     "desc_zh": "适用于 Windows Linux Hackintosh 和所有 EFI 可启动系统 (Rust) 的 UEFI 预驱动程序 NVIDIA GPU 解锁器：SEC2 洗涤器 -> FWSEC/WPR2 -> 签名引导程序 -> V67 四写入负载，回读验证。在大多数 RTX 20 30 40 系列上经过验证。",
-    "summary_zh": "- Windows：扫描 DriverStore，从 `.inf` 解析 `DriverVer`，多仓库取最新；\n- Linux：`/usr/lib|/lib|/run/current-system` firmware 下 `sort -V` 取最高版本；\n- 本地路径 = **badge 模式**：版本钉定豁免（实测依据见下），fwimage+fwsignature 由同一容器天然成对；",
-    "updated_at": "2026-11-09T07:43:43.601919+00:00"
+    "summary_zh": "- **FWSEC 级（FWSEC-FALLBACK，[#89](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/89)/[#275](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/275)；rc5 并入自动族）**：失效发生在链最早的一级——FWSEC 点火（GSP 上建立 WPR2 的第一阶段）。触发指纹 = WPR2-never + 空窗残影 `0x1ffffe00/0` + `CPUCTL=0` + EXCI 低 16 位 `0x3ff`，含义 = **该机的 GSP Falcon FBIF→sysmem 孔径不送达**；动作 = 免 marker 单次函数级 FLR + BME 重臂 + **改走 VRAM staging** 重点火 FWSEC。\n- **booter 级（STAGING-FALLBACK，[#74](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/74)/[#156](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/156)/[#191](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/191)）**：失效发生在后面的 booter 装载级——SEC2 从 ≥4GiB HIGH 带读宿主 DMA 的 WPR meta。触发 = 死于 `0x89`（第二次 magic 比对失败）且宿主侧 meta magic 完好 = **写已落盘、读未送达**（够不着的 HIGH 暂存带）；动作 = 单次**函数级 FLR + FWSEC 重点火 + 改走 LOW 带**重暂存再点火——rc2 修复重试载具：朴素的同轮 LOW 重试被 1e93 现场证伪（首轮 booter 跑完后引擎复位交不还 FBIF 写面，确定性 EIO），正确载具必须先 FLR 冷引擎。`0x91`（反向 sub-4GB 读锁，#16）与宿主 magic 损坏不触发；触发点上 PLM 从未开、零 payload 写，FLR 无状态可毁。\n- 两条梯共性：**单次重试、无循环**，重试再败走原失败路径；手动 marker 三件套 2026-11-25 退役（自动梯覆盖全部失败类）。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "KKKKhazix/agent-autoloop": {
-    "last_tag": "v1.11.0",
+    "last_tag": "v1.11.4",
     "desc_zh": "让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。",
-    "summary_zh": "- 当连续两轮交付审核仍然有阻塞结果时，交付不再停止等待所有者：没有第三轮，并且一旦每个阻塞发现都有“处理：”注释，第二轮之后推送的新提交就会继续。第二轮审查的提交本身仍然没有通过。不再使用 `delivery-owner/<PR>` 状态 (#435)。\n- 只有基于第二轮提交的新提交才能通过这种方式：分支重置或重写到较早的提交总是会再次得到完整的审查，即使该提交将被其路径或作者豁免（#436，#437）。\n- 内置 Codex 审查默认返回 gpt-6.2-sol，仍然处于高深度（#440）。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- CLI：需要一个值但没有给出任何值的标志（例如没有代理名称的“init --agent”）通常会被忽略，命令会继续执行，这可能会留下错误的配置。现在它会在执行任何操作之前停止并显示用法。自由文本标志仍接受空值，例如 `--reason=` 和 `--summary=` （#453，感谢 16bh）。\n- Windows：“agent-autoloop add”现在从本地存储库路径安装，包括“D:\\work\\my-plugin”和以“\\”结尾的路径（#454，感谢 adispring）。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "alchaincyf/huashu-motion": {
     "last_tag": "v0.6.1",
@@ -666,22 +666,22 @@
     "updated_at": "2026-11-23T08:42:14.759201+00:00"
   },
   "y5ez3g/facadecode": {
-    "last_tag": "framework/0.0.1",
+    "last_tag": "framework/0.0.3",
     "desc_zh": "VS Code 的多代理协调器。运行 Claude Code、Codex 和其他代理 CLI，这些 CLI 可以跨窗口和计算机启动、发送消息并相互操作。",
-    "summary_zh": "- **运行 12 个编码 CLI。** Claude Code、Codex、Antigravity、Muse Code、OpenCode 2、Pi、Devin、Cursor、Kiro、Qoder、Oh My Pi 和 GitHub Copilot CLI。每个都有自己的登录、模型和工具。\n- **让代理一起工作。** 他们可以找到对方、发送消息、读取终端输出并输入文本。\n- **跨机器工作。** 通过 SSH 连接机器，然后在那里启动代理。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **速度。** 在 4-vCPU Linux VM 上的替代 CLI 基准测试中，Facade 自己发送消息的时间从 30.5 毫秒下降到 22.0 毫秒 (p95)，其代理启动开销中值从 227 毫秒下降到 31 毫秒。\n- **交付。** Facade 在多个 CLI 中按 Enter 键之前等待的时间较短。发送超时后，会出现一个清晰的输入框让下一条消息通过。\n- **连接和会话。** 匹配版本之间保存的 Unix SSH 连接需要更少的往返次数。从屏幕上读取准备情况的特工会更快到达空闲状态。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "GoogleChrome/modern-web-guidance": {
-    "last_tag": "v1.0.2",
+    "last_tag": "v1.0.3",
     "desc_zh": "让您的编码代理了解最新的网络最佳实践",
-    "summary_zh": "* 引入了 **[context-menu](https://github.com/GoogleChrome/modern-web-guidance/blob/v1.0.2/skills/modern-web-guidance/guides/ui-components/context-menu.md)** 的新指南，详细说明了如何在“menu”模式之上构建上下文菜单，通过锚定在指针上的右键单击和锚定到其上的可见菜单按钮打开项，因此可以通过触摸和键盘进行操作。\n* 为 **[teaser](https://github.com/GoogleChrome/modern-web-guidance/blob/v1.0.2/skills/modern-web-guidance/guides/visual-design/teaser.md)** 引入了新指南，详细说明了如何使用行大小的 CSS 掩码而不是覆盖层来淡化和选择性模糊截断或付费墙内容的末尾，同时保持链接和号召性用语不被使用褪色区域。它取代了**软边缘内容淡入淡出**。\n* 更新了 **[modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/blob/v1.0.2/skills/modern-web-guidance/SKILL.md)** 技能，以在更广泛的学科指南中列出“js”，以便与用例指南一起检索，并更新了技能版本哈希。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "* 引入了针对 **[custom-ml-model-inference](https://github.com/GoogleChrome/modern-web-guidance/blob/v1.0.3/skills/modern-web-guidance/guides/performance/custom-ml-model-inference.md)** 的新指南，详细说明了如何使用 WebGPU 计算着色器在用户设备上运行您自己的模型权重，包括何时使用 ML 运行时，选择`f16` 或 `f32` 精度、缓存和上传权重、脱离主线程运行推理以及处理设备丢失。\n* 引入了针对 **[data-parallel-computation](https://github.com/GoogleChrome/modern-web-guidance/blob/v1.0.3/skills/modern-web-guidance/guides/performance/data-parallel-computation.md)** 的新指南，详细说明了如何使用 WebGPU 计算着色器将大型计算（例如物理模拟、矩阵数学和蒙特卡洛模型）移动到 GPU 上，包括当 WebGPU 运行时Worker 或 WebAssembly SIMD 更适合，在步骤之间将数据保存在 GPU 上，并仅读回您需要的值。\n* 引入了针对 **[large-scene-rendering](https://github.com/GoogleChrome/modern-web-guidance/blob/v1.0.3/skills/modern-web-guidance/guides/performance/large-scene-rendering.md)** 的新指南，详细介绍了如何通过一次记录绘制调用来渲染具有数千个不同对象的场景，例如 CAD 组件、设计画布和大型 3D 世界。 WebGPU 使用计算着色器和间接绘制在 GPU 上渲染捆绑和剔除对象，包括当 WebGPU 不比 WebGL 2 快时。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Lee-xeo/Claude-Cage": {
-    "last_tag": "v0.2.2",
+    "last_tag": "v0.2.5",
     "desc_zh": "Cage：为 Claude 特化的轻量化虚拟机，彻底杜绝网络泄露。多平台适配，支持多账号管理、远程部署、移动端操控。",
-    "summary_zh": "- 共享项目中读取 Git 状态和大量小文件时减少了重复操作。Claude 会话暂停后，可以从原终端继续，并保留账号绑定。\n- 插件桌面应用使用完整画布，支持 Retina 显示和窗口缩放。在侧栏可关闭运行中的应用；安装或更新一个应用时，仍可使用其他已就绪的应用。\n- 链式代理的中转节点可以配置自动切换。Windows 改善了 Claude Desktop 的中文输入法体验，并修复了从 WPS 复制表格单元格时被当作图片的问题。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- 重新打开工作台时，终端会恢复该环境上次保存的分屏布局。选中侧栏终端或历史会话后按 F2 可以重命名。项目可以分别设置图标和颜色。\n- 手机还在连接终端时就可以输入第一条消息，连接就绪后再发送。\n- Claude Code 授权跳回首页时，可以从账号面板重新打开本次授权的终端。两个账号同时登录时，验证码会送到当前窗口所选账号的终端。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Kianuni/Erosion-CN": {
     "last_tag": "v1.0.8",
@@ -738,16 +738,16 @@
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
   },
   "Jarvis322/macos-sysdata": {
-    "last_tag": "v1.13.4",
+    "last_tag": "v1.14.0",
     "desc_zh": "查看 macOS 系统数据中到底有什么，并将其逐项删除。一个免费的菜单栏应用程序，可以解释每个类别并在运行之前显示每个命令。",
-    "summary_zh": "- **Spotify 下载不再标记为安全。** Spotify 行作为可以安全清空的缓存提供，但默认情况下 Spotify 会在同一文件夹中保存下载的歌曲和播客。现在它首先询问并说下载随之而来（#32）。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **收缩更容易找到。** 收缩文件夹而不删除它仅在折叠在其类别内的行上提供，作为垃圾桶旁边的小图标。现在，概述下的卡片显示可以压缩存储的数量，并且**显示**仅列出那些已打开类别的项目。在宽行上，按钮现在显示为 **收缩**。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "openfilm/openfilm": {
-    "last_tag": "v0.5.1",
+    "last_tag": "v0.5.3",
     "desc_zh": "开源人工智能视频代理：将任何编码代理变成视频代理，编辑人员可以更改其制作的任何内容。",
-    "summary_zh": "桌面应用程序中的导出功能再次可用，并且每项服务都返回到“设置”中。\n\n发生了什么变化\n\n固定\n\n- **桌面：**导出再次工作。在 0.5.0 中，视频、GIF、图像序列、Premiere Pro XML 和 CapCut 草稿失败，并显示“child_process.fork() is",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "一个项目中的多个时间线、音量关键帧、重新选择部分和文本，其中角色在剪切中具有自己的外观；帖子被翻译成您自己的语言； OpenFilm 在 Windows 上保留在任务栏中；以及针对 Windows 文件夹、社区电影的修复",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Parcha-ai/agentrun": {
     "last_tag": "cli-v0.1.10",
@@ -756,10 +756,10 @@
     "updated_at": "2026-11-16T07:44:57.026792+00:00"
   },
   "ChromeDevTools/chrome-devtools-mcp": {
-    "last_tag": "chrome-devtools-mcp-v1.14.0",
+    "last_tag": "chrome-devtools-mcp-v1.15.0",
     "desc_zh": "用于编码代理的 Chrome DevTools",
-    "summary_zh": "* 添加 --backgroundNewPages 以在后台保留 new_page 选项卡 ([#3539](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3539)) ([7a39d6d](https://github.com/ChromeDevTools/chrome-devtools-mcp/commit/7a39d6d429e6a67dab0a917b7ba2dd32d0b3255f))\n* 添加中止和允许来源网络模拟 ([#3421](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3421)) ([eb4b53d](https://github.com/ChromeDevTools/chrome-devtools-mcp/commit/eb4b53d1621b906c1c2a323d3460f0f988d169db))\n*添加inspect-in-devtools技能和claude插件命令([#2696](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/2696)) ([aa977a6](https://github.com/ChromeDevTools/chrome-devtools-mcp/commit/aa977a607be8a331ae5109f0b2875b5789b0b8c8))",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "* 添加代理插件市场 ([#3534](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3534)) ([aa8b35d](https://github.com/ChromeDevTools/chrome-devtools-mcp/commit/aa8b35dded1be4401ce56c28a7ee451035579a71))\n* 添加 Codex 插件清单 ([#3588](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3588)) ([ad15052](https://github.com/ChromeDevTools/chrome-devtools-mcp/commit/ad15052e3bbaf61dd15f6fad5bac220c8c88615e))\n* **cli:** 文档 --sessionId 并添加 CHROME_DEVTOOLS_SESSION_ID ([#3562](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3562)) ([bd1bbbb](https://github.com/ChromeDevTools/chrome-devtools-mcp/commit/bd1bbbbd8920ac5eb01679de80d5b6856265250a))",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "open-webui/open-webui": {
     "last_tag": "v0.13.5",
@@ -768,10 +768,10 @@
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
   },
   "NVIDIA/SkillEvaluator": {
-    "last_tag": "v1.2.1",
+    "last_tag": "v1.4.0",
     "desc_zh": "用于评估 AI 代理技能和插件的多层框架，包括质量门、安全扫描、线束兼容性检查、语义重叠检测、综合评估数据集生成以及衡量技能如何影响代理行为的实时代理评估。提供可重用的 CI 模板，将每次检查带到任何存储库。",
-    "summary_zh": "- **第 2 层 CI 镜像。** 具有无凭据构建验证的锁定容器支持 GitHub 和 GitLab 上的选择加入、摘要固定作业。存储库集成指南展示了如何一起运行第 1 层和第 2 层。 [存储库集成指南](https://github.com/NVIDIA/SkillEvaluator/blob/v1.2.1/docs/repository-integration.mdx#run-tier-1-and-tier-2-together)\n- **第 3 层技能提升和可重复性。** 技能运行会报告咨询性配对案例提升估计，其中包含 95% 的引导间隔、精度标签以及间隔包含零时的警告。每个案例多次尝试运行会在“pass”旁边显示“pass^k”。统计信息显示在“<agent>/statistics.json”中，报告 JSON、Markdown 和 HTML 报告，以及来自“validate”和“tier3valuate --verbose”的完整终端报告。如果一个分支中的案例具有不同的尝试计数，则可以省略间隔，就像使用“--stop-on-pass”时发生的情况一样。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **在捆绑包上运行所有三个层。** 使用“skillvaluator validate ./bundle --full”进行静态检查、重叠分析和付费实时评估。默认情况下，第 3 层是建议性的。使用 --block-on-agent-eval 使其对结果进行门控。兼容的本机适配器可以评估仅包含挂钩、LSP 服务器或支持的设置的捆绑包。 [#946](https://github.com/NVIDIA/SkillEvaluator/pull/946) · [#950](https://github.com/NVIDIA/SkillEvaluator/pull/950) · [#940](https://github.com/NVIDIA/SkillEvaluator/pull/940)\n- **保留并重播捆绑证据。** 第 1 层按捆绑和成员技能报告分组结果，第 2 层报告显示目录目标和比较状态。重建的第 3 层报告保留静态预检证据。 Python 调用者可以加载保存的运行时证据并使用“skillvaluator.reporting”中的三个公共帮助程序呈现报告。 [#947](https://github.com/NVIDIA/SkillEvaluator/pull/947) · [#948](https://github.com/NVIDIA/SkillEvaluator/pull/948) · [#961](https://github.com/NVIDIA/SkillEvaluator/pull/961)\n- **验证捆绑包布局和链接。** 使用“--skillspector-baseline-for UNIT FILE”将经过审核的 SkillSpector 基线范围限定为捆绑包根或单个成员。第 1 层根据暂存包验证受支持的捆绑包根 Markdown 引用，并在检查技能和工作流程布局时使用最近的适用文件夹标记。 [#956](https://github.com/NVIDIA/SkillEvaluator/pull/956) · [#959](https://github.com/NVIDIA/SkillEvaluator/pull/959) · [#934](https://github.com/NVIDIA/SkillEvaluator/pull/934)",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Tencent/LoopForge": {
     "last_tag": "v0.4.3",
@@ -786,22 +786,22 @@
     "updated_at": "2026-11-17T11:50:00.481580+00:00"
   },
   "s1dashu/quiet-md": {
-    "last_tag": "v0.2.0",
+    "last_tag": "v0.2.1",
     "desc_zh": "适用于 macOS、Windows 和 Linux 的超快本机笔记应用程序和富文本编辑器。使用 Rust + GPUI 构建。本地优先且设计精美。",
-    "summary_zh": "- **文件夹就是最上层**：不再有单独的主页，侧栏按顶层文件夹分组，每组的标题可以折叠，标题的「…」里有批量管理、在访达中显示和从侧栏移除。用「添加文件夹」加入的文件夹就地使用，和默认文件夹并列。「我的文档」和「本机文件」不再单独列出：单独打开的 Markdown 文件在自己的窗口里编辑，以前列在「本机文件」里的文件留在原处不动，以前打开过的「本机文件夹」升级后自动成为顶层文件夹。页面和文件夹可以拖到、或用「移动到」移到另一个顶层文件夹，图片、链接和版本历史一起带过去，可以撤销。\n- **收藏并入置顶**：已收藏的文档升级后变成置顶，菜单里只留「置顶」（字体列表的收藏不变）。\n- **标题栏**：文档页右上角是 + · 搜索 · …，文件夹页是 + · 显示 · 搜索 · …，「+」、「搜索」和「…」在每一页的位置都一样。设置和回收站的侧栏顶部有「返回」。文件夹页的列表可以点表头按任意一列排序、再点切换升降序，侧栏跟着同样的排序。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **改名 Quiet**：应用现在叫 Quiet（macOS 上是 Quiet.app），quiet.md 是官网。从 0.2.0 应用内更新上来的仍叫 quiet.md.app，下一次应用内更新时才改名为 Quiet.app，旧的那份移到废纸篓（想马上改，可以退出 Quiet 后在「应用程序」里把 quiet.md.app 改名为 Quiet）；Windows 的开始菜单和桌面快捷方式改名，已安装的位置不变。文档库、设置和 `quiet` 命令行都不受影响。\n- **更省内存、更流畅**：1.5 万篇笔记的大文档库开两个窗口，内存从约 935 MB 降到约 330 MB（新窗口不再一次建出侧栏的每一行，界面用过的临时内存会还回去）。空闲时 CPU 不再被停不下来的侧栏动画和重复扫描占着；文件夹页的列表只画看得见的行；悬停文件夹卡片、打开页面、窗口切换和打开大数据库都更快，数据库卡片按打开时的样子显示表格缩略图。\n- **编辑**：",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "AdguardTeam/AdGuardHome": {
-    "last_tag": "v1.0.0",
+    "last_tag": "v1.0.1",
     "desc_zh": "网络范围内的广告和跟踪器阻止 DNS 服务器",
-    "summary_zh": "自9月下旬发布AdGuard Home v1.0测试版以来，我们收集了反馈并采取了相应行动。该产品在测试版本中在内部和外观方面都进行了重大修改。稳定版增加了鳍",
-    "updated_at": "2026-11-22T11:22:10.056605+00:00"
+    "summary_zh": "- 新网页界面中的深色主题颜色已与设计系统保持一致，包括仪表板图表、通知、下拉菜单和工具提示。\n- 当指针越过行与其卡片之间的间隙时，新 Web 界面中的交互式卡片将变得无法访问 (#8779)。\n- 新 Web 界面中的查询日志搜索被过时的响应重置为单独的引用 (#8776)。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Likely7/Veyra-NRVideo": {
-    "last_tag": "v2.2.2",
+    "last_tag": "v2.2.3",
     "desc_zh": "通过 DLSS 5 将 PS5 GTA6 提升至 120FPS。先进的 Windows 视频播放器和捕捉增强工具，具有视频、图像和捕捉卡源的实时预览功能。结合人工智能驱动的超分辨率、DLSS5 图像增强和帧生成，提供下一代视觉体验。",
-    "summary_zh": "- Windows 11 x64 和 DirectX 12。按 Veyra 实际使用的 GPU 选包。安装器支持原路径升级和卸载。便携版完整解压后运行根目录的 **Veyra.exe**。\n- 现有用户可在 **设置 → 关于 → 检查更新** 里下载、查看进度并重启应用更新。更新沿用共享设置、预设、会话和 LUT。已经在用本地 2.2.2 测试包的用户，使用此页完整安装器或便携包换成正式版。\n- 新配置的 GPU 优先级默认为**实时**，启动音乐默认关闭。已有设置继续按用户保存的值读取。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- Windows 11 x64、DirectX 12。按 Veyra 实际使用的显卡任选一包。便携版完整解压后启动根目录的 **Veyra.exe**。\n- 正式便携版可在 **设置 → 关于 → 检查更新** 升级，沿用共享设置和预设。已经在用 2.2.3 测试包的用户请下载完整正式包。\n- 便携更新使用 Ed25519 签名。Windows 安装器当前没有 Authenticode 发布者签名，请核对官方 SHA-256。 [校验文件](https://github.com/Likely7/Veyra-NRVideo/releases/download/v2.2.3/SHA256SUMS.txt) · [对应源码](https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.3-sources)",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "anefzaoui/misterdownloadmanager": {
     "last_tag": "v0.5.2",
@@ -834,10 +834,10 @@
     "updated_at": "2026-11-22T11:22:10.056605+00:00"
   },
   "nexu-io/open-design": {
-    "last_tag": "open-design-v0.27.2",
+    "last_tag": "open-design-v0.27.3",
     "desc_zh": "第一个协作式人工智能设计代理工作区。本地优先和开源。与您的团队和 AI 代理一起创建动作、原型、网站、应用程序、仪表板、演示文稿、图像和视频。在一个工作区中共享工作、交换反馈并进行迭代。",
-    "summary_zh": "- **Mac Windows 在显示更改后恢复清晰度。** 唤醒或显示器移动不再需要使应用程序以错误的比例拉伸；重新聚焦为渲染器提供了另一个匹配其所在显示器的机会。 (#9409)\n- **已安装的 macOS 更新具有更稳定的交接。** 有效负载更新现在贯穿已安装应用程序的生命周期，因此失败的一代可以恢复，而不会因交接中断而陷入下一次启动。 (#8936) 谢谢。\n- **配额重置时间保留重要的分钟数。** 当距离重置还有几天时，配额面板现在仍然会告诉您剩余的分钟数，而不是让截止日期感觉不那么精确。 (#9328)",
-    "updated_at": "2026-11-23T08:42:14.759201+00:00"
+    "summary_zh": "- **选择器中有更多云图像模型。** 图像选择器显示所有九种受支持的云图像模型，包括 Seedream 5.5、Seedream 5.0 Flash 和 GPT Image 2.6 Flare 和 Sunburst。当您按名称请求模型时，代理还会查找工作区的云目录。 [#9593](https://github.com/nexu-io/open-design/pull/9593) · [#9645](https://github.com/nexu-io/open-design/pull/9645)\n- **更多云视频选择和更清晰的持续时间限制。** Seedance 2.5、Seedance 2.5 Flash 和 Wan 2.7 在可用于您的工作区时出现在云目录中。提交请求之前，开放设计会检查所选模型的支持持续时间。 [#9572](https://github.com/nexu-io/open-design/pull/9572) · [#9669](https://github.com/nexu-io/open-design/pull/9669)\n- **从 GitHub 复制动议摘要。** 浏览英文和中文动议库中的 40 条参考资料，然后复制一份动议摘要，为代理提供一个起点。 [#9465](https://github.com/nexu-io/open-design/pull/9465)",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "mikf/gallery-dl": {
     "last_tag": "v1.32.21",
@@ -852,10 +852,10 @@
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
   },
   "zheznanohana/nekodrop": {
-    "last_tag": "v2.4.2",
+    "last_tag": "v2.6.6",
     "desc_zh": "用笔记本自带无线网卡在 Windows 上原生收发 AirDrop（Intel、Realtek RTL8852CE、MediaTek MT7902），Wi-Fi 照常上网，无需 USB 网卡、虚拟机或 Mac ｜ AirDrop on Windows with your laptop's built-in Wi-Fi card (Intel, Realtek RTL8852CE, MediaTek MT7902) — no dongle, no VM, no Mac",
-    "summary_zh": "- **修复 Intel 网卡并发模式下长时间挂机后打不开网页（\"找不到服务器 IP 地址\"）**：radio 一直没把固件的组播过滤指向所连接的 AP，AP 发来的大部分组播帧（IPv6 路由通告、mDNS 等）都被固件丢掉了，只有 AWDL 监听处于混杂模式时才偶尔能收到一些。时间一长，Windows 从路由通告拿到的 IPv6 地址和 IPv6 DNS 就会过期；如果路由器的 IPv4 DNS 也不可用，网页就全部打不开，重连一次又暂时恢复。现在 Wi-Fi 连上后，组播过滤会指向这个 AP（和 Linux iwlwifi 的做法一致）。作者本机实测：收到的组播帧从每分钟约 4 个增加到约 56 个，周期性路由通告恢复正常。\n- **数据面加速（实验性）收包重排不再永久丢包**：某个优先级（TID）的序号一旦跳回窗口之外（AP 重新编号，或在 AirDrop 信道上漏收了 DELBA），以前要等序号绕完一圈（4096 帧）才会恢复，对流量很少的 TID 来说可能是几个小时。现在会重新对齐窗口；一个会话空闲 5 秒以上，也会从下一帧重新开始。MT792x 的重排逻辑同步修复。\n- 诊断：解密失败的帧会记录密钥索引和目标地址；健康日志新增收包重排的重复帧数和重新对齐次数。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **Intel AX201 SoF/HR2（`8086:7AF0`，子系统 `00748086`）自动使用 149 信道 20 MHz**（[#230](https://github.com/zheznanohana/nekodrop/pull/230) 的后续，感谢 ）：以前要手动改 `service.json` 才能打开，不开时这款网卡在默认的 149 / 80 MHz 下发送会停住。现在识别到这款网卡就自动启用，只影响它在 149 信道时的带宽；想对照 80 MHz 可以在 `service.json` 里设 `\"Ax201SofChannel149Test20MHz\": false`（见 [AX201-SOF.md](docs/AX201-SOF.md#channel-149-20-mhz)）。其他网卡不受影响。只经过自测，这次改动本身未在真机上验证。/ **Intel AX201 SoF/HR2 (`8086:7AF0`, subsystem `00748086`) uses 20 MHz on channel 149 automatically** (follow-up to #230, thanks : this used to need a manual `service.json` edit, and without it sending stalled at the default 149 / 80 MHz. It is now on as soon as this card is recognized and only changes its bandwidth on channel 149; set `\"Ax201SofChannel149Test20MHz\": false` to compare with 80 MHz. No other card is affected. Self-tests only; this change itself is not verified on hardware.",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "Reukix/Reloc": {
     "last_tag": "v1.0.7",
@@ -870,10 +870,10 @@
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
   },
   "Haruhi764/OmniCAD-Skill": {
-    "last_tag": "v1.2.0",
+    "last_tag": "v1.3.0",
     "desc_zh": "针对可编辑 DXF、AutoCAD DWG 和 PDF 的证据驱动 2D CAD 绘图和质量检查",
-    "summary_zh": "- 原生 AutoCAD 作业增加超时、排他锁、故障熔断和哈希检查点。修复启动忙碌及切换图纸时的文档代理绑定问题。\n- 支持机械、土木、建筑、食品工艺及车间布置五类验收，增加方向、闭合、尺寸门槛和逐页 PDF 比对。\n- 提供含 wheel 的完整 ZIP、SHA-256 校验文件及 V1.1 并行安装和回滚指南。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- OmniGB 提供五类制图配置，OQA 可检查尺寸链、标注、图框和已声明的工艺连接。项目仍需人工确认适用条款、工程参数和专业签认。\n- 尺寸与引线排布能检查填充区、孔洞和延伸线冲突，保留实际尺寸和见证点。已归档的密集尺寸样本中，尺寸线冲突从 8 处降至 0，9 个实测值保持一致。\n- 支持毫米、厘米、米、英寸和英尺五种模型单位，支持 HATCH、MULTILEADER、ELLIPSE 和 SPLINE 等可编辑图元。可从支持的矢量 PDF 提取图形和文字并进行对照。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "jub0t/Concat": {
     "last_tag": "v0.2.13",
@@ -894,22 +894,22 @@
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
   },
   "bowenliang123/dsh-context": {
-    "last_tag": "v0.89.0",
+    "last_tag": "v0.90.1",
     "desc_zh": "DeepSeek Harness officially recommended - a context insight plugin, for context composition, evolution and Multi-Agent collaboration. DeepSeek Harness官方推荐的上下文洞察插件，透视上下文组成与演进，以及多Agent 协作与通讯。",
-    "summary_zh": "- **会话面板现在带有上下文部分**（dsh `0.2.3-alpha.3`+）\n- **上下文**部分连接聊天旁边的会话面板，默认情况下位于环境之后：当前上下文的标记、窗口和占用率及其组成栏、最后 20 个步骤的真实增量（作为堆叠条形图）以及会话的工具、命令和技能计数。\n- 每个图都会跳转到其源：令牌行打开**当前上下文**，**时间轴**打开上下文时间轴，在时间轴中精确显示步骤的栏固定（步骤粒度，增量模式，无概述），计数打开工具、命令和技能卡 - 在“上下文”选项卡中，或者在未安装该选项卡时在右侧边栏中，当面板显示为覆盖时关闭面板。",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "- **会话面板的上下文卡可以整体隐藏**\n- 新的**会话面板·上下文卡**显示/隐藏首选项（默认显示）位于上下文设置卡中的**车队选项卡**开关旁边，并立即应用：该部分离开会话面板，而面板的其他部分保留。\n- 它只控制该面板卡。 **上下文**选项卡、右侧边栏面板、回复中的跳转按钮和“/context”均保持不变。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "google-gemini/gemini-api-cli": {
-    "last_tag": "v0.5.0",
+    "last_tag": "v0.5.1",
     "desc_zh": "Gemini API 的（实验性）CLI",
-    "summary_zh": "* 4be8e6663650367bf0b745716da4595fc6137c57 壮举：将“text_normalization”添加到“SpeechConfig”（Gemini API）。\n* 07adfc8840c19ee1d36c205910b51351c5204cae feat(environments)：在gemini平台上公开CreateEnvironmentRequest.env\n* fbefcda7b1754888b1a688a91e55aec64e35c458 文档（自托管）：将代理版本更新为 antigravity-preview-09-2026",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "* 7bcd1ec3a317270db45d54da8e04dcae20c61baa feat(cli)：使gemini-4-neon成为默认模型\n* 721dbee6ab778cf174a43c33cebe2534dfa4c51f 删除envruntime中未使用的二进制线路编解码器并引入通用的StreamClient接口\n* 3dcbb6e542c222dad1e6f5b6e43cb390561d0cca feat(cli)：添加 install-skill 以安装 gemini-api-cli 代理技能",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "tt-a1i/archify": {
-    "last_tag": "v3.3.2",
+    "last_tag": "v3.3.4",
     "desc_zh": "将任何想法、计划或代码库转化为交互式图表或一页答案：10 种图表类型、架构诊断、故事视频和 PR 演练。克劳德代码、法典、光标等的特工技能。",
-    "summary_zh": "* 发布：通过 https://github.com/tt-a1i/archify/pull/1475 发布稳定的 3.3.1 更新清单\n* 修复（故事）：通过 https://github.com/tt-a1i/archify/pull/1439 保持回放在窄屏幕上可用\n* 修复（seo）：解决 Bing SEO 警告并通过 https://github.com/tt-a1i/archify/pull/1477 发布 GEO v4 v3.3 功能和 100k 草稿",
-    "updated_at": "2026-11-30T09:34:24.573618+00:00"
+    "summary_zh": "* 发布：通过 https://github.com/tt-a1i/archify/pull/1545 发布 v3.3.3 稳定更新清单\n* 通过 https://github.com/tt-a1i/archify/pull/1547 将贡献者卡回复链接到交互式卡\n* 通过 https://github.com/tt-a1i/archify/pull/1548 将贡献者卡回复链接到交互式卡（主要）",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   },
   "xiaoyang111222/cn-math-taxonomy": {
     "last_tag": "v2026.11.27",
@@ -928,5 +928,71 @@
     "desc_zh": "一个简单的代理客户端",
     "summary_zh": "- 应用内更新会保留比发行包更新的本地内核，包括 sing-box 对应的 `libcronet.dll`。如果无法比较版本，更新器会列出受影响的内核，并在安装随包版本前征求确认。\n- 下载页会在检测或更新 pcap2socks 前检查抓包驱动和 Visual C++ v14（x64）运行库。缺少依赖时显示安装入口和重新检测按钮，批量更新仍可处理其他内核。\n- In-app updates preserve local cores that are newer than the bundled versions, including the matching `libcronet.dll` for sing-box. When versions cannot be compared, the updater lists the affected cores and asks before installing the bundled versions.",
     "updated_at": "2026-11-30T09:34:24.573618+00:00"
+  },
+  "maitrungduc1410/NativeScreen": {
+    "last_tag": "v1.0.12",
+    "desc_zh": "适用于 macOS 和 Windows 的免费开源屏幕录像机和演示视频编辑器。自动缩放、平滑光标、字幕和多轨时间轴。",
+    "summary_zh": "**完整变更日志**：https://github.com/maitrungduc1410/NativeScreen/compare/v1.0.10...v1.0.12",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "CapSoftware/Cap": {
+    "last_tag": "cap-v0.6.3",
+    "desc_zh": "开源 Loom 替代方案。精美、可共享的屏幕录制。",
+    "summary_zh": "- **按文字记录编辑** - 在编辑器中打开“文字记录”选项卡，然后通过编辑单词来编辑 Studio 录音。选择单词并按删除将其从视频中删除。剪切的单词保留在原位，删除后，只需单击一下即可将其恢复。单击一个单词即可跳转到该单词，或查找单词和短语并删除每个匹配项。这一切都在您的计算机上运行。\n- **清理填充词和停顿** - 清理发现犹豫、重复的单词、错误的开头和填充短语。听一听，保留或删除它，或者一步将它们全部删除。暂停会将超过阈值的每个静音缩短到您选择的长度。\n- **逐字转录** - 本地转录现在保留“嗯”、“呃”、重复单词和中断单词，并根据音频优化单词计时，以便剪切在单词之间干净地着陆。默认情况下，英文字幕会隐藏填充词，并在“字幕”选项卡中使用“显示填充词”切换按钮。字对齐器是一次性下载的，大小为 95 MB。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "getopenscreen/openscreen": {
+    "last_tag": "v2.4.0",
+    "desc_zh": "录制您的屏幕，发送演示。免费开源、GPU 加速、无水印、无需订阅。 Windows、macOS、Linux。积极维护。",
+    "summary_zh": "* 修复（linux）：通过 https://github.com/getopenscreen/openscreen/pull/1538 中的版本 1 ScreenCast 门户进行录制\n* feat(timeline): 显示每个速度区域的输出持续时间 https://github.com/getopenscreen/openscreen/pull/1557\n* 壮举（编辑器）：通过 https://github.com/getopenscreen/openscreen/pull/1389 将像素 X / Y / 宽度 / 高度字段添加到裁剪中",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "tangency-labs/solidcraft": {
+    "last_tag": "v0.54.1",
+    "desc_zh": "SolidCraft：一个用纯 Rust 构建的开源参数化 3D CAD 应用程序。通过 MCP 实现桌面、Web 和自动化。",
+    "summary_zh": "- **Windows：** `SolidCraft-0.54.1-windows-x64.exe` 按原样运行。或者安装`.msi`，或者解压\n- **macOS 11+**（Apple 芯片和 Intel）：打开“.dmg”并将“SolidCraft.app”拖到“应用程序”上。\n- **Linux**（x86_64 和 aarch64，glibc 2.35+）：`.AppImage`（`chmod +x`，然后运行它），",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "mxhm11cr/WSM": {
+    "last_tag": "v0.2.3",
+    "desc_zh": "在 Windows 桌面上运行 macOS 应用程序，并具有后台运行时和集成的应用程序窗口。",
+    "summary_zh": "- **42% / 恢复控制：** 更可靠的键盘和鼠标输入、清除过时的终端提示以及从早期 WSM 版本恢复安装检查点。重试已启动的安装不再不必要地通过恢复将其发回。\n- **46% / 磁盘准备：** 使用结构化磁盘信息验证已安装的可写安装卷，并安全地重复使用已准备好的磁盘。\n- **50–58% / 安装程序准备：** 以经过验证的简短块传输安装脚本，而不依赖于丢失的恢复实用程序。失败的包提取或复制不再被误认为成功；在继续安装之前会检测并修复不完整的安装程序文件。",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "scenario-labs/skills": {
+    "last_tag": "skills-v0.63.0",
+    "desc_zh": "从任何 AI 代理处获取可立即投入生产的图像、视频、音频和 3D：通过场景 MCP 以及驱动 Blender、Maya、ZBrush、Unreal 和 Unity 的专家团队，选择正确的模型、购买前定价并保持角色和品牌一致的技能。",
+    "summary_zh": "* **scenario-blender-animation：** 测量密集剪辑上的脚滑（[#358](https://github.com/scenario-labs/skills/issues/358)） ([bbcf395](https://github.com/scenario-labs/skills/commit/bbcf395cbfa22e2a923045d2d00201988ced9df7))\n* **scenario-blender-expert:** 位于地平面上的门部件 ([932df75](https://github.com/scenario-labs/skills/commit/932df7551696a7c5c5381ad8be50f5214cedafc8))\n* **scenario-blender-rigging:** 在现有骨架上放置一个新主体 ([#360](https://github.com/scenario-labs/skills/issues/360)) ([cf3f0e5](https://github.com/scenario-labs/skills/commit/cf3f0e51febfa032fdbebaf2d52a450592241e94))",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "tailscale/tailcat": {
+    "last_tag": "v0.8.0",
+    "desc_zh": "类似于 netcat，但通过 Tailscale 的数据平面，没有 Tailscale 的控制平面",
+    "summary_zh": "- `tailcatserve` 采用诸如 `5555:10.2.200.213:5555` 之类的端口映射将服务端口代理到服务器网络上的主机，或将 `8080:80` 代理到本地主机上的不同端口，而不是始终使用本地主机上的相同端口。这会暴露一个 LAN 服务，而不会像“退出节点”那样暴露整个网络。目标可以是由系统解析器解析的主机名，例如“5555:android.lan:5555”。 ([#128](https://github.com/tailscale/tailcat/pull/128); [#132](https://github.com/tailscale/tailcat/pull/132) 中的主机名 [](https://github.com/breken-ai))\n- `tailcatserve` 可以代理到本地 Unix 域套接字。以“/”或“unix:”开头的服务参数命名套接字；单独给出，如 `tailcatserve /run/git-annex/socket` 中，它需要连接到每个未提供服务的端口，因此客户端不需要端口号，并且作为映射目标，如 `8022:/run/app.sock` 中，它只需要该端口。如果套接字不存在，服务器将拒绝启动。 （[#93]（https://github.com/tailscale/tailcat/issues/93），由[]（https://github.com/matrss）请求；[#104]（https://github.com/tailscale/tailcat/pull/104）由[]（https://github.com/atirna）请求）\n- `tailcatserve --log` 将访问日志写入 stderr：当客户端被 `--allow` 允许或拒绝时的行，以及当其每个 TCP 连接或 UDP 流打开和关闭时的行，以及客户端的公钥、到达的端口和服务或退出节点目的地，以及路径是直接还是通过 DERP。它与“--verbose”分开。 （[#39]（https://github.com/tailscale/tailcat/issues/39）；[#99]（https://github.com/tailscale/tailcat/pull/99）由[]（https://github.com/sksingh2005），UDP在[#196]（https://github.com/tailscale/tailcat/pull/196）；也感谢[](https://github.com/avionicharshit-byte) 和 [](https://github.com/SriVishnu230707) 用于 [#127](https://github.com/tailscale/tailcat/pull/127) 和 [#137](https://github.com/tailscale/tailcat/pull/137))",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "nihui/h3-ncnn-vulkan": {
+    "last_tag": "20261201",
+    "desc_zh": "MiniMax-H3 的 ncnn 实现，用于从文本、关键帧或多模式参考生成视频和立体声音频",
+    "summary_zh": "<img width=\"2400\" height=\"2316\" alt=\"h3-ncnn-vulkan-20261201-update\" src=\"https://github.com/user-attachments/assets/dd83ed30-616b-4c26-936b-83cfb47b1a3d\" />",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "Nwflower/Reims-Go": {
+    "last_tag": "v0.2.12",
+    "desc_zh": "Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上运行带图形加速的 macOS 虚拟机",
+    "summary_zh": "- 添加默认启用的计算机使用扩展，用于 VM 屏幕截图、指针、键盘和文本输入，以及每个 VM 授权和 MCP 服务。 — [](https://github.com/bvzrays)\n- 从“帮助”菜单和“关于”页面打开官方网站和文档，使用中文或英文以匹配应用程序语言。请参阅 [reims.dev](https://reims.dev/en)。 — [](https://github.com/Nwflower)\n- 选择每个虚拟机的目标监视器。如果目标断开连接，窗口会回退到主监视器 ([#63](https://github.com/Nwflower/Reims-Go/pull/63))。 — [](https://github.com/reiasu2), [](https://github.com/yxc0915)",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "microsoft/markitdown": {
+    "last_tag": "v0.1.10",
+    "desc_zh": "用于将文件和 Office 文档转换为 Markdown 的 Python 工具。",
+    "summary_zh": "* feat(doc-intel)：通过 https://github.com/microsoft/markitdown/pull/1913 公开模型、功能、查询字段和结构化输出\n* 在 https://github.com/microsoft/markitdown/pull/2845 中的自述文件中阐明托管服务要求\n* 在 https://github.com/microsoft/markitdown/pull/2846 中显式设置默认 SpeechRecognition 端点",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
+  },
+  "zbezj/HEU_KMS_Activator": {
+    "last_tag": "65.0.1",
+    "desc_zh": "暂无项目描述",
+    "summary_zh": "更新日志：\r\n[2026.12.01] v65.0.1 更新说明：\r\n   1.修复将Office正式版识别成Preview版本的问题。\r\n   2.修复报错array variable的问题。\r\n\r\n   HEU_KMS_Activator_v65.0.1.exe\r\n   MD5: A9452CD89BAE4B0B5C215D119CFD51DE\r\n   SHA1: E64D035A49A34F9B8B5BD988BBB6E8545A3543D1\r\n   SHA256: B5888345E28",
+    "updated_at": "2026-12-04T06:54:48.435752+00:00"
   }
 }
