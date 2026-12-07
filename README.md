@@ -1,47 +1,220 @@
 # 📡 Starred 项目雷达看板
 > 🖥️ **交互式管理看板 (shadcn/ui)**：[👉 点击进入在线雷达看板 (https://stephenchou888.github.io/my-stars-digest/)](https://stephenchou888.github.io/my-stars-digest/)
 
-> **生成时间**：`2026-12-04` ｜ **关注项目总数**：`481` ｜ **本期更新**：`143` ｜ **弃坑预警**：`140`
+> **生成时间**：`2026-12-07` ｜ **关注项目总数**：`500` ｜ **本期更新**：`151` ｜ **弃坑预警**：`141`
 
 | 统计指标 | 数量 | 状态提示 |
 | :--- | :---: | :--- |
-| 🌟 总关注库 | **481** | [进入 shadcn 在线看板管理](https://stephenchou888.github.io/my-stars-digest/) |
-| 🚀 近期有更新 | **143** | 涵盖 6 个分类 |
-| 🛑 建议清理/弃坑 | **140** | 建议取消 Star 保持关注列表整洁 |
+| 🌟 总关注库 | **500** | [进入 shadcn 在线看板管理](https://stephenchou888.github.io/my-stars-digest/) |
+| 🚀 近期有更新 | **151** | 涵盖 6 个分类 |
+| 🛑 建议清理/弃坑 | **141** | 建议取消 Star 保持关注列表整洁 |
 
 ---
 ## 🧭 领域分类速览导航
 
-- [🤖 AI 与智能体生态 (85)](#-AI-与智能体生态)
-- [🛠️ 系统与开发者工具 (6)](#-系统与开发者工具)
+- [🤖 AI 与智能体生态 (91)](#-AI-与智能体生态)
+- [📦 实用开源精选 (9)](#-实用开源精选)
+- [🛠️ 系统与开发者工具 (7)](#-系统与开发者工具)
 - [📝 效率办公与创作 (15)](#-效率办公与创作)
 - [🎬 影音媒体与下载 (19)](#-影音媒体与下载)
-- [📦 实用开源精选 (8)](#-实用开源精选)
 - [🌐 网络与代理技术 (10)](#-网络与代理技术)
 
 ---
 
 ## <span id="-AI-与智能体生态">🤖 AI 与智能体生态</span>
 
-### 📦 [maitrungduc1410/NativeScreen](https://github.com/maitrungduc1410/NativeScreen)
-`⭐ Stars: 43` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.12](https://github.com/maitrungduc1410/NativeScreen/releases/tag/v1.0.12) (2026-11-25)`
+### 📦 [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video)
+`⭐ Stars: 16,870` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.0](https://github.com/JuneYaooo/rea-video/releases/tag/v0.1.0) (2026-11-11)`
 
-> **简介**：适用于 macOS 和 Windows 的免费开源屏幕录像机和演示视频编辑器。自动缩放、平滑光标、字幕和多轨时间轴。
+> **简介**：Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。
 
 **💡 核心亮点更新 (中文)**：
-**完整变更日志**：https://github.com/maitrungduc1410/NativeScreen/compare/v1.0.10...v1.0.12
+- 四层逐级展开：卡片 → 概览和地图 → 时间线（一行一镜）→ 单镜文件，最后才是完整数据。一条 3 分钟口播读到概览约 2k token，完整数据约 19 万 token。
+- 每个文件开头写着自己的 token 数；看到的和推断的分开写，时间线里推断的键名带 `~`。
+- 字段有 JSON Schema（`rea_video/reel.schema.json`）。`rea-video reel out/ref --check` 检查一个目录是否合格，`reel.read()` 读出结构化数据。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-**Full Changelog**: https://github.com/maitrungduc1410/NativeScreen/compare/v1.0.10...v1.0.12
+## 视频拆解标准包 Reel，报告重写，音效单独分离
+
+这一版定下了视频拆解的标准包格式：拆片包（Reel）。拆一条视频现在得到两样东西：给人看的报告（HTML / PDF），和给模型、下游项目读的拆片包。格式介绍和规范见 [docs/reel.md](https://github.com/JuneYaooo/rea-video/blob/v0.1.0/docs/reel.md)。
+
+**拆片包 Reel**
+- 四层逐级展开：卡片 → 概览和地图 → 时间线（一行一镜）→ 单镜文件，最后才是完整数据。一条 3 分钟口播读到概览约 2k token，完整数据约 19 万 token。
+- 每个文件开头写着自己的 token 数；看到的和推断的分开写，时间线里推断的键名带 `~`。
+- 字段有 JSON Schema（`rea_video/reel.schema.json`）。`rea-video reel out/ref --check` 检查一个目录是否合格，`reel.read()` 读出结构化数据。
+- 拆解时自动生成；旧的输出目录用 `rea-video reel out/ref` 补出来。
+
+**给人看的报告**
+- 从上往下：一句话结论 → 核心看点（开头怎么抓人、能火的几处做法，写明第几秒）→ 画面 / 包装 / 声音三层 → 叙事线 → 分镜表 → 照着复刻的步骤和每步细节 → 参考细节。每样信息只出现一次。
+- 分镜表每镜分「画面里看得到的」和「工具推断的制作方式」。
+- 判断依据写明是谁看的：工具测量、看图模型、AI 助手看图复核、用户纠正。
+- `rea-video pdf out/ref` 用本机 Chrome 打印成 PDF；正文折叠内容展开，时间轴、逐镜取证这类查阅数据保持折叠。
+
+**复刻方案**
+- 每个 AI 生成单元写明要喂什么：首帧、尾帧、参考图、参考视频，各自从哪来、为什么要。首尾帧和参考素材不能放进同一个请求的模型（如 Seedance 2.x），每个单元只选一种：要保住商品和人物长相时用参考图，只锁构图时用首尾帧。
+- Seedance 2.0 的能力补全：一次能出多个镜头，参考图 9 张、参考视频和音频各 3 段，时长 4–15 秒。默认按它规划，不再换成 2.5。能力地图新增 `exclusive_inputs` 字段。
+- 同一段成片在片中用了两次（开头先放预告、结尾完整放）时，只生成一次，剪辑时放到两处。
+- 拍摄场次和生成单元优先按看图认出的场景分组，特写和中景不会因为颜色不同被拆开。
+
+**声音**
+- 音效单独分离：新增对白 / 音乐 / 音效三轨分离（BandIt v2），音效从音效轨上找，不再在混音里找突然变响的点，人声的爆破音和配乐的鼓点不会再算成音效。在混了 12 个已知音效的 60 秒口播上，找到的从 1 个变成 8 个。
+- 听起来一样的音效合并成一种，写明用了几次、在哪几秒；每种能直接试听，试听片段听不到人声和配乐。
+- 只列卡在字幕、贴纸、切镜上的后期音效；画面自带的环境声、动作声不算。
+
+**判断**
+- 只有 AI 助手看图复核、没有看图模型时，复核的判断可以跳出工具的前两名（融合结果要正是复核选的类别，且这一镜没有 24→30 这类帧率证据）。相机拍真实手机屏幕的画面不会再停在「3D / 代码渲染」。
+- 30fps 文件里每隔一帧重复，不再当成 24fps 素材的证据（那是画面几乎不动）。
+- 复核时列出每镜后期加的字幕，画面里拍到的手机界面、包装上的字不再算成字
+```
+</details>
+
+---
+### 📦 [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G)
+`⭐ Stars: 584` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.8](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G/releases/tag/v0.2.8) (2026-12-07)`
+
+> **简介**：通过 MCP 将 Gemini Web 和 Google AI Studio 转变为本地编码代理 — 自动读取/编辑本地项目、运行命令和循环工具调用。增强型 MCP SuperAssistant 分支，支持 WebCodex 和 RTK。
+
+**💡 核心亮点更新 (中文)**：
+**完整变更日志**：https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G/compare/v0.2.7...v0.2.8
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+**Full Changelog**: https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G/compare/v0.2.7...v0.2.8
+```
+</details>
+
+---
+### 📦 [krillinai/OpenCreator](https://github.com/krillinai/OpenCreator)
+`⭐ Stars: 14,929` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.3.5](https://github.com/krillinai/OpenCreator/releases/tag/v3.3.5) (2026-12-07)`
+
+> **简介**：前身为 KrillinAI，适用于 120 多种语言的视频翻译和配音工具。由 Codex 提供支持的面向创作者的开源 AI 工作区。视频下载、视频翻译、创建视频、图像、音频，并在一个地方使用 Agent 进行编辑。适用于 YouTube、TikTok、Instagram 等社交媒体。
+
+**💡 核心亮点更新 (中文)**：
+- 改进了初始转录请求遇到网络错误时的恢复。 OpenCreator 在重新提交之前会检查原始请求。
+- 当当前运行时不支持配置的本地提供程序时，通过选择可用的本地提供程序来改进本地转录设置。
+- 改进了视频配音计时和字幕对齐。任务进度现在区分语音生成、定时调整、对齐和视频渲染。
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+# OpenCreator v3.3.5
+
+## What's New
+
+- Improved recovery when the initial transcription request encounters a network error. OpenCreator checks the original request before resubmitting it.
+- Improved local transcription setup by selecting an available local provider when the configured local provider is not supported by the current Runtime.
+- Improved video dubbing timing and subtitle alignment. Task progress now distinguishes speech generation, timing adjustments, alignment, and video rendering.
+- Added more specific Auto Clips guidance when platform captions are unavailable and fallback transcription is rate-limited, lacks credits, is still being verified, or finds no usable speech.
+- Removed the new-project entry points for Stick Figure Animation. Existing projects and their outputs remain accessible.
+
+## OpenCreator Desktop
+
+| Platform | Installer |
+| --- | --- |
+| macOS Apple Silicon | [OpenCreator-3.3.5-mac-arm64.dmg](https://github.com/krillinai/OpenCreator/releases/download/v3.3.5/OpenCreator-3.3.5-mac-arm64.dmg) |
+| macOS Intel | [OpenCreator-3.3.5-mac-x64.dmg](https://github.com/krillinai/OpenCreator/releases/download/v3.3.5/OpenCreator-3.3.5-mac-x64.dmg) |
+| Windows x64 | [OpenCreator-3.3.5-win-x64.exe](https://github.com/krillinai/OpenCreator/releases/download/v3.3.5/OpenCreator-3.3.5-win-x64.exe) |
+
+## KrillinAI Server
+
+| Platform | Server Binary |
+| --- | --- |
+| macOS Apple Silicon | [KrillinAI-Server-3.3.5-mac-arm64.tar.gz](https://github.com/krillinai/OpenCrea
+```
+</details>
+
+---
+### 📦 [Hao0321/Editkin](https://github.com/Hao0321/Editkin)
+`⭐ Stars: 1,264` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.34.3](https://github.com/Hao0321/Editkin/releases/tag/v0.34.3) (2026-12-05)`
+
+> **简介**：Editkin 的社区资源，这是一款本地优先的视频编辑器，具有可编辑的时间线和结构化的 AI 命令
+
+**💡 核心亮点更新 (中文)**：
+- **Windows**：下載 `Editkin_0.34.3_windows_x64-setup.exe` 執行。沒有數位簽章，SmartScreen 出現時點「其他資訊」→「仍要執行」。已裝 0.34.2、0.34.1、0.34.0、0.33.0、0.32.0、0.31.0、0.30.0 或 0.17.0 的人直接執行新安裝檔，設定、AI 旁白和語音辨識模型都會保留。
+- **從 0.34.2、0.34.1、0.34.0 或 0.33.0 在 Editkin 裡更新**：設定 › 更新 →「現在更新」，Editkin 會自己從 GitHub 下載這版、核對 SHA-256，不經過瀏覽器。這版放上 GitHub 之後才看得到這個更新，所以這一步在發佈前沒辦法實際按過；遇到問題就直接下載上面的安裝檔。
+- **macOS**（需要 macOS 12.5 以上，Intel 與 Apple 晶片通用）：下載 `Editkin_0.34.3_universal.dmg`，把 Editkin 拖到「應用程式」再打開。還沒有 Apple 公證，第一次會被擋：
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+**Editkin 0.34.3（Windows x64／macOS，未簽章）**
+
+重點：從「挑一個樣子」選好再開剪，不會再一開始就失敗
+
+- **Windows**：下載 `Editkin_0.34.3_windows_x64-setup.exe` 執行。沒有數位簽章，SmartScreen 出現時點「其他資訊」→「仍要執行」。已裝 0.34.2、0.34.1、0.34.0、0.33.0、0.32.0、0.31.0、0.30.0 或 0.17.0 的人直接執行新安裝檔，設定、AI 旁白和語音辨識模型都會保留。
+- **從 0.34.2、0.34.1、0.34.0 或 0.33.0 在 Editkin 裡更新**：設定 › 更新 →「現在更新」，Editkin 會自己從 GitHub 下載這版、核對 SHA-256，不經過瀏覽器。這版放上 GitHub 之後才看得到這個更新，所以這一步在發佈前沒辦法實際按過；遇到問題就直接下載上面的安裝檔。
+- **macOS**（需要 macOS 12.5 以上，Intel 與 Apple 晶片通用）：下載 `Editkin_0.34.3_universal.dmg`，把 Editkin 拖到「應用程式」再打開。還沒有 Apple 公證，第一次會被擋：
+  - **macOS 15 Sequoia 以後**：跳出「未打開「Editkin」」時按「完成」→ 打開「系統設定 → 隱私權與安全性」，捲到最下面按「強制打開」→ 輸入密碼 → 再開一次 Editkin，選「強制打開」。
+  - macOS 12～14：在「應用程式」裡對 Editkin 按右鍵 →「打開」。
+  - 還是打不開，或顯示「已損毀」：照附件 `MAC_INSTALL.md` 第 4 節（有圖、五種語言）。請不要關掉整台 Mac 的 Gatekeeper。
+- 安裝時如果 Editkin、Claude Code 或 Codex 還開著，安裝程式會說明是哪個程式占用，請你關掉再按「重試」。
+
+**這版修了什麼**
+- **從樣子圖庫開剪一定失敗**：0.34.0 起，在開始畫面或「自動剪輯」視窗「挑一個樣子」之後按開剪，每次都失敗，引擎根本沒有開始剪（問題報告裡的錯誤代碼是 ENGINE_TASK_MAKE_VIDEO_CORE_INPUT_INVALID）。原因是 App 把你選的主題和模板交給引擎時，電腦端的檢查還不認得這兩項，整個請求就被擋下。現在主題和模板會照常交給引擎，剪出來的片用的是你選的主題和模板。沒有挑樣子的剪法沒有改。
+
+**之前從樣子圖庫開剪失敗的人**：請更新到這版，再按一次開剪。還是失敗的話，到「設定 › 回報問題」按「複製報告」，貼給我們（Discord 或 Line 都可以）。報告不含影片、專案內容和帳號名稱。
+
+**已知限制**
+- 開著「畫面編輯」調光暈時，偶爾要等約 3 秒畫面才更新（實測 p95 約 2.7 秒，0.33.0 約 0.35 秒）。不會再卡住不動，但比 0.33.0 慢，之後的版本會修。
+- 其他功能、修正和已知限制都和 0.34.2、0.34.1、0.34.0 一樣，請看那幾版的發佈說明。
+
+SHA-256
+- Windows `Editkin_0.34.3_windows_x64-setup.exe`：`ae9721b1da8572b43046c1ba46f94191be6018dd9e3a5cc1c4c7384ebcca523a`
+- macOS `Editkin_0.34.3_unive
+```
+</details>
+
+---
+### 📦 [AmyraxVPN-Main/Amyrax-Panel](https://github.com/AmyraxVPN-Main/Amyrax-Panel)
+`⭐ Stars: 65` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.12.1](https://github.com/AmyraxVPN-Main/Amyrax-Panel/releases/tag/v1.12.1) (2026-11-30)`
+
+> **简介**：多协议 VPN 面板，具有用户管理、流量配额、智能订阅和现代波斯语界面。
+
+**💡 核心亮点更新 (中文)**：
+- 自动检测 single-box 1.11 与 1.12+ 客户端并提供匹配的 DNS 和路由模式。
+- 限制默认单盒配置文件大小，以防止大型节点列表上的移动 TUN 内存耗尽。
+- 删除运营商中间件丢弃的 TCP Fast Open 标志，并排除不受支持的 Cloudflare HTTPUpgrade 预设。
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+Improved sing-box mobile/desktop connection reliability and Iran carrier compatibility.
+
+- Detect sing-box 1.11 vs 1.12+ clients automatically and serve the matching DNS and routing schema.
+- Cap default sing-box profile size to prevent mobile TUN memory exhaustion on large node lists.
+- Remove TCP Fast Open flags dropped by carrier middleboxes and exclude unsupported Cloudflare HTTPUpgrade presets.
+- Validated end-to-end auto-select traffic with both sing-box 1.11.15 and 1.12.9.
+```
+</details>
+
+---
+### 📦 [maitrungduc1410/NativeScreen](https://github.com/maitrungduc1410/NativeScreen)
+`⭐ Stars: 43` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.13](https://github.com/maitrungduc1410/NativeScreen/releases/tag/v1.0.13) (2026-12-06)`
+
+> **简介**：适用于 macOS 和 Windows 的免费开源屏幕录像机和演示视频编辑器。自动缩放、平滑光标、字幕和多轨时间轴。
+
+**💡 核心亮点更新 (中文)**：
+**完整变更日志**：https://github.com/maitrungduc1410/NativeScreen/compare/v1.0.12...v1.0.13
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+**Full Changelog**: https://github.com/maitrungduc1410/NativeScreen/compare/v1.0.12...v1.0.13
 ```
 </details>
 
 ---
 ### 📦 [getopenscreen/openscreen](https://github.com/getopenscreen/openscreen)
-`⭐ Stars: 8,765` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.4.0](https://github.com/getopenscreen/openscreen/releases/tag/v2.4.0) (2026-11-23)`
+`⭐ Stars: 8,986` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.4.0](https://github.com/getopenscreen/openscreen/releases/tag/v2.4.0) (2026-11-23)`
 
 > **简介**：录制您的屏幕，发送演示。免费开源、GPU 加速、无水印、无需订阅。 Windows、macOS、Linux。积极维护。
 
@@ -71,14 +244,14 @@ If OpenScreen saves you time, a star on the repo helps others find it.
 
 ---
 ### 📦 [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft)
-`⭐ Stars: 19,760` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.54.1](https://github.com/tangency-labs/solidcraft/releases/tag/v0.54.1) (2026-12-02)`
+`⭐ Stars: 20,239` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.57.0](https://github.com/tangency-labs/solidcraft/releases/tag/v0.57.0) (2026-12-06)`
 
 > **简介**：SolidCraft：一个用纯 Rust 构建的开源参数化 3D CAD 应用程序。通过 MCP 实现桌面、Web 和自动化。
 
 **💡 核心亮点更新 (中文)**：
-- **Windows：** `SolidCraft-0.54.1-windows-x64.exe` 按原样运行。或者安装`.msi`，或者解压
-- **macOS 11+**（Apple 芯片和 Intel）：打开“.dmg”并将“SolidCraft.app”拖到“应用程序”上。
-- **Linux**（x86_64 和 aarch64，glibc 2.35+）：`.AppImage`（`chmod +x`，然后运行它），
+- **零件、装配体和工程图作为自己的文件。** 设计可以保留为一个**统一设计**（`.sc`，仍然是默认设置，保留所有内容），也可以是 **链接设计**：`.scprt` 文件中的零件、`.scasm` 文件中的装配体以及相互链接的 `.scdwg` 文件中的工程图。两者自由搭配，外延只是一个标签。 **文件 › 新零件**、**新装配体** 和 **新工程图文件** 开始一个； **另存为零件文件**将组件移动到其自己的“.scprt”中并将其链接到同一位置，而**拆分为零件文件**对设计顶部的每个组件执行此操作。绘图模板另存为“.scdwgt”（“.scdwg”模板仍然打开）。每种类型都可以通过文件管理器在 SolidCraft 中打开，并带有自己的图标。
+- **3D 注释。** **检查 › 测量 › 添加注释**，或视图右键菜单中的 **在此处添加注释**，将注释固定到模型上的点。在其标注处输入；双击进行编辑，删除将其删除，每一项都是一个撤消步骤。
+- **更快的圆角。** 编辑圆角或倒角会为其预览构建一次圆角，而“确定”则采用预览的圆角而不是再次构建它：在报告的样条曲线设计上，编辑圆角（预览，然后“确定”）需要 2.2 秒，而不是 0.56.0 中的 8.8 秒，而“确定”几乎是即时的（0.17 秒而不是 4.5 秒）。样条边缘上的倒圆及其之后的检查工作量较少（圆角速度快 7% 到 17%，检查速度快 16% 到 35%，相同实体），较早圆角上的圆角检查速度更快，轮缘圆角并排测量其导轨之后的实体检查，以及小圆角与大圆角相遇的拐角的构建速度大约快 30%。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -91,7 +264,7 @@ parameter to watch the timeline rebuild. [Documentation](https://docs.solidcraft
 [issues](https://github.com/bherbruck/solidcraft/issues). AI agents can model with it over MCP:
 `solidcraft-cli mcp` ([how](https://docs.solidcraft.io/guide/mcp.html)).
 
-**What's new** in SolidCraft 0.54.1 is listed below, and the
+**What's new** in SolidCraft 0.57.0 is listed below, and the
 [roadmap detail](https://github.com/bherbruck/solidcraft/blob/main/docs/roadmap-detail.md#known-limitations) lists
 the known limitations. Designs from every earlier version open in this one.
 
@@ -111,38 +284,70 @@ changed too, so macOS asks once more for the permissions it had granted.
 </details>
 
 ---
-### 📦 [scenario-labs/skills](https://github.com/scenario-labs/skills)
-`⭐ Stars: 4,756` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [skills-v0.63.0](https://github.com/scenario-labs/skills/releases/tag/skills-v0.63.0) (2026-11-22)`
+### 📦 [Chisiki1/muse-agent-operations-kit](https://github.com/Chisiki1/muse-agent-operations-kit)
+`⭐ Stars: 293` &nbsp;|&nbsp; `💻 语言: Other` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.0.0](https://github.com/Chisiki1/muse-agent-operations-kit/releases/tag/v2.0.0) (2026-12-05)`
 
-> **简介**：从任何 AI 代理处获取可立即投入生产的图像、视频、音频和 3D：通过场景 MCP 以及驱动 Blender、Maya、ZBrush、Unreal 和 Unity 的专家团队，选择正确的模型、购买前定价并保持角色和品牌一致的技能。
+> **简介**：用于个人 AI 代理操作 (Muse) 的采用套件，以及两个通用技能文档 - 缺陷发现以及缺陷修复和验证循环。仅提供日语和英语的设计和程序。
 
 **💡 核心亮点更新 (中文)**：
-* **scenario-blender-animation：** 测量密集剪辑上的脚滑（[#358](https://github.com/scenario-labs/skills/issues/358)） ([bbcf395](https://github.com/scenario-labs/skills/commit/bbcf395cbfa22e2a923045d2d00201988ced9df7))
-* **scenario-blender-expert:** 位于地平面上的门部件 ([932df75](https://github.com/scenario-labs/skills/commit/932df7551696a7c5c5381ad8be50f5214cedafc8))
-* **scenario-blender-rigging:** 在现有骨架上放置一个新主体 ([#360](https://github.com/scenario-labs/skills/issues/360)) ([cf3f0e5](https://github.com/scenario-labs/skills/commit/cf3f0e51febfa032fdbebaf2d52a450592241e94))
+- 自己改善システムの全面見直し（両方向の監査）を行い、公開側の記述を処分後の実態へ一致させた。判定は「定期の場で回る」書き方を改め、資産に触れた作業の場で即時に行い、週次・月次は期限超過の棚卸し（漏れ検出）と強制トリアージに限る形へ統一
+- 台帳の役割分担を明記した。台帳は複数とし、登録と状態の正本／判定と予定日の正本を分け、同じ内容を相互に転記しない。採用のように状態管理の正本が移った台帳は、履歴として凍結する形を明記
+- 効果測定に分類（測定中／機会待ち／方法の記述なし）を導入し、未測定分を分類して管理する形へ変更。実行記録は保持期間のある仕組みではなく永続する記録面に残し、「記録がない」ことと「実行されていない」ことを別の所見として分ける原則を追加
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-## [0.63.0](https://github.com/scenario-labs/skills/compare/skills-v0.62.0...skills-v0.63.0) (2026-11-22)
+## Version 2.0 — 2026-12-05
+
+- 自己改善システムの全面見直し（両方向の監査）を行い、公開側の記述を処分後の実態へ一致させた。判定は「定期の場で回る」書き方を改め、資産に触れた作業の場で即時に行い、週次・月次は期限超過の棚卸し（漏れ検出）と強制トリアージに限る形へ統一
+- 台帳の役割分担を明記した。台帳は複数とし、登録と状態の正本／判定と予定日の正本を分け、同じ内容を相互に転記しない。採用のように状態管理の正本が移った台帳は、履歴として凍結する形を明記
+- 効果測定に分類（測定中／機会待ち／方法の記述なし）を導入し、未測定分を分類して管理する形へ変更。実行記録は保持期間のある仕組みではなく永続する記録面に残し、「記録がない」ことと「実行されていない」ことを別の所見として分ける原則を追加
+- 死活の判定は対象の実体側の証跡で行い、取得できない場合は「測れていない」と明示する形へ変更
+- 宣言台帳を新設した。会話で述べた対策・決定・教訓は、発生時点で台帳の行として持ち、実ファイルへの書き込みと読み戻し確認でだけ「閉じた」になる
+- 指摘の受け付け台帳を新設した。本人の指摘・訂正を受けた時点で台帳の項目として記録し、処分（事例としての登録／恒常指示・スキル・仕様への反映／その場の修正のみで閉じる理由）が付くまで開いたままにする。処分には、作った判断点の名前・その発火点・次に測る機会の3点を必須とする
+- 変更・終了の場での処分（退役・移行・記録面の処分までを、その変更の完了条件に含める）を追加し、定義や記録だけを残置しない形にした
+- 発見の導出を、前提の機械抽出と固定文法の問い生成へ転換した。枠・観点は優先づけの索引へ位置づけ直し、完全性は前提の総数・処分済み数・未処分の一覧で数える
+- 監督の照合項目（共有資源への負荷の一報、節目での次段準備の点検、閉鎖の受付照合、行単位の帰属を命じないこと、外部調査の並行発射、開始証跡が戻るまで開始と報告しないこと）を新設
+- 評価の計器を目的関数の2軸（直った対象そのもの／そこまでの時間）へ一本化し、失敗のたびに文章を足す代謝を止める形にした。外部報告の中継の規律（照合が完了するまでは観測事実と「分類は照合中」までしか言い切らない）を追加
+- 不具合系スキル文書を更新した。「不具合発見」には不具合の定義ゲート（機構として根本原因が実コードとオフライン再現で確定し、修正方針が決まったものだけを不具合として登録し、未特定は特定待ちへ分離する）と前提ベースの導出を、「不具合修正と検証のループ」には4工程の棲み分けの統合定義と移行点の照合、未裁定の失敗の扱い（証跡つき仮分類で継続し、裁定は節目に集約する）を追加
+- READMEに英語の入口（English summary）を設けた
+```
+</details>
+
+---
+### 📦 [scenario-labs/skills](https://github.com/scenario-labs/skills)
+`⭐ Stars: 4,870` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [skills-v0.63.1](https://github.com/scenario-labs/skills/releases/tag/skills-v0.63.1) (2026-12-06)`
+
+> **简介**：从任何 AI 代理处获取可立即投入生产的图像、视频、音频和 3D：通过场景 MCP 以及驱动 Blender、Maya、ZBrush、Unreal 和 Unity 的专家团队，选择正确的模型、购买前定价并保持角色和品牌一致的技能。
+
+**💡 核心亮点更新 (中文)**：
+* **scenario-gemini-omni:** 通往 Gemini Omni 1.2 成员的路线 ([#466](https://github.com/scenario-labs/skills/issues/466)) ([8260ff5](https://github.com/scenario-labs/skills/commit/8260ff5b4ff75269221797ceec9a61013d3fdbb0))
+* **scenario-kinetic-film：** 缩小三个渲染指导差距 ([#490](https://github.com/scenario-labs/skills/issues/490)) ([0df5fd9](https://github.com/scenario-labs/skills/commit/0df5fd933c0abb67bf9b89c98d68d5d4fdfd50bf))
+* **scenario-kinetic-music-video:** 在 linux 锁中取消拉动 av 18.1.0 ([#469](https://github.com/scenario-labs/skills/issues/469)) ([b1354d7](https://github.com/scenario-labs/skills/commit/b1354d7893b63bc0667f6b4bcae0f0ee1eaac99d))
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+## [0.63.1](https://github.com/scenario-labs/skills/compare/skills-v0.63.0...skills-v0.63.1) (2026-12-06)
 
 
-### Features
+### Bug Fixes
 
-* **scenario-blender-animation:** measure foot slip on dense clips ([#358](https://github.com/scenario-labs/skills/issues/358)) ([bbcf395](https://github.com/scenario-labs/skills/commit/bbcf395cbfa22e2a923045d2d00201988ced9df7))
-* **scenario-blender-expert:** gate parts that stand on a ground plane ([932df75](https://github.com/scenario-labs/skills/commit/932df7551696a7c5c5381ad8be50f5214cedafc8))
-* **scenario-blender-rigging:** put a new body on an existing skeleton ([#360](https://github.com/scenario-labs/skills/issues/360)) ([cf3f0e5](https://github.com/scenario-labs/skills/commit/cf3f0e51febfa032fdbebaf2d52a450592241e94))
-* **scenario-blender-rigging:** robust garment weight transfer and a garment depth check ([#359](https://github.com/scenario-labs/skills/issues/359)) ([1338595](https://github.com/scenario-labs/skills/commit/13385958c76b956f1d4b3398e98a94479837d6f0))
-* **scenario-delete-restore:** delete safely and restore within 30 days ([31fe04f](https://github.com/scenario-labs/skills/commit/31fe04f80995f7191d1bddbf2bb7acd75c29a921))
-* **scenario-seedream:** route to Seedream 5.5 and retired successors ([0cb43a9](https://github.com/scenario-labs/skills/commit/0cb43a9d0c9ba72de8fe93b9dc5d206a26efdae3))
-* **scenario-video-to-motion:** capture performers hidden by others ([3fe4248](https://github.com/scenario-labs/skills/commit/3fe4248f5952daf823d0ff5
+* **scenario-gemini-omni:** route to Gemini Omni 1.2 members ([#466](https://github.com/scenario-labs/skills/issues/466)) ([8260ff5](https://github.com/scenario-labs/skills/commit/8260ff5b4ff75269221797ceec9a61013d3fdbb0))
+* **scenario-kinetic-film:** close three render guidance gaps ([#490](https://github.com/scenario-labs/skills/issues/490)) ([0df5fd9](https://github.com/scenario-labs/skills/commit/0df5fd933c0abb67bf9b89c98d68d5d4fdfd50bf))
+* **scenario-kinetic-music-video:** unpin yanked av 18.1.0 in the linux lock ([#469](https://github.com/scenario-labs/skills/issues/469)) ([b1354d7](https://github.com/scenario-labs/skills/commit/b1354d7893b63bc0667f6b4bcae0f0ee1eaac99d))
+* **scenario-text-overlay:** support Arabic RTL shaping and bidi layout ([#501](https://github.com/scenario-labs/skills/issues/501)) ([276ccda](https://github.com/scenario-labs/skills/commit/276ccda5d2fd738a0640c0751cdcb19312d65a6a))
+* **scenario-video-editing:** drop the retired Wan reframe member ([9caf879](https://github.com/scenario-labs/skills/commit/9caf879176ee3ceb14cf43e12a49adb761d03efe))
+* **scenario-wan:** route to Wan 3.0 and skip deprecated members ([#465](https://github.com/scenario-labs/skills/issues/465)) ([9caf879](https://github.com/scenario-labs/skills/commit/9caf879176ee3ceb14cf43e12a49adb761d03efe))
+* **scenario-workflows:** read the prompt cap from the model sc
 ```
 </details>
 
 ---
 ### 📦 [tailscale/tailcat](https://github.com/tailscale/tailcat)
-`⭐ Stars: 11,935` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) (2026-11-23)`
+`⭐ Stars: 12,214` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) (2026-11-23)`
 
 > **简介**：类似于 netcat，但通过 Tailscale 的数据平面，没有 Tailscale 的控制平面
 
@@ -169,67 +374,84 @@ changed too, so macOS asks once more for the permissions it had granted.
 
 ---
 ### 📦 [Nwflower/Reims-Go](https://github.com/Nwflower/Reims-Go)
-`⭐ Stars: 2,128` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.12](https://github.com/Nwflower/Reims-Go/releases/tag/v0.2.12) (2026-12-02)`
+`⭐ Stars: 2,860` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.15](https://github.com/Nwflower/Reims-Go/releases/tag/v0.2.15) (2026-12-05)`
 
 > **简介**：Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上运行带图形加速的 macOS 虚拟机
 
 **💡 核心亮点更新 (中文)**：
-- 添加默认启用的计算机使用扩展，用于 VM 屏幕截图、指针、键盘和文本输入，以及每个 VM 授权和 MCP 服务。 — [](https://github.com/bvzrays)
-- 从“帮助”菜单和“关于”页面打开官方网站和文档，使用中文或英文以匹配应用程序语言。请参阅 [reims.dev](https://reims.dev/en)。 — [](https://github.com/Nwflower)
-- 选择每个虚拟机的目标监视器。如果目标断开连接，窗口会回退到主监视器 ([#63](https://github.com/Nwflower/Reims-Go/pull/63))。 — [](https://github.com/reiasu2), [](https://github.com/yxc0915)
+- `reims-go-v0.2.15-windows-amd64.exe`：单文件，免安装。双击打开界面，带子命令即在终端运行（如 `reims-go vm list`）；
+- `reims-go-v0.2.15-windows-amd64.zip`：较小的下载，解压后得到相同的 EXE。
+- `SHA256SUMS.txt` 包含 EXE 和 ZIP 的 SHA256。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-[中文](#cn-v0.2.12) | [English](#en-v0.2.12)
+[中文](#cn-v0.2.15) | [English](#en-v0.2.15)
 
 ### 下载
 
-- `reims-go-v0.2.12-windows-amd64.exe`：单文件，免安装。双击打开界面，带子命令即在终端运行（如 `reims-go vm list`）；
-- `reims-go-v0.2.12-windows-amd64.zip`：较小的下载，解压后得到相同的 EXE。
+- `reims-go-v0.2.15-windows-amd64.exe`：单文件，免安装。双击打开界面，带子命令即在终端运行（如 `reims-go vm list`）；
+- `reims-go-v0.2.15-windows-amd64.zip`：较小的下载，解压后得到相同的 EXE。
 - `SHA256SUMS.txt` 包含 EXE 和 ZIP 的 SHA256。
 
 首次安装与使用说明见官网的 [快速开始](https://reims.dev/docs/quick-start)。
 
-当前稳定版运行时为 [Portable Runtime 2df30ff (stable)](https://github.com/reims-go/reims-vgpu/releases/tag/runtime-2df30ff)，已经装过的不用重装。
+<h3 id="cn-v0.2.15">问题修复</h3>
 
-<h3 id="cn-v0.2.12">重点更新</h3>
+- 插件退出或长时间不再调用后，宿主替它抬起按住的输入时若释放失败会自动重试，不再让修饰键一直卡在客体里。释放期间插件新按下的键不会被误抬起，也不会从宿主记录中丢失。 — [@Nwflower](https://github.com/Nwflower)
+- 主运行时发布仓库无法访问时，自动从 `Nwflower/Reims-Go` 检查可用运行时。 — [@Nwflower](https://github.com/Nwflower)
 
-- 支持将 Windows 文件、图片和文本直接拖入 macOS 虚拟机窗口。修复重复复制或从挂起恢复后，宿主机到虚拟机的剪贴板同步失效问题。可在客体内重新安装 Guest Tools 升级至 `v14`。 [#84](https://github.com/Nwflower/Reims-Go/pull/84)
-- Npcap 桥接支持为每台虚拟机选择有线或无线网卡，并在运行中切换出口。 [#54](https://github.com/Nwflower/Reims-Go/pull/54)
-- 新增虚拟机交互扩展，支持按虚拟机授权截图、鼠标、键盘和文本输入，并提供 MCP 服务。 [#92](https://github.com/Nwflower/Reims-Go/pull/92)
-- 稳定版运行时升级至 `2df30ff`，修复部分 AMD 驱动下的启动黑屏与渲染错误，并在 RX 6500M 和 RTX A5000 上通过冷启动、同版本挂起恢复和正常关机验证。 [运行时公告](https://github.com/reims-go/reims-vgpu/releases/tag/runtime-2df30ff)
-- VirtIO 系统盘使用独立 I/O 线程并传递 TRIM。修复 Windows 用户态 NAT 在大量套接字活跃时丢失 UDP 回包的问题。 [QEMU #1](https://github.com/reims-go/qemu-reims-vgpu/pull/1)
+<h3 id="en-v0.2.15">Bug Fixes</h3>
 
-### 新增功能
+- When the host lifts input a plugin left held and that release fails, it now retries instead of leaving a modifier stuck in the guest. A key the plugin pressed while a release was in flight is no longer lifted by mistake or dropped from the host's record. — [@Nwflower](https://github.com/Nwflower)
+- Check `Nwflower/Reims-Go` for available runtimes when the primary runtime release repository is unavailable. — [@Nwflower](https://github.com/Nwflower)
 
-- 新增默认启用的「虚拟机交互」扩展，统一处理虚拟机截图、鼠标、键盘与文本输入；新增按虚拟机授权的插件控制通道和 MCP 服务。 — [@bvzrays](https://github.com/bvzrays)
-- 「帮助」菜单和「关于」页新增官方网站与使用文档入口，按界面语言打开 [reims.dev](https://reims.dev/) 的中文或英文页面。 — [@Nwflower](https://github.com/Nwflower)
-- 可为每台虚拟机指定目标显示器。目标显示器断开时，窗口回退到主显示器（[#63](https://github.com/Nwflower/Reims-Go/pull/63)）。 — [@reiasu2](https://github.com/reiasu2), [@yxc0915](https://gi
+### 已知限制
+
+- 没有代码签名，第一次运行时 Windows SmartScreen 会拦截，需要点「更多信息」→「仍要运行」。
+
+### 许可证
+
+Reims-Go 自身代码采用 Apache-2.0 许可证。运行时组件按各自的 GPL/LGPL 许可证分发，对应源码与许可证文本随运行时 Release 一起提供。
+
+本应用不包含、也不分发任何 Apple 系统文件；macOS 安装包由你的电脑直接从 Apple 服务器下载。macOS 的软件许可只允许在 Apple 硬件上运行 macOS 虚拟机，使用前请自行确认合规。
+
+完整更新日志见 [CHANGELOG.md](https://github.com/Nwflower/Reims-Go/blob/main/CHANGELOG.md) · 完整提交对比：[v0.2.14...v0.2.15](https://github.com/Nwflower/Reims-Go/compare/v0.2.14...v0.2.15)。
 ```
 </details>
 
 ---
 ### 📦 [zheznanohana/nekodrop](https://github.com/zheznanohana/nekodrop)
-`⭐ Stars: 1,008` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.6.6](https://github.com/zheznanohana/nekodrop/releases/tag/v2.6.6) (2026-12-03)`
+`⭐ Stars: 2,325` &nbsp;|&nbsp; `💻 语言: C#` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.8.0](https://github.com/zheznanohana/nekodrop/releases/tag/v2.8.0) (2026-12-07)`
 
 > **简介**：用笔记本自带无线网卡在 Windows 上原生收发 AirDrop（Intel、Realtek RTL8852CE、MediaTek MT7902），Wi-Fi 照常上网，无需 USB 网卡、虚拟机或 Mac ｜ AirDrop on Windows with your laptop's built-in Wi-Fi card (Intel, Realtek RTL8852CE, MediaTek MT7902) — no dongle, no VM, no Mac
 
 **💡 核心亮点更新 (中文)**：
-- **Intel AX201 SoF/HR2（`8086:7AF0`，子系统 `00748086`）自动使用 149 信道 20 MHz**（[#230](https://github.com/zheznanohana/nekodrop/pull/230) 的后续，感谢 ）：以前要手动改 `service.json` 才能打开，不开时这款网卡在默认的 149 / 80 MHz 下发送会停住。现在识别到这款网卡就自动启用，只影响它在 149 信道时的带宽；想对照 80 MHz 可以在 `service.json` 里设 `"Ax201SofChannel149Test20MHz": false`（见 [AX201-SOF.md](docs/AX201-SOF.md#channel-149-20-mhz)）。其他网卡不受影响。只经过自测，这次改动本身未在真机上验证。/ **Intel AX201 SoF/HR2 (`8086:7AF0`, subsystem `00748086`) uses 20 MHz on channel 149 automatically** (follow-up to #230, thanks : this used to need a manual `service.json` edit, and without it sending stalled at the default 149 / 80 MHz. It is now on as soon as this card is recognized and only changes its bandwidth on channel 149; set `"Ax201SofChannel149Test20MHz": false` to compare with 80 MHz. No other card is affected. Self-tests only; this change itself is not verified on hardware.
+- **新增四项权限**：蓝牙、Wi-Fi（查看和切换网络）、连接这台电脑上的其他程序、读取剪贴板文字。蓝牙和 nekodrop 自带的协议用的是同一类能力：扫描和广播、GATT 连接读写、GATT 服务端、RFCOMM 收发。安装前照常逐项列出。 / **Four more permissions**: Bluetooth, Wi-Fi (see and switch networks), connecting to other programs on this PC, and reading clipboard text. Bluetooth covers what nekodrop's own protocols use: scans and advertisements, GATT as client and server, and RFCOMM. Each permission is listed before you install, as before.
+- **装好以后也能逐项关掉**：*设置 → 插件* 里，每个第三方模块下面有一张权限卡片，互联网、蓝牙、Wi-Fi、通知、打开链接和剪贴板都可以单独开关。 / **Turn them off later**: in *Settings → Plugins* each third-party module has a card with switches for the internet, Bluetooth, Wi-Fi, notifications, web links and the clipboard.
+- **修复模块读不到你要发送的文件**：模块以前打不开桌面、下载等位置的文件。现在只对正在发送的文件开放只读权限，发送结束就收回。 / **Modules can read the files you send**: they could not open files on the desktop, in Downloads and so on. Each file being sent is now opened to the module, read only, until the send ends.
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-- **Intel AX201 SoF/HR2（`8086:7AF0`，子系统 `00748086`）自动使用 149 信道 20 MHz**（[#230](https://github.com/zheznanohana/nekodrop/pull/230) 的后续，感谢 @ZyphrZero）：以前要手动改 `service.json` 才能打开，不开时这款网卡在默认的 149 / 80 MHz 下发送会停住。现在识别到这款网卡就自动启用，只影响它在 149 信道时的带宽；想对照 80 MHz 可以在 `service.json` 里设 `"Ax201SofChannel149Test20MHz": false`（见 [AX201-SOF.md](docs/AX201-SOF.md#channel-149-20-mhz)）。其他网卡不受影响。只经过自测，这次改动本身未在真机上验证。/ **Intel AX201 SoF/HR2 (`8086:7AF0`, subsystem `00748086`) uses 20 MHz on channel 149 automatically** (follow-up to #230, thanks @ZyphrZero): this used to need a manual `service.json` edit, and without it sending stalled at the default 149 / 80 MHz. It is now on as soon as this card is recognized and only changes its bandwidth on channel 149; set `"Ax201SofChannel149Test20MHz": false` to compare with 80 MHz. No other card is affected. Self-tests only; this change itself is not verified on hardware.
+> [!WARNING]
+> **免责声明 / Disclaimer**
+> 安装和使用 nekodrop 涉及替换或接管无线网卡驱动及系统网络组件，存在导致 Wi-Fi 异常、驱动冲突或其他系统问题的风险。**强烈建议在安装或升级前先创建 Windows 系统还原点**（开始菜单搜索「创建还原点」→ 为系统盘启用保护 → 点击「创建」），并妥善备份重要数据。本软件按「现状」提供，不作任何明示或暗示担保，因安装或使用本软件产生的风险及损失需自行承担。
+>
+> Installing or using nekodrop replaces or takes over your Wi-Fi card driver and system networking components, which carries a risk of Wi-Fi issues, driver conflicts, or other system problems. **It is strongly recommended to create a Windows System Restore Point before installing or upgrading** (Start menu → "Create a restore point" → enable protection for your system drive → "Create") and back up important data. This software is provided "as is", without warranty of any kind; you use it at your own risk.
+
+> 新的稳定版，替代 `v2.7.6`，包含 `v2.7.7`–`v2.7.13` 的全部改动，主要内容列在下面，细节见 [CHANGELOG.md](https://github.com/zheznanohana/nekodrop/blob/main/CHANGELOG.md)。/ New **Stable**, superseding `v2.7.6`, with everything from `v2.7.7`–`v2.7.13`. The main changes are below; details are in CHANGELOG.md.
+
+**第三方模块能做的事更多，由你决定 / Third-party modules can do more, and you decide**
+- **新增四项权限**：蓝牙、Wi-Fi（查看和切换网络）、连接这台电脑上的其他程序、读取剪贴板文字。蓝牙和 nekodrop 自带的协议用的是同一类能力：扫描和广播、GATT 连接读写、GATT 服务端、RFCOMM 收发。安装前照常逐项列出。 / **Four more permissions**: Bluetooth, Wi-Fi (see and switch networks), connecting to other programs on this PC, and reading clipboard text. Bluetooth covers what nekodrop's own protocols use: scans and advertisements, GATT as client and server, and RFCOMM. Each permission is list
 ```
 </details>
 
 ---
 ### 📦 [google/agentmesh](https://github.com/google/agentmesh)
-`⭐ Stars: 1,869` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.3.0](https://github.com/google/agentmesh/releases/tag/v0.3.0) (2026-11-27)`
+`⭐ Stars: 1,895` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.3.0](https://github.com/google/agentmesh/releases/tag/v0.3.0) (2026-11-27)`
 
 > **简介**：代理网格
 
@@ -254,7 +476,7 @@ Agent Mesh v0.3.0 makes the verified claims of an identity provider an input of 
 
 ---
 ### 📦 [Haruhi764/OmniCAD-Skill](https://github.com/Haruhi764/OmniCAD-Skill)
-`⭐ Stars: 370` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.3.0](https://github.com/Haruhi764/OmniCAD-Skill/releases/tag/v1.3.0) (2026-12-02)`
+`⭐ Stars: 420` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.3.0](https://github.com/Haruhi764/OmniCAD-Skill/releases/tag/v1.3.0) (2026-12-02)`
 
 > **简介**：针对可编辑 DXF、AutoCAD DWG 和 PDF 的证据驱动 2D CAD 绘图和质量检查
 
@@ -288,7 +510,7 @@ Agent Mesh v0.3.0 makes the verified claims of an identity provider an input of 
 
 ---
 ### 📦 [jub0t/Concat](https://github.com/jub0t/Concat)
-`⭐ Stars: 24,476` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.13](https://github.com/jub0t/Concat/releases/tag/v0.2.13) (2026-11-27)`
+`⭐ Stars: 25,154` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.13](https://github.com/jub0t/Concat/releases/tag/v0.2.13) (2026-11-27)`
 
 > **简介**：开源 CapCut 替代方案。
 
@@ -322,7 +544,7 @@ Agent Mesh v0.3.0 makes the verified claims of an identity provider an input of 
 
 ---
 ### 📦 [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything)
-`⭐ Stars: 95,391` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.9.8](https://github.com/Egonex-AI/Understand-Anything/releases/tag/v2.9.8) (2026-11-15)`
+`⭐ Stars: 95,708` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.9.8](https://github.com/Egonex-AI/Understand-Anything/releases/tag/v2.9.8) (2026-11-15)`
 
 > **简介**：具有教学意义的图表 > 令人印象深刻的图表。将任何代码变成您可以探索、搜索和提问的交互式知识图。适用于 Claude Code、Codex、Cursor、Copilot、Gemini CLI 等。
 
@@ -357,7 +579,7 @@ Devin can load the plugin's analysis pipeline and post-commit hooks. The new MCP
 
 ---
 ### 📦 [SAOS-3624/dsh-see-now](https://github.com/SAOS-3624/dsh-see-now)
-`⭐ Stars: 825` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.9](https://github.com/SAOS-3624/dsh-see-now/releases/tag/v0.2.9) (2026-11-25)`
+`⭐ Stars: 841` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.9](https://github.com/SAOS-3624/dsh-see-now/releases/tag/v0.2.9) (2026-11-25)`
 
 > **简介**：让 AI 实时看见你的屏幕：按变化量筛选帧、多帧拼进一张图，静止画面几乎不花 token
 
@@ -403,14 +625,14 @@ npx dsh plugin update dsh-see-now
 
 ---
 ### 📦 [bowenliang123/dsh-context](https://github.com/bowenliang123/dsh-context)
-`⭐ Stars: 5,634` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.90.1](https://github.com/bowenliang123/dsh-context/releases/tag/v0.90.1) (2026-12-02)`
+`⭐ Stars: 5,688` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.91.0](https://github.com/bowenliang123/dsh-context/releases/tag/v0.91.0) (2026-12-05)`
 
 > **简介**：DeepSeek Harness officially recommended - a context insight plugin, for context composition, evolution and Multi-Agent collaboration. DeepSeek Harness官方推荐的上下文洞察插件，透视上下文组成与演进，以及多Agent 协作与通讯。
 
 **💡 核心亮点更新 (中文)**：
-- **会话面板的上下文卡可以整体隐藏**
-- 新的**会话面板·上下文卡**显示/隐藏首选项（默认显示）位于上下文设置卡中的**车队选项卡**开关旁边，并立即应用：该部分离开会话面板，而面板的其他部分保留。
-- 它只控制该面板卡。 **上下文**选项卡、右侧边栏面板、回复中的跳转按钮和“/context”均保持不变。
+- **会话面板工具提示，围绕步骤重建**
+- 将鼠标悬停在上下文卡中的条形现在会在面板旁边浮动一张紧凑的卡，而不是覆盖图表；它停留在视口内并且不再移动该行。
+- 每张卡牌都以本地化的回合和步骤（例如，“第 2 轮·第 3 步”）、步骤的标记增量以及每个类别的细分开头。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -432,26 +654,26 @@ dsh plugin --profile web update dsh-context@latest
 
 ## What's New
 
-<img width="2173" height="812" alt="image" src="https://github.com/user-attachments/assets/30dcdd44-2a8c-479c-bfee-534b74082832" />
-
-
-<img width="657" height="697" alt="image" src="https://github.com/user-attachments/assets/1bf6654b-d85b-48c6-b63e-7cf3de1adb28" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/c95fcba2-6f8e-4aa3-9dff-c659deba38e9" />
 
 
 ### Features
 
-- **The Session panel's Context card can be hidden as a whole**
-  - A new **Session panel · Context card** Show/Hide preference (default Show) sits beside the **Fleet tab** switch in the Context settings card and applies immediately: the section leaves the session panel while the panel's other sections stay.
-  - It gates only that panel card. The **Context** tab, the right sidebar panel, the jump buttons in replies and `/context` are untouched.
-- **The Context section folds with motion instead of snapping**
-  - The footer chevron now animates the fold over the theme's transition duration — the row closes while its content fades and the chevron turns over — so the card no longer jumps between two heights.
-  - Clipping is on only while the row moves, so the chart tooltip still hangs above the chart, and the folded controls lea
+- **Session panel tooltips, rebuilt around the step**
+  - Hovering a bar in the Context card now floats a compact card beside the panel instead of covering the chart; it stays inside the viewport and no longer moves the row.
+  - Each card leads with the localized turn and step (for example, `第 2 轮 · 第 3 步`), the step's token delta, and the per-category breakdown.
+  - It previews what the step actually carried: the turn-opening user message (only on its first step), up to three tool or skill inputs with their tags and short text, and the assistant reply — with a skeleton while the brief loads and `+N` for hidden inputs.
+  - Row heights are steady, so moving between steps does not make the card jump.
+
+- **The Context card reads its recent window**
+  - The Session panel's increment chart keeps the latest 20 steps while the full timeline stays in the Context tab, so opening a long session no longer folds its complete history for the card.
+  - Increment bars now also render
 ```
 </details>
 
 ---
 ### 📦 [microsoft/markitdown](https://github.com/microsoft/markitdown)
-`⭐ Stars: 199,707` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.10](https://github.com/microsoft/markitdown/releases/tag/v0.1.10) (2026-12-03)`
+`⭐ Stars: 200,172` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.10](https://github.com/microsoft/markitdown/releases/tag/v0.1.10) (2026-12-03)`
 
 > **简介**：用于将文件和 Office 文档转换为 Markdown 的 Python 工具。
 
@@ -484,35 +706,37 @@ dsh plugin --profile web update dsh-context@latest
 
 ---
 ### 📦 [tt-a1i/archify](https://github.com/tt-a1i/archify)
-`⭐ Stars: 103,092` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.3.4](https://github.com/tt-a1i/archify/releases/tag/v3.3.4) (2026-12-01)`
+`⭐ Stars: 104,778` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.3.5](https://github.com/tt-a1i/archify/releases/tag/v3.3.5) (2026-12-06)`
 
 > **简介**：将任何想法、计划或代码库转化为交互式图表或一页答案：10 种图表类型、架构诊断、故事视频和 PR 演练。克劳德代码、法典、光标等的特工技能。
 
 **💡 核心亮点更新 (中文)**：
-* 发布：通过 https://github.com/tt-a1i/archify/pull/1545 发布 v3.3.3 稳定更新清单
-* 通过 https://github.com/tt-a1i/archify/pull/1547 将贡献者卡回复链接到交互式卡
-* 通过 https://github.com/tt-a1i/archify/pull/1548 将贡献者卡回复链接到交互式卡（主要）
+* 发布：通过 https://github.com/tt-a1i/archify/pull/1551 发布 v3.3.4 稳定更新清单
+* feat(seo)：添加经过源验证的开源代理技能选择器来比较 https://github.com/tt-a1i/archify/pull/1582 中的页面
+* feat(seo)：添加经过源验证的开源代理技能选择器来比较 https://github.com/tt-a1i/archify/pull/1583 中的页面
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
 ## What's Changed
-* release: publish v3.3.3 stable update manifest by @tt-a1i in https://github.com/tt-a1i/archify/pull/1545
-* chore: sync dev with main and start v3.3.4-dev.1 cycle by @tt-a1i in https://github.com/tt-a1i/archify/pull/1546
-* Link contributor-card replies to interactive cards by @tt-a1i in https://github.com/tt-a1i/archify/pull/1547
-* Link contributor-card replies to interactive cards (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1548
-* feat(explainer): default to lightweight offer mode with opt-in proactive and opt-out on-demand by @tt-a1i in https://github.com/tt-a1i/archify/pull/1549
-* release: promote dev and prepare v3.3.4 by @tt-a1i in https://github.com/tt-a1i/archify/pull/1550
-
-
-**Full Changelog**: https://github.com/tt-a1i/archify/compare/v3.3.3...v3.3.4
+* release: publish v3.3.4 stable update manifest by @tt-a1i in https://github.com/tt-a1i/archify/pull/1551
+* chore: sync dev with main and start v3.3.5-dev.1 cycle by @tt-a1i in https://github.com/tt-a1i/archify/pull/1552
+* feat(seo): add source-verified open-source agent-skill chooser to compare pages by @tt-a1i in https://github.com/tt-a1i/archify/pull/1582
+* feat(seo): add source-verified open-source agent-skill chooser to compare pages by @tt-a1i in https://github.com/tt-a1i/archify/pull/1583
+* feat(website): search contributor cards by name and link them from the homepage by @tt-a1i in https://github.com/tt-a1i/archify/pull/1584
+* feat(website): search contributor cards by name and link them from the homepage (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1585
+* feat(website): add a Contributors nav section and make the author card searchable by @tt-a1i in https://github.com/tt-a1i/archify/pull/1586
+* feat(website): add a Contributors nav section and make the author card searchable (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1587
+* feat(renderers,explainer,code-analysis): planarize 10-family layouts, verify one-turn repairs, and support shadow DOM export by @tt-a1i in https://github.com/tt-a1i/archify/pull/1588
+* feat(skill): poll the update manifest from archify.si (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1590
+* feat(skill): poll the update manifest from archify.si by @tt-a1i in https://github.com/tt-a1i/
 ```
 </details>
 
 ---
 ### 📦 [nexu-io/open-design](https://github.com/nexu-io/open-design)
-`⭐ Stars: 110,945` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [open-design-v0.27.3](https://github.com/nexu-io/open-design/releases/tag/open-design-v0.27.3) (2026-12-02)`
+`⭐ Stars: 111,365` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [open-design-v0.27.3](https://github.com/nexu-io/open-design/releases/tag/open-design-v0.27.3) (2026-12-02)`
 
 > **简介**：第一个协作式人工智能设计代理工作区。本地优先和开源。与您的团队和 AI 代理一起创建动作、原型、网站、应用程序、仪表板、演示文稿、图像和视频。在一个工作区中共享工作、交换反馈并进行迭代。
 
@@ -543,14 +767,14 @@ Open Design 0.27.3 expands the Cloud image and video catalog, restores previews 
 
 ---
 ### 📦 [Likely7/Veyra-NRVideo](https://github.com/Likely7/Veyra-NRVideo)
-`⭐ Stars: 6,794` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.2.3](https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.3) (2026-12-02)`
+`⭐ Stars: 6,960` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.2.4](https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.4) (2026-12-05)`
 
-> **简介**：通过 DLSS 5 将 PS5 GTA6 提升至 120FPS。先进的 Windows 视频播放器和捕捉增强工具，具有视频、图像和捕捉卡源的实时预览功能。结合人工智能驱动的超分辨率、DLSS5 图像增强和帧生成，提供下一代视觉体验。
+> **简介**：通过 DLSS 5 将 PS5 GTA6 提升至 120FPS。先进的 Windows 视频播放器和捕捉增强工具，具有视频、图像和捕捉卡源的实时预览功能。结合 AI 驱动的超分辨率、DLSS5 图像增强和帧生成，提供下一代视觉体验。
 
 **💡 核心亮点更新 (中文)**：
-- Windows 11 x64、DirectX 12。按 Veyra 实际使用的显卡任选一包。便携版完整解压后启动根目录的 **Veyra.exe**。
-- 正式便携版可在 **设置 → 关于 → 检查更新** 升级，沿用共享设置和预设。已经在用 2.2.3 测试包的用户请下载完整正式包。
-- 便携更新使用 Ed25519 签名。Windows 安装器当前没有 Authenticode 发布者签名，请核对官方 SHA-256。 [校验文件](https://github.com/Likely7/Veyra-NRVideo/releases/download/v2.2.3/SHA256SUMS.txt) · [对应源码](https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.3-sources)
+- **NVIDIA 显卡 / NVIDIA GPUs**：`Veyra-2.2.4-NVIDIA-win64-setup.exe`（安装版）或 `Veyra-2.2.4-NVIDIA-win64-portable.zip`（便携版）
+- **AMD 显卡 / AMD GPUs**：`Veyra-2.2.4-AMD-win64-setup.exe`（安装版）或 `Veyra-2.2.4-AMD-win64-portable.zip`（便携版）
+- **在线更新 / In-app portable update**：2.2.2 / 2.2.3 正式便携版可在「设置 → 关于 → 检查更新」校验 `Veyra-portable-update-v1.json` 的 Ed25519 签名并直接升级；安装版退出旧版后覆盖安装即可保留配置。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -565,21 +789,19 @@ Open Design 0.27.3 expands the Cloud image and video catalog, restores previews 
 >
 > [官方下载 / Official downloads](https://github.com/Likely7/Veyra-NRVideo/releases) · [事件记录 / Incident report #264](https://github.com/Likely7/Veyra-NRVideo/issues/264)
 
-**Veyra 2.2.3** 带来 NR 画质精调工作台、原生 1:1 AI 去模糊和可调的 VFG 渲染分辨率。补帧的预算、送显节奏和画面保护都有改进，AMD 版随包加入 AMD VFG。
+**Veyra 2.2.4** 重点重构固定刷新补帧送显节奏与真实上屏监控、统一 NVIDIA / AMD 性能优先 VFG（DirectML + HLSL）、修复性能充足时的假性调度降档，并集成 PS5 / Xbox 串流与手柄增强、GameSub 音频指纹字幕、Dolby Vision / HDR、Intel Arc FSR4、AMD NR 改进与 10 语完整本地化。
 
-**Veyra 2.2.3** introduces NR Tuning Studio, native-resolution 1:1 AI Deblur, and adjustable VFG render resolution. It improves frame pacing and protection, and the AMD package includes the experimental AMD VFG backend. [从 2.2.2 逐提交比较 / Compare with 2.2.2](https://github.com/Likely7/Veyra-NRVideo/compare/v2.2.2...v2.2.3)
+**Veyra 2.2.4** rebuilds fixed-refresh frame-generation pacing and true DXGI scanout telemetry, unifies NVIDIA and AMD under the default-on DirectML + HLSL Performance Optimized VFG backend, eliminates false frame-generation downgrade traps, and brings PS5/Xbox streaming and controller upgrades, GameSub audio-fingerprint subtitles, Dolby Vision/HDR improvements, Intel Arc FSR4, AMD NR upgrades, and 10-language localization.
 
-## 下载与升级 / Download and upgrade
+## 下载与升级 / Download & upgrade
 
-| Veyra 使用的显卡 / GPU | 安装器 / Setup | 便携版 / Portable |
-| --- | --- | --- |
-| NVIDIA | [NVIDIA Setup EXE](https://github.com/Likely7/Veyra-NRVideo/releases/download/v2.2.3/Veyra-2.2.3-NVIDIA-win64-setup.exe) | [NVIDIA P
+- **NVIDIA 显卡 / NVIDI
 ```
 </details>
 
 ---
 ### 📦 [open-webui/open-webui](https://github.com/open-webui/open-webui)
-`⭐ Stars: 160,191` &nbsp;|&nbsp; `💻 语言: Svelte` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.13.5](https://github.com/open-webui/open-webui/releases/tag/v0.13.5) (2026-11-25)`
+`⭐ Stars: 160,416` &nbsp;|&nbsp; `💻 语言: Svelte` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.13.5](https://github.com/open-webui/open-webui/releases/tag/v0.13.5) (2026-11-25)`
 
 > **简介**：用户友好的 AI 界面（支持 Ollama、OpenAI API...）
 
@@ -602,7 +824,7 @@ Open Design 0.27.3 expands the Cloud image and video catalog, restores previews 
 
 ---
 ### 📦 [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator)
-`⭐ Stars: 4,802` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.4.0](https://github.com/NVIDIA/SkillEvaluator/releases/tag/v1.4.0) (2026-12-02)`
+`⭐ Stars: 4,848` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.4.0](https://github.com/NVIDIA/SkillEvaluator/releases/tag/v1.4.0) (2026-12-02)`
 
 > **简介**：用于评估 AI 代理技能和插件的多层框架，包括质量门、安全扫描、线束兼容性检查、语义重叠检测、综合评估数据集生成以及衡量技能如何影响代理行为的实时代理评估。提供可重用的 CI 模板，将每次检查带到任何存储库。
 
@@ -630,14 +852,14 @@ Evaluate plugin bundles across all three tiers in one command, replay saved bund
 
 ---
 ### 📦 [Tencent/LoopForge](https://github.com/Tencent/LoopForge)
-`⭐ Stars: 6,289` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.4.3](https://github.com/Tencent/LoopForge/releases/tag/v0.4.3) (2026-11-26)`
+`⭐ Stars: 6,447` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.4.5](https://github.com/Tencent/LoopForge/releases/tag/v0.4.5) (2026-12-06)`
 
 > **简介**：用于编码代理交付的自托管工作流程。使用脚本和人工审批门来编排 CodeBuddy、Codex 和 Claude Code。包括编码助理的本地工作流程。
 
 **💡 核心亮点更新 (中文)**：
-* 修复（deps）：通过 https://github.com/Tencent/LoopForge/pull/1281 更新 Gorilla WebSocket 为 GO-2026-6278
-* feat(sandbox)：具有每台机器存储库缓存的本机沙箱，位于 https://github.com/Tencent/LoopForge/pull/1258
-* feat(schedule)：将同名AI调度作业折叠成可折叠组，通过https://github.com/Tencent/LoopForge/pull/1266
+* 修复(i18n): 翻译 https://github.com/Tencent/LoopForge/pull/1874 中剩余的英文模式副本
+* 修复（runs，i18n）：刷新过时的子 SOP 面板并本地化后端/工作台英语泄漏 https://github.com/Tencent/LoopForge/pull/1877
+* 杂务（发布）：在 https://github.com/Tencent/LoopForge/pull/1883 中准备 v0.4.5
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -646,30 +868,32 @@ Evaluate plugin bundles across all three tiers in one command, replay saved bund
 ## Install
 
 ```bash
-git clone --branch v0.4.3 https://github.com/Tencent/LoopForge.git
+git clone --branch v0.4.5 https://github.com/Tencent/LoopForge.git
 cd LoopForge
 ./start.sh
 ```
 
-Platform image: `ghcr.io/tencent/loopforge:0.4.3` (pinned in `compose.yaml`).
+Platform image: `ghcr.io/tencent/loopforge:0.4.5` (pinned in `compose.yaml`).
 
-Digest: `ghcr.io/tencent/loopforge@sha256:88c61fec317a385d5d2be1c564b596a776bdb077171d76923adbbba884584958`.
+Digest: `ghcr.io/tencent/loopforge@sha256:ccc3a63a0288281b68f330f45be44d1b5f281c5b720ae8cdcaac2f92cc6a778b`.
 
-Where `ghcr.io` is slow, set `MIRROR` to a registry host that replaces it (for example `MIRROR=ghcr.nju.edu.cn ./start.sh`). This trusts that host: the download is tagged as the pinned name. Check it with `docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/tencent/loopforge:0.4.3` and compare the digest after `@`. For an existing installation, read the [upgrade instructions in CHANGELOG.md](https://github.com/Tencent/LoopForge/blob/v0.4.3/CHANGELOG.md) before starting `v0.4.3`.
+Browser sidecar: `ghcr.io/tencent/loopforge:browser-0.4.5` (`ghcr.io/tencent/loopforge@sha256:6b821c49f0149268a5b4d479ed600aa8e2033a91065c4ff1058ab49b8356455e`).
+
+Where `ghcr.io` is slow, set `MIRROR` to a registry host that replaces it (for example `MIRROR=ghcr.nju.edu.cn ./start.sh`). This trusts that host: the download is tagged as the pinned name. Check it with `docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/tencent/loopforge:0.4.5` and compare the digest after `@`. For an existing installation, read the [upgrade instructions in CHANGELOG.md](https://github.com/Tencent/LoopForge/blob/v0.4.5/CHANGELOG.md) before starting `v0.4.5`.
 
 ## What's Changed
-* fix(deps): update Gorilla WebSocket for GO-2026-6278 by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1281
-* feat(sandbox): native sandboxes with per-machine repository caches by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1258
-* feat(schedule): fold same-name AI schedule jobs into collapsible groups by @newexploreor in https://github.com/Tencent/LoopForge/pull/1266
-* fix(workspace): prevent embedded VS Code reload loops by @crispinhu27 in https://github.com/Tencent/LoopForge/pull/1256
-* feat(analytics): simplify statistics and fix usage cost accounting by @newexploreor in https://github.com/Tencent/LoopForge/pull/1268
-* feat(im): Feishu and D
+* fix(i18n): translate leftover English-mode copy by @cocofhu00 in https://github.com/Tencent/LoopForge/pull/1874
+* fix(runs,i18n): refresh stale child SOP panels and localize backend/workbench English leaks by @Robert0622 in https://github.com/Tencent/LoopForge/pull/1877
+* chore(release): prepare v0.4.5 by @Robert0622 in https://github.com/Tencent/LoopForge/pull/1883
+
+
+**Full Changelog**: https://github.com/Tencent/LoopForge/compare/v0.4.4...v0.4.5
 ```
 </details>
 
 ---
 ### 📦 [Pabldi08/AirSend](https://github.com/Pabldi08/AirSend)
-`⭐ Stars: 79` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.3.0](https://github.com/Pabldi08/AirSend/releases/tag/v0.3.0) (2026-11-13)`
+`⭐ Stars: 80` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.3.0](https://github.com/Pabldi08/AirSend/releases/tag/v0.3.0) (2026-11-13)`
 
 > **简介**：AirSend 是一款在 Windows 中使用 Airplay2 conexion 的应用程序
 
@@ -704,43 +928,41 @@ Source revision: 4b3ae3c833e1c28ac818261d79d3b78627e497bf. AirSend and the bundl
 
 ---
 ### 📦 [AppFlowy-IO/AppFlowy](https://github.com/AppFlowy-IO/AppFlowy)
-`⭐ Stars: 79,936` &nbsp;|&nbsp; `💻 语言: Dart` &nbsp;|&nbsp; `🏷️ 最新版本: [0.15.1](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1) (2026-11-15)`
+`⭐ Stars: 80,081` &nbsp;|&nbsp; `💻 语言: Dart` &nbsp;|&nbsp; `🏷️ 最新版本: [0.15.2](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.2) (2026-12-07)`
 
-> **简介**：通过 AI 将项目、wiki 和团队结合在一起。 AppFlowy 是人工智能协作工作空间，您可以在不失去对数据控制的情况下实现更多目标。领先的开源 Notion 替代品。
+> **简介**：通过 AI 将项目、wiki 和团队结合在一起。 AppFlowy 是人工智能协作工作空间，您可以在不失去对数据控制的情况下实现更多目标。领先的开源 Notion 替代方案。
 
 **💡 核心亮点更新 (中文)**：
-- **提要讨论** — 在卡片上的弹出窗口中打开评论线程，弹出窗口关闭时会保留回复和草稿。
-- **数据库行操作** - 启用从列表和图库组标题创建行，添加复制链接到云和自托管工作区中的图库卡，并按分组列表顺序保留查看导航。
-- **数据库历史记录** — 澄清了行计数覆盖了整个保存的数据库，并且行页内容有自己的历史记录。保留预览选项卡和名称与保存的版本相关联，不包括嵌入其他位置的链接视图。
+- **后台 PDF 导出** — 为支持文档和数据库的服务器上的文档和数据库添加了可取消的后台导出。当服务器准备文件时，您可以继续工作。具有不同步编辑或过滤器的本地工作区和数据库视图使用桌面 PDF 渲染器。
+- **链接仪表板** — 将现有仪表板添加到文档中的“/链接仪表板”菜单中。选择一个会复制其小部件、布局和过滤器，同时保持小部件连接到相同的数据。
+- **鼠标导航** — 添加了对后退和前进鼠标按钮的支持，以重新访问当前选项卡中的页面。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-### 🚀 v0.15.1
+### 🚀 v0.15.2
+
+#### New Features
+
+- **Background PDF export** — Added cancellable background exports for documents and databases on servers that support them. You could keep working while the server prepared the file. Local workspaces and database views with unsynced edits or filters used the desktop PDF renderer.
+- **Linked dashboards** — Added existing dashboards to the `/Linked Dashboard` menu in documents. Selecting one copied its widgets, layout, and filters while keeping the widgets connected to the same data.
+- **Mouse navigation** — Added support for the Back and Forward mouse buttons to revisit pages in the current tab.
+- **Code blocks** — Added a **Wrap code** option to fit long lines within the page. Each block kept its own setting when the document reopened.
+- **Form question titles** — Form authors could click a question title to rename its database field. The new name appeared in the Responses table and the form preview.
+- **Block links in local workspaces** — The **Copy link to block** command let you link directly to a paragraph or other block from another local page.
 
 #### Improvements
 
-- **Feed discussions** — Opened comment threads in a popover on the card, with replies and drafts retained when the popover was dismissed.
-- **Database row actions** — Enabled row creation from List and Gallery group headers, added Copy link to Gallery cards in cloud and self-hosted workspaces, and kept peek navigation in grouped List order.
-- **Database history** — Clarified that row counts covered the whole saved database and that row-page content had its own history. Kept preview tabs and names tied to the saved version, excluding linked views embedded elsewhere.
-
-#### Bug Fixes
-
-- Fixed missing Gallery groups, empty-group visibility, and loading additional cards within large groups. Corrected List property alignment and gaps around empty Gallery and Feed properties.
-- Preserved pending text, number, and rollup filter values when closing their editors, and prevented blank checklist tasks.
-- Corrected date-only formula comparisons to use calendar days, while retaining precise comparisons when either date included a time.
-- Restored reciprocal relation links when duplicating database rows.
-- Preserved embedded databases and linked views in row templates opened and edited across Web and Desktop.
-- Restored Person names in database history, row properties, and group headers.
-- Recovered page references from outdated access denials and kept copied subpages visible after duplication completed.
-- Fixed restored tabs that stayed b
+- **Forms** — Moved Preview and Share into the database toolbar, showed each question’s field type beside its title, and simplified the Add Question menu to list question types.
+- **AI Meeting** — Disabled recording and transcription controls and silenced meeting prompts when the server reported that transcription was unavailable.
+- **Local search** — Searches f
 ```
 </details>
 
 ---
 ### 📦 [siyuan-note/siyuan](https://github.com/siyuan-note/siyuan)
-`⭐ Stars: 47,525` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.8.12](https://github.com/siyuan-note/siyuan/releases/tag/v3.8.12) (2026-11-24)`
+`⭐ Stars: 47,576` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.8.12](https://github.com/siyuan-note/siyuan/releases/tag/v3.8.12) (2026-11-24)`
 
 > **简介**：An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作
 
@@ -786,7 +1008,7 @@ Below are the detailed changes in this version.
 
 ---
 ### 📦 [Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata)
-`⭐ Stars: 2,430` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.14.0](https://github.com/Jarvis322/macos-sysdata/releases/tag/v1.14.0) (2026-12-03)`
+`⭐ Stars: 2,460` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.14.0](https://github.com/Jarvis322/macos-sysdata/releases/tag/v1.14.0) (2026-12-03)`
 
 > **简介**：查看 macOS 系统数据中到底有什么，并将其逐项删除。一个免费的菜单栏应用程序，可以解释每个类别并在运行之前显示每个命令。
 
@@ -810,7 +1032,7 @@ or open `SysDataMenu-1.14.0.dmg` and drag the app to Applications. The zip is th
 
 ---
 ### 📦 [openfilm/openfilm](https://github.com/openfilm/openfilm)
-`⭐ Stars: 10,271` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.5.3](https://github.com/openfilm/openfilm/releases/tag/v0.5.3) (2026-12-03)`
+`⭐ Stars: 10,470` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.5.3](https://github.com/openfilm/openfilm/releases/tag/v0.5.3) (2026-12-03)`
 
 > **简介**：开源人工智能视频代理：将任何编码代理变成视频代理，编辑人员可以更改其制作的任何内容。
 
@@ -839,7 +1061,7 @@ Several timelines in one project, volume keyframes, Reselect part and text with 
 
 ---
 ### 📦 [Parcha-ai/agentrun](https://github.com/Parcha-ai/agentrun)
-`⭐ Stars: 1,359` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [cli-v0.1.10](https://github.com/Parcha-ai/agentrun/releases/tag/cli-v0.1.10) (2026-11-06)`
+`⭐ Stars: 1,374` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [cli-v0.1.10](https://github.com/Parcha-ai/agentrun/releases/tag/cli-v0.1.10) (2026-11-06)`
 
 > **简介**：AgentRun 是一个开源平台，可以增强您的代理。它在您最喜欢的特工装备之上增加了自我完善、持久的执行力和控制平面。您的代理变得更加智能、容错能力更强，并且每次运行时使用的令牌更少。
 
@@ -882,7 +1104,7 @@ For enrollment, use `connect --device-auth --origin <your-api-origin> --workspac
 
 ---
 ### 📦 [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)
-`⭐ Stars: 60,407` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [chrome-devtools-mcp-v1.15.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0) (2026-12-02)`
+`⭐ Stars: 61,545` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [chrome-devtools-mcp-v1.15.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0) (2026-12-02)`
 
 > **简介**：用于编码代理的 Chrome DevTools
 
@@ -910,28 +1132,28 @@ For enrollment, use `connect --device-auth --origin <your-api-origin> --workspac
 
 ---
 ### 📦 [y5ez3g/facadecode](https://github.com/y5ez3g/facadecode)
-`⭐ Stars: 653` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [framework/0.0.3](https://github.com/y5ez3g/facadecode/releases/tag/framework/0.0.3) (2026-12-02)`
+`⭐ Stars: 673` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [framework/0.0.4](https://github.com/y5ez3g/facadecode/releases/tag/framework/0.0.4) (2026-12-05)`
 
 > **简介**：VS Code 的多代理协调器。运行 Claude Code、Codex 和其他代理 CLI，这些 CLI 可以跨窗口和计算机启动、发送消息并相互操作。
 
 **💡 核心亮点更新 (中文)**：
-- **速度。** 在 4-vCPU Linux VM 上的替代 CLI 基准测试中，Facade 自己发送消息的时间从 30.5 毫秒下降到 22.0 毫秒 (p95)，其代理启动开销中值从 227 毫秒下降到 31 毫秒。
-- **交付。** Facade 在多个 CLI 中按 Enter 键之前等待的时间较短。发送超时后，会出现一个清晰的输入框让下一条消息通过。
-- **连接和会话。** 匹配版本之间保存的 Unix SSH 连接需要更少的往返次数。从屏幕上读取准备情况的特工会更快到达空闲状态。
+- **速度。** 在 6 核 Linux VM 上，100 个代理一起启动，Claude Code、Codex、OpenCode 和 Pi 各 25 个代理在一分钟内全部准备就绪。虽然他们在 10 分钟内传递了 1,048 条消息，但没有丢失任何消息，并且 Facade 使用的 CPU 不到 5%。在保存的 SSH 连接中，往返时间为 120 毫秒，Facade 的第一个命令的附加时间从 199 毫秒下降到 132 毫秒（中位数）。
+- **启动和停止代理。** 缓慢的 CLI 可以获得更多的启动时间，并且从 Shell 或编辑器启动的额外时间会等待空闲插槽。一旦 Facade 接受停止，“facade stop”就会返回：不到一秒就接受了 100 个代理，并在 6 秒内全部退出。
+- **Delivery.** 消息头较短，并且超时的“facade send”说明了它等待的内容。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-Facade Framework 0.0.3 sends messages and starts agents faster. Pre-release tests ran about 100 agents at once on Mac and Windows.
+Facade Framework 0.0.4 starts many agents at once and connects to other machines faster.
 
 ## What's new
 
-- **Speed.** In a stand-in CLI benchmark on a 4-vCPU Linux VM, Facade's own time to send a message fell from 30.5 to 22.0 ms (p95), and its median agent-start overhead from 227 to 31 ms.
-- **Delivery.** Facade waits less before pressing Enter in several CLIs. After a send times out, a clear input box lets the next message through.
-- **Connections and sessions.** Saved Unix SSH connections between matching versions take fewer round trips. Agents whose readiness is read from the screen reach Idle sooner.
-- **Windows.** `facade list` in a desktop terminal no longer fails with "Access is denied" after an SSH session of the same account started Facade.
-- **CLI fixes.** Facade presses Enter again when its message stays unchanged in Qoder's input box. Pi stays ready below its update notice, and Grok Build keeps multiline messages together on Windows.
+- **Speed.** On a 6-core Linux VM, 100 agents started together, 25 each of Claude Code, Codex, OpenCode and Pi, were all ready within a minute. While they passed 1,048 messages in 10 minutes, none was lost and Facade used under 5% of the CPU. Over a saved SSH connection with 120 ms round trips, Facade's added time for the first command fell from 199 to 132 ms (median).
+- **Starting and stopping agents.** Slow CLIs get more time to start, and extra starts from the Shell or the editor wait for a free slot. `facade stop` returns as soon as Facade accepts the stop: 100 agents were accepted in under a second and had all exited within 6 seconds.
+- **Delivery.** Message headers are shorter, and a `facade send` that times out says what it waited for.
+- **Connections and sessions.** A failed saved SSH connection says which stage failed and how to fix it. Messages reach renamed machines, and agent lists show session names sooner. Removing a machine on Windows reports its result accurately.
+- **CLI fixes.** Grok Build stays ready while it reloads its MCP servers, and agents keep their Facade tools after the daemon restarts.
 
 ## Install
 
@@ -946,14 +1168,12 @@ Windows PowerShell:
 ```powershell
 irm https://facadecode.com/install.ps1 | iex
 ```
-
-Requires macOS, Linux with kernel 5.3 or newer, Windows 11, or Windows Server 2022 or later (x64 only).
 ```
 </details>
 
 ---
 ### 📦 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)
-`⭐ Stars: 28,988` &nbsp;|&nbsp; `💻 语言: Other` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.3](https://github.com/GoogleChrome/modern-web-guidance/releases/tag/v1.0.3) (2026-11-30)`
+`⭐ Stars: 29,493` &nbsp;|&nbsp; `💻 语言: Other` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.3](https://github.com/GoogleChrome/modern-web-guidance/releases/tag/v1.0.3) (2026-11-30)`
 
 > **简介**：让您的编码代理了解最新的网络最佳实践
 
@@ -978,7 +1198,7 @@ Requires macOS, Linux with kernel 5.3 or newer, Windows 11, or Windows Server 20
 
 ---
 ### 📦 [Lee-xeo/Claude-Cage](https://github.com/Lee-xeo/Claude-Cage)
-`⭐ Stars: 10,324` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.5](https://github.com/Lee-xeo/Claude-Cage/releases/tag/v0.2.5) (2026-12-03)`
+`⭐ Stars: 10,670` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.5](https://github.com/Lee-xeo/Claude-Cage/releases/tag/v0.2.5) (2026-12-03)`
 
 > **简介**：Cage：为 Claude 特化的轻量化虚拟机，彻底杜绝网络泄露。多平台适配，支持多账号管理、远程部署、移动端操控。
 
@@ -991,37 +1211,32 @@ Requires macOS, Linux with kernel 5.3 or newer, Windows 11, or Windows Server 20
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-# Cage v0.2.5 启动故障修复
+# Cage v0.2.5 修复版（2026 年 12 月 4 日第二次更新）
 
-遇到 `Services ready` 后“安装或更新环境软件失败（退出码 1）”的用户，可先从下表下载已经验证的同号修复包。请保存工作、正常停止仍在运行的环境并退出 Cage，然后覆盖原安装位置，再启动原环境。无需卸载或重建客机。已装 0.2.5 的用户请手动下载，旧安装器需要重新下载才能获得修复。
+本页的安装包已再次替换，版本号仍是 0.2.5。遇到下面任何一种情况，请重新下载对应平台的修复包并覆盖安装：
 
-| 平台 | 修复包 | SHA-256 |
+- 启动 Claude 或打开账号管理时提示“客机账号组件缺失或不可执行（退出码 1）”，或终端里出现 `No such file or directory: '/usr/local/client_runtime.py'`。
+- 点“更新 Claude Desktop”后几秒内失败，提示退出码 5。
+- Codex、Antigravity 等桌面插件打开后一直黑屏。
+- 开机后第一次点“启动环境”失败，再点一次才成功。
+- 工作台在 `Services ready` 之后提示“安装或更新环境软件失败（退出码 1）”（上一次修复包已解决，本次同样包含）。
+
+先保存工作，若原环境仍在运行，请从工作台正常停止它。退出 Cage，覆盖安装到原位置，再启动**原来的环境**。已有账号、项目、会话和客机磁盘可以继续使用。无需卸载、重置环境或重新创建虚拟机。
+
+**已经安装 0.2.5 的用户请手动下载。** 修复沿用版本号，应用内检查更新会显示“已是最新”。请重新下载，勿重复运行之前保存的安装器。当前构建为 `181d28f9d50aeb692653c4a4c67e42e30eb6b280`；此前的两个构建为 `155b8b92`（12 月 4 日第一次修复）和 `6155a610`（原始发布）。设置里“关于”页的“构建提交”显示正在使用的是哪一个。
+
+| 平台 | 安装包 | SHA-256 |
 | --- | --- | --- |
-| Apple Silicon Mac | [下载已验证的修复安装包](https://github.com/Lee-xeo/Claude-Cage/releases/download/v0.2.5/repair-155b8b92-Cage-0.2.5-macos-arm64.dmg) | `da4113bdd0df3a899f3a598eb4fa3a25c9681d4ea60d0df17fa64ea8e95cbd46` |
-| Windows x64 | [下载已验证的修复安装包](https://github.com/Lee-xeo/Claude-Cage/releases/download/v0.2.5/repair-155b8b92-Cage-0.2.5-windows-amd64-setup.exe) | `97b3a4922fb3ad3199c07c1dad04faa70091ba4d9491261493e13edbb63ea207` |
-| Linux x86_64 | [下载已验证的修复安装包](https://github.com/Lee-xeo/Claude-Cage/releases/download/v0.2.5/repair-155b8b92-Cage-0.2.5-linux-amd64.deb) | `cef4dfef2b5e34e96ad37c34ee9002faf3ad62d705391f63c5c6bb3a09b43e44` |
-
-macOS 用户将 DMG 中的 Cage.app 拖回原来的“应用程序”目录并选择“替换”。Windows 用户直接运行安装器，保留原目录。Linux 用户在下载目录运行 `sudo dpkg -i ./repair-155b8b92-Cage-0.2.5-linux-amd64.deb`。尚未列入上表的平台正在进行最终验证。[修复记录](https://github.com/Lee-xeo/Claude-Cage/pull/1470)
-
-# Cage v0.2.5
-
-## 工作台、终端与账号
-
-- 重新打开工作台时，终端会恢复该环境上次保存的分屏布局。选中侧栏终端或历史会话后按 F2 可以重命名。项目可以分别设置图标和颜色。
-- 手机还在连接终端时就可以输入第一条消息，连接就绪后再发送。
-- Claude Code 授权跳回首页时，可以从账号面板重新打开本次授权的终端。两个账号同时登录时，验证码会送到当前窗口所选账号的终端。
-- Claude Desktop 的更新提示可以直接启动 Cage 的原地更新。更新会记住已打开的实例，成功后恢复对应窗口。
-
-## 主机与网络
-
-- 开启「主机模式」后，Cage 会优先使用主机工具执行本机命令，并保留客机 Bash。可以在同一个会话中操作两侧环境。Cage 可以记住对内置命令和文件工具的授权。Claude Code 仍按自己的权限设置确认调用。关闭主机模式即可撤销 Cage 的授权。
-- 切换网络后，Cage 会
+| macOS · Apple Silicon | [下载修复包](https://github.com/Lee-xeo/Claude-Cage/releases/download/v0.2.5/Cage-0.2.5-macos-arm64.dmg?build=181d28f9) | `72b6293d71ce4a3af2ad40277dbba7407600bee8fea26b828bc9509c672f30e0` |
+| macOS · Intel | [下载修复包](https://github.com/Lee-xeo/Claude-Cage/releases/download/v0.2.5/Cage-0.2.5-macos-amd64.dmg?build=181d28f9) | `4e2e47fe2cf1e842230dfbc457a07957d449214836d442cb1e7cdf9d8830fd64` |
+| Windows x64 | [下载修复包](https://github.com/Lee-xeo/Claude-Cage/releases/download/v0.2.5/Cage-0.2.5-windows-amd64-setup.exe?build=181d28f9) | `4d4651fed41f7d5deff7c6a91457d35f2dcb06dc50b6cbfb95d0456bda9652e9` |
+| Linux x86_64 | [下载修复包](https://github.com/Lee-xeo/Claude-Cage/releases/download/v0.2.5/Cage-0.2.5-linux-amd64.deb?build=181d28f9) | `09cf316778b2daf1d3e
 ```
 </details>
 
 ---
 ### 📦 [duyunzhoudyz/dyz-gongwen-skills](https://github.com/duyunzhoudyz/dyz-gongwen-skills)
-`⭐ Stars: 1,016` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.3.1](https://github.com/duyunzhoudyz/dyz-gongwen-skills/releases/tag/v1.3.1) (2026-12-03)`
+`⭐ Stars: 1,027` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.3.1](https://github.com/duyunzhoudyz/dyz-gongwen-skills/releases/tag/v1.3.1) (2026-12-03)`
 
 > **简介**：公文写作 Skills｜面向机关、公立医院、国企、高校、中小学与基层的 22 个 AI 公文套件：只用给定素材防编造，三方同源涉密闸门与实名识别遮蔽，300 篇公文语料校准文风，13 类规则机检（覆盖 41 种文书）与行业专检，GB/T 9704 七种版式 Word、零依赖 HTML 排版与 OFD 体检；支持 Claude Code / Codex / Cursor 等 7 种 Agent、网页提示词、Dify/MaxKB 内网知识库及信创本机零联网工具箱。Chinese official-document AI skills for agents, web LLMs & air-gapped intranets.
 
@@ -1063,7 +1278,7 @@ macOS 用户将 DMG 中的 Cage.app 拖回原来的“应用程序”目录并�
 
 ---
 ### 📦 [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)
-`⭐ Stars: 28,003` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.4.0](https://github.com/vercel-labs/agent-desktop/releases/tag/v1.4.0) (2026-12-01)`
+`⭐ Stars: 28,357` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.4.0](https://github.com/vercel-labs/agent-desktop/releases/tag/v1.4.0) (2026-12-01)`
 
 > **简介**：计算机使用 CLI 进行 AI 代理
 
@@ -1094,63 +1309,74 @@ macOS 用户将 DMG 中的 Cage.app 拖回原来的“应用程序”目录并�
 
 ---
 ### 📦 [JimLiu/baocut](https://github.com/JimLiu/baocut)
-`⭐ Stars: 1,913` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [baocut-v3.21.2-build.104](https://github.com/JimLiu/baocut/releases/tag/baocut-v3.21.2-build.104) (2026-12-02)`
+`⭐ Stars: 1,947` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [baocut-v3.21.4-build.106](https://github.com/JimLiu/baocut/releases/tag/baocut-v3.21.4-build.106) (2026-12-06)`
 
 > **简介**：BaoCut：具有可编辑时间线的人工智能视频代理。转录、字幕、翻译、配音、剪辑和动画。
 
 **💡 核心亮点更新 (中文)**：
-- **从导出对话框烘焙动态图形：** 当由于代码组合未烘焙或过时而拒绝导出时，导出对话框（桌面和 Web 审阅页面）现在提供一个“烘焙这些”按钮，其中包含进度、停止和“烘焙·准备导出”注释。烘焙作业在其任务标题中命名视频，并且对其他提交者隐藏。 CLI 获得“baocut Compositions Baker <video> [--items a,b] [--no-wait]”，代理获得“compositions_bake”工具；出口拒收现在将矛头指向代理商。 ([从拒绝中烘焙](https://github.com/JimLiu/baocut/commit/0d4efce7f)，[评审作业可见性和标题](https://github.com/JimLiu/baocut/commit/600e5cac9)，[CLI命令](https://github.com/JimLiu/baocut/commit/49b13e366)，[代理指导](https://github.com/JimLiu/baocut/commit/2a10e3cf9))
-- **Web 选项卡中的本地开发服务器：** 一旦您仅允许该选项卡的来源，桌面 Web 选项卡就可以打开本地页面 (127.0.0.1 / localhost)； “停止允许”会撤销它。新允许的来源不再显示上一页。代理仍然无法使用本地页面。 （[#146]（https://github.com/JimLiu/baocut/issues/146），[权限]（https://github.com/JimLiu/baocut/commit/625e8a5d5），[过时页面修复]（https://github.com/JimLiu/baocut/commit/d4ca62dd5））
-- macOS：Apple Silicon、macOS 14 或更高版本。 Windows：AVX2 和 [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/)。 Windows 软件包未签名； CUDA 和 Vulkan 变体需要兼容的 GPU 驱动程序。
+- **按视频浏览空间。** 一起查看视频、其文件和短片。展开列表中的组，将其打开以在其中进行搜索，或切换到未分组的视图。 **不在视频中**可帮助您找到松散的文件，Space 可以根据文件的来源对这些文件进行分组。
+- **一次整理多个项目。** 选择文件、视频或整个组以收藏它们或通过撤消将它们移动到废纸篓。使用 **放入视频** 将符合条件的文件与另一个视频分组。文件保留在当前文件夹中，并且您的分配在索引重建后仍然存在。
+- **清理空间和垃圾箱。** 选择要移至垃圾箱的文件类型、视频或短片。恢复或永久删除选定的垃圾箱项目和组，或清空垃圾箱。仍受引用保护的文件可以保留在废纸篓中。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-## Changes in 3.21.2 (Build 104)
+## What's new in BaoCut 3.21.4
 
-- **Bake motion graphics from the export dialog:** When export is refused because code compositions are not baked or are stale, the export dialog (desktop and the web review page) now offers a "Bake these" button with progress, Stop, and a "baked · ready to export" note. Bake jobs name the video in their task titles and are hidden from other submitters. The CLI gains `baocut compositions bake <video> [--items a,b] [--no-wait]`, and agents get a `compositions_bake` tool; export rejections now point agents at it. ([bake from the rejection](https://github.com/JimLiu/baocut/commit/0d4efce7f), [review-job visibility and titles](https://github.com/JimLiu/baocut/commit/600e5cac9), [CLI command](https://github.com/JimLiu/baocut/commit/49b13e366), [agent guidance](https://github.com/JimLiu/baocut/commit/2a10e3cf9))
-- **Local dev servers in web tabs:** A desktop web tab can open a local page (127.0.0.1 / localhost) once you allow that origin for that tab only; "Stop allowing" revokes it. A newly allowed origin no longer shows the previous page. Agents still cannot use local pages. ([#146](https://github.com/JimLiu/baocut/issues/146), [permission](https://github.com/JimLiu/baocut/commit/625e8a5d5), [stale-page fix](https://github.com/JimLiu/baocut/commit/d4ca62dd5))
+- **Browse Space by video.** See a video, its files and its shorts together. Expand a group in the list, open it to search within it, or switch to an ungrouped view. **Not in a video** helps you find loose files, which Space can group by where they came from.
+- **Organize several items at once.** Select files, videos or entire groups to favorite them or move them to Trash with undo. Use **Put in a video** to group eligible files with another video. Files stay in their current folders, and your assignments survive an index rebuild.
+- **Clean up Space and Trash.** Choose the file types, videos or shorts you want to move to Trash. Restore or permanently delete selected Trash items and groups, or empty Trash. Files still protected by references can remain in Trash.
+- **See what takes up space.** Sort by size, see how much Space and Trash use, and jump to the largest group from the sidebar. Space usage excludes indexed folders and original media linked from outside a video folder.
 
-### Compatibility and verification limits
+[Space changes](https://github.com/JimLiu/baocut/commit/cfdeb7ccb0fb85f9d43f1919d199a2e1c4443128) · [Compare with 3.21.3](https://github.com/JimLiu/baocut/compare/baocut-v3.21.3-build.105...baocut-v3.21.4-build.106)
 
-- macOS: Apple Silicon, macOS 14 or later. Windows: AVX2 and the [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/
+BaoCut 3.21.4 (Build 106) for Apple Silicon, macOS 14+.
+
+Bundle ID: com.baocut.app. Developer ID signed, hardened runtime and Apple notarization accepted for both App and DMG.
+
+Runtime and native Worker startup, signer fingerprint, staple and Gatekeeper check
 ```
 </details>
 
 ---
 ### 📦 [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot)
-`⭐ Stars: 30,403` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.194](https://github.com/milind-soni/OpenMausBot/releases/tag/v0.1.194) (2026-12-04)`
+`⭐ Stars: 31,106` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.198](https://github.com/milind-soni/OpenMausBot/releases/tag/v0.1.198) (2026-12-06)`
 
 > **简介**：开源 Grok Bot 替代品，带有机器人可以使用的虚拟机
 
 **💡 核心亮点更新 (中文)**：
-- **机器人使用您连接的任何 API 密钥（OpenAI、Gemini、OpenRouter、xAI 或 ModelGo）制作图像、编辑图像，并制作短视频剪辑和配音**。聊天中的一张卡片会显示每张卡片的制作情况，并提供下载和编辑功能，并且在没有密钥的情况下，机器人会要求在安全卡片上提供一张卡片。设置 → AI → 视频生成（高级）设置每次回复的剪辑和每日支出上限（默认为 20 美元），并且在机器人第一次付费剪辑之前，聊天会按按键进行提示。新的 Video Studio 技能在制作任何内容之前都会对故事板中的每个镜头进行定价。
-- **桌面上每个人的导轨。** 它的脚支撑着计划和计费，并有一个环显示您的云计划的使用量，以及公告和帮助，因此这三个将帐户菜单留在旁边。
-- **首次启动在聊天中打开。** 连接 AI 后，新用户将进入与 MausBot 的聊天中，并且新用户不会获得“最新消息”。邀请人员位于帐户菜单和侧边栏的 + 菜单中，单人用户可以在团队地图所在的位置找到“创建团队”。
+- **脚本技能汉堡。** 机器人可以将可重复的工作保存为技能内的短程序，并按名称运行它，仅在需要您判断的地方停止。 (#8736)
+- **云计算机上的长作业。** 脚本技能汉堡可以在云计算机上启动长命令。工作在回合结束后继续进行，并在完成时报告。 (#8754)
+- **使用 Composio 登录**并使用您的 Composio For You 应用程序。 (#8780)
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-## What's new in 0.1.194
+## What's new in 0.1.198
 
-### Grok Build
-- **Grok and Cursor are now one engine: Grok Build.** It runs on the official SDK, which comes with the app, so there's nothing to install.
-- **Set it up fresh.** Go to Settings → AI → Grok Build → Sign in to Grok Build, and finish signing in in any browser, on this computer or another device. This works from a Team Cloud, My Cloud or your own server too. You can also use a Cursor API key (`CURSOR_API_KEY`) instead of signing in.
-- **Old Grok and Cursor setups don't move over.** Bots that used them ask you to choose an engine, and your old conversations stay readable.
-- **Grok Build usage isn't shown in Usage.** It shows as "not available", with a link to Cursor's usage page.
-- **There are no MausBot approval cards on Grok Build.** At Ask and Auto, Grok Build's own reviewer checks its actions. Grok Build doesn't control the computer MausBot runs on; Cloud and VM computers and the browser work as usual.
+### New
+- **Script Skill Burgers.** A bot can save a repeatable job as a short program inside a skill and run it by name, stopping only where it needs your judgement. (#8736)
+- **Long jobs on a cloud computer.** A Script Skill Burger can start a long command on a cloud computer. The job keeps going after the turn ends and reports back when it's done. (#8754)
+- **Sign in with Composio** and use your Composio For You apps. (#8780)
+- **Team map is back** in Simple's account menu everywhere (not only on a Team Cloud), and it has its own button on the rail. (#8761)
+- **Matte finishes.** The desktop app icon has a Matte finish, the cursor mascot has finishes too, and new bots start in Matte. (#8591, #8551, #8807)
+- **Change a My Cloud bot's model** from this computer's page. (#8745)
+- **Choose a bot's image model.** Messages with pictures go to the image model you pick for that bot. (#8669, #8671)
+- **Update all waits for active chats** to finish before it restarts a machine. (#8715)
+- **Start in the tray** when OpenMausBot opens at login. (#8658)
+- **The Skills library** shows how often each skill is used. (#8711)
 
-### Team mode
-- **Team Cloud: a Claude subscription sign-in is each person's own.** Everyone signs in with their own Claude account in Settings → AI, and it runs only their own private chats and routines. Shared and group chats need a Claude API key, which an admin connects for the whole team. An admin's existing Claude sign-in keeps working in that admin's own chats.
-- **Departments work together through their Chiefs.** The Team map's Coordination dialog is now one choice, saved at once: All bots, Only through Chiefs, or Not at all. Wi
+### Fixes
+- **No more cmd window on Windows.** A bot's browser no longer opens an empty cmd or Windows Terminal window when it starts, for example during scheduled LinkedIn routines. (#8676)
+- **Sidebar:** folding a section no longer makes the sidebar jump, and there's one chevron that turns. A department's unused group chat stays out of the li
 ```
 </details>
 
 ---
 ### 📦 [yuchen-ya/reelterminal](https://github.com/yuchen-ya/reelterminal)
-`⭐ Stars: 30` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.5.0](https://github.com/yuchen-ya/reelterminal/releases/tag/v1.5.0) (2026-11-17)`
+`⭐ Stars: 32` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.5.0](https://github.com/yuchen-ya/reelterminal/releases/tag/v1.5.0) (2026-11-17)`
 
 > **简介**：ReelTerminal — 您的 AI 视频的最后一站。具有共享人类/代理控制的代理本机视频整理编辑器。
 
@@ -1193,13 +1419,14 @@ Windows x64 发行包未签名，系统可能显示发布者或 SmartScreen 提�
 
 ---
 ### 📦 [KKKKhazix/agent-autoloop](https://github.com/KKKKhazix/agent-autoloop)
-`⭐ Stars: 7,089` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.11.4](https://github.com/KKKKhazix/agent-autoloop/releases/tag/v1.11.4) (2026-12-04)`
+`⭐ Stars: 7,204` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.12.0](https://github.com/KKKKhazix/agent-autoloop/releases/tag/v1.12.0) (2026-12-07)`
 
 > **简介**：让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。
 
 **💡 核心亮点更新 (中文)**：
-- CLI：需要一个值但没有给出任何值的标志（例如没有代理名称的“init --agent”）通常会被忽略，命令会继续执行，这可能会留下错误的配置。现在它会在执行任何操作之前停止并显示用法。自由文本标志仍接受空值，例如 `--reason=` 和 `--summary=` （#453，感谢 16bh）。
-- Windows：“agent-autoloop add”现在从本地存储库路径安装，包括“D:\work\my-plugin”和以“\”结尾的路径（#454，感谢 adispring）。
+- Delivery review now produces a high / medium / low risk list and no longer approves or rejects: the lead developer answers every high and medium finding with a `处理：` line (a fix or a reason not to change), a change whose findings are all declined can ship on the same commit, and low findings are recorded only. Ordinary changes settle in one round; high-risk paths get one light recheck in the same session after code changes, with no third round. The review snapshot now includes read-only plain-text `main/` and `changed/` trees, and a clean rebase onto a newer main is no longer treated as a rewrite (#470, #471).
+- Deprecated: the `挡上线` / `建议` levels that `review.command` was documented to print are still read as high and low in this release and will be removed in 2.0.0. Please switch reviewer commands to `高` / `中` / `低` (#483).
+- Internal docs listed in the project settings: added text is now reviewed (restating code, logging change history, or rules a test could check are reported as medium); a push that only deletes internal docs counts as a fix when every claimed fix is on those docs; internal docs whose type or mode changed are reviewed as code (#475, #476, #477, thanks 16bh).
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -1207,19 +1434,23 @@ Windows x64 发行包未签名，系统可能显示发布者或 SmartScreen 提�
 ```markdown
 ## 改了什么
 
-- 命令行：需要填值的参数漏写了值（比如 `init --agent` 后面没写 Agent 名字），以前会被当成没写、照常往下执行，可能装出一份不对的配置；现在会在执行前报错并给出用法。`--reason=`、`--summary=` 这类填文字的参数留空仍然可以（#453，感谢 16bh）。
-- Windows：`agent-autoloop add` 现在能装本地仓库路径，包括 `D:\work\my-plugin` 这样的写法和结尾带 `\` 的路径（#454，感谢 adispring）。
+- 交付审查改为高、中、低三级风险清单，审查器只列问题、不再决定放行：高、中风险由负责人逐条写明“处理：”（修法或不改理由），全部明确不改时可在原提交直接放行，低风险只记录；普通改动一轮定案，高风险路径改了代码后在同一会话做一次轻量复核，不再审第三轮。审查快照另附只读的 `main/` 与 `changed/` 纯文本，减少缺上下文造成的误报；基于新 main 的干净变基不再被当成回退而重审（#470、#471）。
+- 废弃：`review.command` 自定义审查命令原来约定输出的等级“挡上线”“建议”已废弃，这一版仍按高风险、低风险读，2.0.0 去掉，请改成输出“高”“中”“低”（#483）。
+- 项目设置里的内部文档：新增的内容也进审查，复述代码、记改动经过或能用测试检查的规矩按中风险报；只删内部文档的推送，在这一轮的发现全落在内部文档上时算已推的修复；改了类型或权限的内部文档按代码审（#475、#476、#477，感谢 16bh）。
+- 重新交付时，之前就失败的完整检查自动重跑一次，以重跑结果为准；GitHub 拒绝重跑时照常退回，临时故障走重试，重跑请求跨轮次只发一次（#472、#473、#474）。
+- 新设置 `check.follow_main: false`：main 前进后不再同步分支、重跑检查，直接合并检查过、审查过的提交，同一仓库几单一起交时不再互相作废（#469）。
+- 查找待交付改动时同时向 GitHub 发请求，四个仓库一轮从约 17 秒降到约 3 秒（#468）。
 
 ## What's changed
 
-- CLI: a flag that needs a value but was given none (for example `init --agent` with no Agent name) used to be ignored and the command went ahead, which could leave a wrong config behind. It now stops before doing anything and shows the usage. Empty values are still accepted for free-text flags such as `--reason=` and `--summary=` (#453, thanks 16bh).
-- Windows: `agent-autoloop add` now installs from a local repository path, including `D:\work\my-plugin` and paths ending in `\` (#454, thanks adispring).
+- Delivery review now produces a high / medium / low risk list and no longer approves or rejects: the lead developer answers every high and medium finding with a `处理：` line (a fix or a reason not to change), a change whose findings are all declined can ship on the same commit, and low findings are recorded only. Ordinary changes settle in one round; high-risk paths get one light recheck in the same session after code changes, with no third round. The review snapshot now includes read-only plain-text `main/` and `changed/` trees, and a clean rebase onto a newer main is no longer treated as a rewrite (#470, #471).
+- Deprecated: the `挡上线` / `建议` levels that `review.command` was documented to print are still read as high and low in this release and will be removed in 2.0.0. Please switch reviewer comma
 ```
 </details>
 
 ---
 ### 📦 [alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion)
-`⭐ Stars: 3,447` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.6.1](https://github.com/alchaincyf/huashu-motion/releases/tag/v0.6.1) (2026-11-23)`
+`⭐ Stars: 3,514` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.6.1](https://github.com/alchaincyf/huashu-motion/releases/tag/v0.6.1) (2026-11-23)`
 
 > **简介**：让你的agent一键直出商业级产品宣传片：会作曲，能指着画面改。Commercial-grade launch films by your coding agent — point at the frame to change it.
 
@@ -1242,7 +1473,7 @@ Windows x64 发行包未签名，系统可能显示发布者或 SmartScreen 提�
 
 ---
 ### 📦 [wquguru/cicada](https://github.com/wquguru/cicada)
-`⭐ Stars: 4,167` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.11.0](https://github.com/wquguru/cicada/releases/tag/v1.11.0) (2026-11-29)`
+`⭐ Stars: 4,306` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.11.0](https://github.com/wquguru/cicada/releases/tag/v1.11.0) (2026-11-29)`
 
 > **简介**：知了 Cicada · 任何会议和直播的实时字幕、同声传译、AI 会议纪要，Mac、Windows、Linux、Android 免费开源。Live subtitles, interpreting and meeting notes for any call or stream, on Mac, Windows, Linux and Android.
 
@@ -1279,7 +1510,7 @@ The iPhone and iPad app is out as a public beta: on iOS or iPadOS 26 or later, i
 
 ---
 ### 📦 [SourceWeft/SourceWeft](https://github.com/SourceWeft/SourceWeft)
-`⭐ Stars: 664` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.3.0-rc.12](https://github.com/SourceWeft/SourceWeft/releases/tag/v0.3.0-rc.12) (2026-11-26)`
+`⭐ Stars: 690` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.3.0-rc.12](https://github.com/SourceWeft/SourceWeft/releases/tag/v0.3.0-rc.12) (2026-11-26)`
 
 > **简介**：ChatGPT 和 NotebookLM 的开源、自托管替代方案 — 一个 AI 工作站中的代理、技能、MCP 和引用知识。您的模型，您的基础设施。包括公共 MCP 服务器和代理技能目录。
 
@@ -1310,7 +1541,7 @@ See docker/README.md in the self-hosting archive for installation and upgrade in
 
 ---
 ### 📦 [openai/codex](https://github.com/openai/codex)
-`⭐ Stars: 137,275` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [rust-v0.174.0](https://github.com/openai/codex/releases/tag/rust-v0.174.0) (2026-12-04)`
+`⭐ Stars: 137,512` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [rust-v0.174.0](https://github.com/openai/codex/releases/tag/rust-v0.174.0) (2026-12-04)`
 
 > **简介**：在您的终端中运行的轻量级编码代理
 
@@ -1340,16 +1571,16 @@ See docker/README.md in the self-hosting archive for installation and upgrade in
 
 ---
 ### 📦 [akitaonrails/ai-memory](https://github.com/akitaonrails/ai-memory)
-`⭐ Stars: 16,749` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.7.1](https://github.com/akitaonrails/ai-memory/releases/tag/v3.7.1) (2026-12-03)`
+`⭐ Stars: 16,836` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.7.3](https://github.com/akitaonrails/ai-memory/releases/tag/v3.7.3) (2026-12-05)`
 
 > **简介**：用于代理编码 CLI 的长期记忆解决方案，并促进不同代理供应商之间的切换
 
 **💡 核心亮点更新 (中文)**：
 校验和 (SHA256)
 ````
-79a52f33a9a8327a95c5f00f197a7789d98296914575cc3893437a36b0d7568c ai-内存-3.7.1-1.aarch64.rpm
-5517af0ea61ac6258036742560bc7c3822ff3a4e342d71cec282eb6c0f3f704c ai内存-3.7.1-1.x86_64.rpm
-ffd77cd2b35009c7a2f0d33fdd8df42e6dc3
+dff6b4124610ceabc09c4db971c96a3b0d98a09e7ad64b4db17ae3eb9a49d55c ai-内存-3.7.3-1.aarch64.rpm
+6965927048234f07926caf3f7b8dfae004301c66c9bef2cd7fe5f113d5e562fd ai内存-3.7.3-1.x86_64.rpm
+912d9c845698a6958ca9ba6dabd5e52e3f89
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -1357,19 +1588,19 @@ ffd77cd2b35009c7a2f0d33fdd8df42e6dc3
 ```markdown
 ## Checksums (SHA256)
 ```
-79a52f33a9a8327a95c5f00f197a7789d98296914575cc3893437a36b0d7568c  ai-memory-3.7.1-1.aarch64.rpm
-5517af0ea61ac6258036742560bc7c3822ff3a4e342d71cec282eb6c0f3f704c  ai-memory-3.7.1-1.x86_64.rpm
-ffd77cd2b35009c7a2f0d33fdd8df42e6dc30f7af6bb79fbf039b221f236fcf5  ai-memory-claude-plugin.zip
-8fbefd9dc051a95386584ff1d3914c99a8a717a2f694dd2fc8944ddee7eade2b  ai-memory-hooks.tar.gz
+dff6b4124610ceabc09c4db971c96a3b0d98a09e7ad64b4db17ae3eb9a49d55c  ai-memory-3.7.3-1.aarch64.rpm
+6965927048234f07926caf3f7b8dfae004301c66c9bef2cd7fe5f113d5e562fd  ai-memory-3.7.3-1.x86_64.rpm
+912d9c845698a6958ca9ba6dabd5e52e3f89d719d13055a0801dea41aaec5749  ai-memory-claude-plugin.zip
+87375d0552546b7fdf5922216700b8a6783456e24361b096f7c82c8bb0716e70  ai-memory-hooks.tar.gz
 5b8b9030c247b091ac2bacbf181f52f8fdba9d4ed47cdef23faab874d4c94d9f  ai-memory-install-hooks
-aacb8b521bc35c74854ab18f00546acd04563113c6e5bcfa8977e0cd6567b960  ai-memory-linux-aarch64.tar.gz
-02b1dfb9e5c09443aa865a34e26cde8bbacfbe51b619aa8b03a2f2df9eac3d28  ai-memory-linux-x86_64.tar.gz
-37ea442c6a6133e011add38476e60775f2ec6b5a34f1e2fbcb6487d7434e2d59  ai-memory-macos-aarch64.tar.gz
-619d07ad5cb7547c3eb3c05ccfaabaae657fa58517c6661c1dd227aed88b39b8  ai-memory-macos-x86_64.tar.gz
-9afed20f38fbc31ba2d416eaacfda82a2173c4637a94a7695b8199cd12bc8fb0  ai-memory-windows-x86_64.zip
+cdde56e7303403cf046eed556622c7b25eff60f847a28f6e52425be2568a1a72  ai-memory-linux-aarch64.tar.gz
+ced1aa349a9245bc4d58e38679d9a9a5975a164ff3d92649f7762ed0f5b2bbdf  ai-memory-linux-x86_64.tar.gz
+2457a64e896dc24cdbf18b9184a54c224aa19d0df8b6bc2d8bdca1b85416f70b  ai-memory-macos-aarch64.tar.gz
+fb7848b477d6d7f715dc5b5314c7908b49e09153e356a1bd5130e7c0c7693302  ai-memory-macos-x86_64.tar.gz
+7b7db3d8da7860fe14026cd823d2dcf24606db7a8ba58df5da4cca3cc8d73131  ai-memory-windows-x86_64.zip
 6a91c44ffa2e85d3b5a6ce26a4ccff0286b91d08d276d2bb4d47c346b036ee8b  ai-memory-wrapper.cmd
-4d7b2bae736fac7ebdb545137b6e790dcc7b875c7da2305086e10d0f833140b5  ai-memory-wrapper.ps1
-9c2d2e1424c50036654bf9d68e41887ca704a7f633a18904c4c51808f252f29a  ai-memory-wrapper
+c38cdc5d0139d3e6d9cd002f5bbfa8c5d4f952fc2f4a9b175443368d6a7c5933  ai-memory-wrapper.ps1
+f1bef5da82ed658f4cf1ddcfabf1d5e91cf06d677f1bfaca6ace7e5f72e5d548  ai-memory-wrapper
 c05aedd9a572d5807986910d5099adac132ae558d677bc2d0f64a6d53eaf0d3b  install.ps1
 bac95bc26ed8ab5751117283a3568fa52c341b38294440cd1bb808056d0f0395  install.sh
 ```
@@ -1382,7 +1613,7 @@ bac95bc26ed8ab5751117283a3568fa52c341b38294440cd1bb808056d0f0395  install.sh
 
 ---
 ### 📦 [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor)
-`⭐ Stars: 65,498` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.7.5](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.5) (2026-12-03)`
+`⭐ Stars: 66,062` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.7.5](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.5) (2026-12-03)`
 
 > **简介**：DeepTutor：终身个性化辅导。 https://deeptutor.info/。
 
@@ -1419,48 +1650,44 @@ Settings now opens as a floating card with direct sidebar access, and wo
 
 ---
 ### 📦 [Hsiung-Shao/exile-appraiser](https://github.com/Hsiung-Shao/exile-appraiser)
-`⭐ Stars: 43` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.6.0](https://github.com/Hsiung-Shao/exile-appraiser/releases/tag/v0.6.0) (2026-12-01)`
+`⭐ Stars: 46` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.6.1](https://github.com/Hsiung-Shao/exile-appraiser/releases/tag/v0.6.1) (2026-12-06)`
 
 > **简介**：ExileAppraiser / 流亡鑑價:Path of Exile 1/2 查價器,支援國際服與台服(繁中/英文客戶端)
 
 **💡 核心亮点更新 (中文)**：
-新增
+修正
 
-・**物價追蹤**：懸浮選單可以釘選常看的通貨與物品，直接看 poe.ninja 價格與 7 天走勢。（感謝 cxloi 貢獻）
-  ・「全部」只列釘選的物品，預設顯示 5 列，列數可在設定調整，多的用滾輪捲動。
-  ・「物價」分頁可以瀏覽全部價格、依分類篩選、切換計價單位、點名稱貼進倉庫搜尋。
-・**設定 › 物價追蹤**：工具組新增一頁，可搜尋全部物品價格、管理釘選、調整單位與選單列數。（聯盟跟著全域設定）
-・**macOS 自動辨識**：褻瀆辨識與符文塑形在 macOS 也能使用。
+・**拆粉排行出現不能拆的物品**：珠寶、藥劑、萃取物、傳奇地圖、碎片、聖域聖物不能拆成精華粉，不再列進排行。
+  ・底材名稱和拆粉資料對不上的傳奇（例如峽灣之星、先引之征），現在也會顯示拆解手續費與背包格數。
+・**禁忌軍帽的輔助寶石詞綴無法辨識**：3.30.0e 的「被等級 3 的 燃燒(...)」寫法現在可以解析。（92）
+・**標準聯盟的舊底材傳奇無法辨識**：抹滅、泣月、峽灣之星等換過底材的舊版傳奇，現在照名稱認得，查詢送物品身上的底材。（93）
+
+調整
+
+・**稀有地圖的蜃
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-## 新增
-
-・**物價追蹤**：懸浮選單可以釘選常看的通貨與物品，直接看 poe.ninja 價格與 7 天走勢。（感謝 cxloi 貢獻）
-  ・「全部」只列釘選的物品，預設顯示 5 列，列數可在設定調整，多的用滾輪捲動。
-  ・「物價」分頁可以瀏覽全部價格、依分類篩選、切換計價單位、點名稱貼進倉庫搜尋。
-・**設定 › 物價追蹤**：工具組新增一頁，可搜尋全部物品價格、管理釘選、調整單位與選單列數。（聯盟跟著全域設定）
-・**macOS 自動辨識**：褻瀆辨識與符文塑形在 macOS 也能使用。（感謝 cxloi 貢獻）
-  ⚠ 目前只能從原始碼執行，沒有 macOS 安裝檔；需要給終端機「螢幕錄製」權限。
-
 ## 修正
 
-・**macOS 正則書籤貼不進遊戲**：從懸浮選單點書籤時，字串只複製、沒有貼進倉庫搜尋。（感謝 cxloi 貢獻）
-・**macOS 輸入中文看不到候選字**：在懸浮選單搜尋框打中文時，候選字視窗被蓋住。（感謝 cxloi 貢獻）
-・**傭兵契約書查價失敗**：同時勾兩個技能時交易站回「Query is too complex」，現在會先提醒。
-・**開創者的崇高石、原始崇高石、隊長之腿無法查價**：3.30.0e 改了譯名，查價顯示物品無法辨識。
+・**拆粉排行出現不能拆的物品**：珠寶、藥劑、萃取物、傳奇地圖、碎片、聖域聖物不能拆成精華粉，不再列進排行。
+  ・底材名稱和拆粉資料對不上的傳奇（例如峽灣之星、先引之征），現在也會顯示拆解手續費與背包格數。
+・**禁忌軍帽的輔助寶石詞綴無法辨識**：3.30.0e 的「被等級 3 的 燃燒(...)」寫法現在可以解析。（#92）
+・**標準聯盟的舊底材傳奇無法辨識**：抹滅、泣月、峽灣之星等換過底材的舊版傳奇，現在照名稱認得，查詢送物品身上的底材。（#93）
 
 ## 調整
 
-・**詞綴翻譯**：跟上遊戲 3.30.0e 的繁中寫法（插槽輔助寶石、遺物後綴等）。
+・**稀有地圖的蜃景詞綴**：查價時預設勾選，與翠綠荒林、召喚者相同。（#91）
+・**查價面板的拆粉列**：移到最上方，與神聖石匯率同一列並排。
+・**speedrun 計時器**：觸發區域選單列出全部劇情區域（依章節分組），每一段多一個「目前」按鈕，直接套用最近一次進入的區域。
 ```
 </details>
 
 ---
 ### 📦 [microsoft/skill-recorder](https://github.com/microsoft/skill-recorder)
-`⭐ Stars: 5,970` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.9.4](https://github.com/microsoft/skill-recorder/releases/tag/v0.9.4) (2026-11-23)`
+`⭐ Stars: 5,986` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.9.4](https://github.com/microsoft/skill-recorder/releases/tag/v0.9.4) (2026-11-23)`
 
 > **简介**：桌面应用程序，记录您的屏幕上工作会话，并使用 GitHub Copilot SDK 将其重建为意图 + 有序步骤，然后为 Microsoft Autopilot（例如 Scout、Microsoft Copilot Cowork 或 Copilot Studio）构建可重用的技能或自动化。
 
@@ -1497,38 +1724,46 @@ To upgrade, use the appropriate command below. Finish any active recording and q
 
 ---
 ### 📦 [Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model)
-`⭐ Stars: 93,834` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.9.3](https://github.com/Ebony-Vinyl/dsh-our-free-model/releases/tag/v2.9.3) (2026-12-03)`
+`⭐ Stars: 95,485` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.0.1](https://github.com/Ebony-Vinyl/dsh-our-free-model/releases/tag/v3.0.1) (2026-12-07)`
 
 > **简介**：在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的前沿模型——完全免费，不限量。 All you do is install this plugin in dsh: no login, no sign-up, no API key — the frontier models are just there, DeepSeek V4.1 Flash and Kimi K3 among them. Completely free, with no usage cap.
 
 **💡 核心亮点更新 (中文)**：
-- 统一插件和独立版的 EAC 登录路径，预登记、回调、轮询与状态查询使用同一挂载前缀。
-- 授权状态暂时无法核验时，客户端保留最近一次确认的状态和账号，并显示核验提示。
-- 网关只提交一次 GitHub 授权码。遇到确认限流时，浏览器显示等待时间和关联编号。换码结果不明时，可以从插件重新发起登录。
+- **桌面端与独立版扩展市场原生安装接通**（PR #1134 / `563e890`）：
+- `3.0.0` 桌面端虽然内置了部分逻辑，但管理接口仍只读 legacy `registry.json` 且把安装请求发往旧 VM 安装器，桌面端 `service-host.mjs` 也未开启原生 store，导致市场里 137 个原生包在桌面端无法安装。
+- `3.0.1` 现已优先读取签名原生索引 `native-registry.json` 并合并 legacy 目录，桌面端后台挂载原生 store，通过统一的 `packages.*` installation store 完成安装、启用/停用与卸载，并支持制品窗口并发预取与多镜像（raw / jsDelivr / gcore / gh-proxy）竞速。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-## v2.9.3 修复 EAC GitHub 授权
+## 3.0.1 — 修复桌面端扩展市场原生包安装 & 灵动岛导航
 
-- 统一插件和独立版的 EAC 登录路径，预登记、回调、轮询与状态查询使用同一挂载前缀。
-- 授权状态暂时无法核验时，客户端保留最近一次确认的状态和账号，并显示核验提示。
-- 网关只提交一次 GitHub 授权码。遇到确认限流时，浏览器显示等待时间和关联编号。换码结果不明时，可以从插件重新发起登录。
+### 重点修复与更新
 
-现有 DSH 插件可在「设置 → Our Free Model → 插件升级」检查更新。新安装可下载 `dsh-our-free-model-2.9.3.tgz`，Windows 独立桌面版使用 x64 安装包。安装方式见[文档](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/v2.9.3/docs/install.md)。
+- **桌面端与独立版扩展市场原生安装接通**（PR #1134 / `563e890`）：
+  - `3.0.0` 桌面端虽然内置了部分逻辑，但管理接口仍只读 legacy `registry.json` 且把安装请求发往旧 VM 安装器，桌面端 `service-host.mjs` 也未开启原生 store，导致市场里 137 个原生包在桌面端无法安装。
+  - `3.0.1` 现已优先读取签名原生索引 `native-registry.json` 并合并 legacy 目录，桌面端后台挂载原生 store，通过统一的 `packages.*` installation store 完成安装、启用/停用与卸载，并支持制品窗口并发预取与多镜像（raw / jsDelivr / gcore / gh-proxy）竞速。
+- **灵动岛胶囊导航与快捷跳转**（PR #1128）：
+  - 折叠双层导航栏为灵动岛浮动胶囊导航，新增 `Cmd/Ctrl+K` 面板快速搜索跳转全部页面。
+- **稳定性与细节修复**：
+  - 本地优化建议仅读取最后一条用户消息（PR #1010）；
+  - 调整 `prepare-release` 打包文件数上限与升级器一致（PR #1133）；
+  - 优化原生扩展冷启动与 Windows ACL 检查超时预算、流式终止判定及账号渠道兼容修复。
 
-使用 scoped 包名的安装可在本页下载 `ebony-vinyl-dsh-our-free-model-2.9.3.tgz`。各下载件的 SHA-256 见 `SHA256SUMS`。
+### 安装
 
-相关问题 [#1031](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/1031)、[#1032](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/1032)、[#1033](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/1033)、[#1079](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/1079)。[修复 PR #1088](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1088)
+- **Windows 桌面版**：下载本页附件中的 `Our.Free.Model_3.0.1_x64-setup.exe`（CI 正在构建并自动附加，稍等数分钟即可下载；已安装旧版桌面端也可通过应用内更新升级）
+- **macOS 桌面版（社区未签名构建）**：见自动生成的 `v3.0.1-macos-unofficial` Release
+- **手动/插件 tarball**：`dsh-our-free-model-3.0.1.tgz`（README 里的 `file:./vendor/dsh-our-free-model-3.0.1.tgz`）
 
-macOS Apple Silicon 用户可在社区发布页下载本版。 [macOS 社区构建](https://github.com/Ebony-Vinyl/dsh-our-free-model/releases/tag/macos-v2.9.3-unofficial)
+校验和见 `SHA256SUMS`（随构建产物自动更新）。
 ```
 </details>
 
 ---
 ### 📦 [hypit-ai/hypit](https://github.com/hypit-ai/hypit)
-`⭐ Stars: 32,352` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.3.7](https://github.com/hypit-ai/hypit/releases/tag/v0.3.7) (2026-12-03)`
+`⭐ Stars: 32,648` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.3.7](https://github.com/hypit-ai/hypit/releases/tag/v0.3.7) (2026-12-03)`
 
 > **简介**：使用人工智能代理克隆任何病毒视频。不仅仅是一个脚本，而是整个工作流程：交换面孔、文字、幕后花絮，在一个命令中发送 100 个变体，并获得 1 亿次观看。
 
@@ -1549,7 +1784,7 @@ This release publishes `@hypit/hypit@0.3.7`, `@hypit/video@0.2.6`, `@hypit/provi
 
 ---
 ### 📦 [HBAI-Ltd/Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app)
-`⭐ Stars: 23,641` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.0.12](https://github.com/HBAI-Ltd/Toonflow-app/releases/tag/v2.0.12) (2026-11-27)`
+`⭐ Stars: 23,847` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.0.12](https://github.com/HBAI-Ltd/Toonflow-app/releases/tag/v2.0.12) (2026-11-27)`
 
 > **简介**：短剧、漫剧制作工具 Toonflow：开源 AI 视频创作平台，集成剧本创作、智能分镜、角色与场景资产管理、图像生成和视频生成。融合无限画布、AI Agent 与可视化工作流，支持本地部署、自选模型、跨平台客户端、MCP 与插件扩展。Open-source AI short drama and motion comic creation tool with an infinite canvas, AI agents, storyboarding, image and video generation. Self-hosted and extensible, with a canvas-based approach similar to LibTV and TapNow.
 
@@ -1591,7 +1826,7 @@ This release publishes `@hypit/hypit@0.3.7`, `@hypit/video@0.2.6`, `@hypit/provi
 
 ---
 ### 📦 [morluto/rea](https://github.com/morluto/rea)
-`⭐ Stars: 488,819` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [rea-agents-7.0.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0) (2026-11-30)`
+`⭐ Stars: 491,889` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [rea-agents-7.0.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0) (2026-11-30)`
 
 > **简介**：使用代理对任何内容进行逆向工程，从应用程序行为到本机二进制文件。
 
@@ -1622,39 +1857,39 @@ This release publishes `@hypit/hypit@0.3.7`, `@hypit/video@0.2.6`, `@hypit/provi
 
 ---
 ### 📦 [chatfire-AI/huobao-drama](https://github.com/chatfire-AI/huobao-drama)
-`⭐ Stars: 18,205` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v5.0.4](https://github.com/chatfire-AI/huobao-drama/releases/tag/v5.0.4) (2026-12-02)`
+`⭐ Stars: 18,265` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v5.0.5](https://github.com/chatfire-AI/huobao-drama/releases/tag/v5.0.5) (2026-12-06)`
 
 > **简介**：🎬 火宝短剧 - 基于AI的一站式短剧生成平台 《一句话生成完整短剧，从剧本到成片全自动化》  Huobao Drama - An AI-Powered End-to-End Short Drama Generator "One Sentence to Complete Drama: Fully Automated from Script to Final Video"
 
 **💡 核心亮点更新 (中文)**：
-v5.0.4: 修复新增 Skill 使用纯数字（如 121212）、布尔词或日期作为目录名时因 YAML 隐式类型转换导致的元数据校验失败问题（frontmatter name 统一加引号转义）。
+v5.0.5: 增强国内网络连接容错（建连超时提至 30s、支持系统代理与建连前安全重试、Firemux .com/.site ↔ .cn 自动回退）、任务报错透出底层网络错误码、修复设置页不重填 API Key 时一键切换国内/国际节点问题，并更新默认推荐模型。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-v5.0.4: 修复新增 Skill 使用纯数字（如 121212）、布尔词或日期作为目录名时因 YAML 隐式类型转换导致的元数据校验失败问题（frontmatter name 统一加引号转义）。
+v5.0.5: 增强国内网络连接容错（建连超时提至 30s、支持系统代理与建连前安全重试、Firemux .com/.site ↔ .cn 自动回退）、任务报错透出底层网络错误码、修复设置页不重填 API Key 时一键切换国内/国际节点问题，并更新默认推荐模型。
 ```
 </details>
 
 ---
 ### 📦 [yetone/magpie](https://github.com/yetone/magpie)
-`⭐ Stars: 45,489` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.5584](https://github.com/yetone/magpie/releases/tag/v0.1.5584) (2026-12-04)`
+`⭐ Stars: 46,448` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.5885](https://github.com/yetone/magpie/releases/tag/v0.1.5885) (2026-12-07)`
 
 > **简介**：汇集您支付的每个计划 - Claude、ChatGPT、Copilot、GLM Coding Plan、Kimi Code 等 - 并在任何代理中使用它们：Claude Code、Codex、Claude Desktop……当一个计划用完时，下一个将接管。
 
 **💡 核心亮点更新 (中文)**：
-- 更新了 Kiro 和 Devin 移动器提供商，要求版本为 0.1.52。
+- 修复了在使用情况下计为代理的客户端显示为该代理的问题。
+- 修复了共享一个成员的两个正在使用的组将各自显示该成员的问题。
 - **macOS（Apple Silicon）：** `magpie-darwin-arm64.dmg`
-- **macOS（英特尔）：** `magpie-darwin-amd64.dmg`
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-## Improvements
-
-- Updated Kiro and Devin mover providers to require version 0.1.52.
+## Bug Fixes
+- Fixed an issue where a client counted as an agent on Usage was displayed as that agent.
+- Fixed an issue where two groups in use that share a member would each show that member.
 
 ### Install
 
@@ -1666,30 +1901,30 @@ Download from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usema
 - **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)
 - **Terminal only:** `magpie-cli-<os>-<arch>`
 
-Thanks to duo2530 and Ziqi-Cui, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).
+Thanks to Norethcy, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).
 
 <!-- lang:zh -->
 
-## 改进
-
-- 更新了 Kiro 和 Devin 的 mover 提供程序，要求版本 0.1.52。
+## Bug Fixes
+- 修复了在用量中被计为代理的客户端显示为该代理的问题。
+- 修复了两个使用中共享同一成员的群组会各自显示该成员的问题。
 
 ### 安装
 
 从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。
 
-感谢 duo2530 和 Ziqi-Cui：这次更新里有你们的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。
+感谢 Norethcy：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。
 
 
 
 ---
-The same release, and the feed magpie updates from: https://github.com/yetone/magpie-releases/releases/tag/v0.1.5584
+The same release, and the feed magpie updates from: https://github.com/yetone/magpie-releases/releases/tag/v0.1.5885
 ```
 </details>
 
 ---
 ### 📦 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
-`⭐ Stars: 268,158` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.23.6](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6) (2026-12-02)`
+`⭐ Stars: 268,875` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.23.6](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6) (2026-12-02)`
 
 > **简介**：与您共同成长的代理商
 
@@ -1725,7 +1960,7 @@ Also in the window, undocumented here on purpose: a cron Inbox for scheduled-job
 
 ---
 ### 📦 [Makememo/MemoAI](https://github.com/Makememo/MemoAI)
-`⭐ Stars: 1,085` &nbsp;|&nbsp; `💻 语言: Other` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.8.11](https://github.com/Makememo/MemoAI/releases/tag/v1.8.11) (2026-11-16)`
+`⭐ Stars: 1,086` &nbsp;|&nbsp; `💻 语言: Other` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.8.11](https://github.com/Makememo/MemoAI/releases/tag/v1.8.11) (2026-11-16)`
 
 > **简介**：MemoAI 视频翻译文本、字幕和注释变得简单。
 
@@ -1751,7 +1986,7 @@ Also in the window, undocumented here on purpose: a cron Inbox for scheduled-job
 
 ---
 ### 📦 [genspark-ai/genoffice](https://github.com/genspark-ai/genoffice)
-`⭐ Stars: 13,325` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.14.96](https://github.com/genspark-ai/genoffice/releases/tag/v0.14.96) (2026-12-02)`
+`⭐ Stars: 13,429` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.14.96](https://github.com/genspark-ai/genoffice/releases/tag/v0.14.96) (2026-12-02)`
 
 > **简介**：免费的开源 AI Office 套件：带有内置 AI 代理的文档、表格、幻灯片、PDF、Markdown 和 HTML 编辑器，以及“genoffice”CLI 和代理技能，以便 Claude Code、Codex 和 Cursor 可以在本地创建和编辑真正的 .docx/.xlsx/.pptx 文件。带上你自己的钥匙。 macOS、Windows 和 Linux。
 
@@ -1778,35 +2013,30 @@ GenOffice v0.14.96 stable desktop installers. Slides moves close to PowerPoint f
 
 ---
 ### 📦 [guohuiyuan/go-music-dl](https://github.com/guohuiyuan/go-music-dl)
-`⭐ Stars: 7,048` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.1.8](https://github.com/guohuiyuan/go-music-dl/releases/tag/v1.1.8) (2026-12-02)`
+`⭐ Stars: 7,183` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.1.9](https://github.com/guohuiyuan/go-music-dl/releases/tag/v1.1.9) (2026-12-05)`
 
 > **简介**：一个基于 Go 语言的全网音乐搜索与下载工具。支持 CLI 命令行与 Web 服务双模式，内置网易云、QQ、酷狗、Bilibili、汽水音乐等 10+ 个主流平台，支持多源并发搜索与无损音质解析。music-dl交流群：1125708443
 
 **💡 核心亮点更新 (中文)**：
-* a987a3ded81704d7f05dac4c21f9825a3c62fcfa fix(netease): 自动降级跳过 AV3A 音质，避免下载到无法播放的 M4A (#276)
-* 8779d1fb40a4d01fcce908a229c93b6966ddc110 功能：新增桌面局域网控制设置并优化界面 - 在modals.html模板中新增桌面局域网设置板块，支持用户配置最小化到托盘、开机自启以及局域网远程控制相关选项。 - 更新CSS样式以适配新增的局域网控制界面元素，包含链接与提示横幅的布局和样式。 - 扩充JavaScript逻辑用于处理新增设置，支持复制局域网访问地址，以及在局域网接入时展示控制横幅。 - 将新增设置并入现有网页设置体系，保证配置持久保存并与界面同步更新。
-* 5951764639dc12bf15994b12db1afce9cc6d164b 新功能：增加导航进度条与品牌标题交互效果，优化界面
+* cd90f1c1df233eecb990c992b8c57e67db849e66 功能：WebDAV 直传模式，音频不落本地直接上传云端 (#279)
+* 3590cf238b390a9b518ae685cfab093dcadbd643 新增功能：支持 WebDAV 直传模式，优化下载记录处理逻辑，添加相关测试
+* d5e3fe30bcdc86c6dad01d3e2413c152a3dd5125 新增功能：支持蓝牙歌词显示，优化媒体会话同步逻辑，添加相关设置和测试
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
 ## Changelog
-* f67ed6516018612134da8825110792e68b38a368 chore: credit YupenBob for NetEase client identity fix
-* a987a3ded81704d7f05dac4c21f9825a3c62fcfa fix(netease): 自动降级跳过 AV3A 音质，避免下载到无法播放的 M4A (#276)
-* 8779d1fb40a4d01fcce908a229c93b6966ddc110 功能：新增桌面局域网控制设置并优化界面 - 在modals.html模板中新增桌面局域网设置板块，支持用户配置最小化到托盘、开机自启以及局域网远程控制相关选项。 - 更新CSS样式以适配新增的局域网控制界面元素，包含链接与提示横幅的布局和样式。 - 扩充JavaScript逻辑用于处理新增设置，支持复制局域网访问地址，以及在局域网接入时展示控制横幅。 - 将新增设置并入现有网页设置体系，保证配置持久保存并与界面同步更新。
-* 5951764639dc12bf15994b12db1afce9cc6d164b 新功能：增加导航进度条与品牌标题交互效果，优化界面
-* b1c2b73697ec3281aa756c8ad0e9537dd6801ac3 新增功能：增加网易云音乐试听歌曲权限处理与增强器
-* 48b86fdb6dfabf143331c55b71cff9fc444de792 新增功能：更新 inspectSuccessPayload 函数以支持预览源标识，并在相关测试中添加对新源的验证
-* bed860b2eb7b3e086c6bd854bd53a6d8d9c333e9 新增功能：添加播放音量归一化功能以及界面对应设置项
-* c3a77f6522295c5a1e21f0d9778d4e4b3d6e0c76 新增功能：添加本地下载权限控制，要求用户登录后才能保存到本地目录
-* 51af97dc4c3f7ceeae1c6753e4a9aa7e02f490e6 新增功能：添加测试以验证 list-header 在 local-music 提示上方的堆叠上下文
+* cd90f1c1df233eecb990c992b8c57e67db849e66 功能：WebDAV 直传模式，音频不落本地直接上传云端 (#279)
+* 3590cf238b390a9b518ae685cfab093dcadbd643 新增功能：支持 WebDAV 直传模式，优化下载记录处理逻辑，添加相关测试
+* d5e3fe30bcdc86c6dad01d3e2413c152a3dd5125 新增功能：支持蓝牙歌词显示，优化媒体会话同步逻辑，添加相关设置和测试
+* 098b8800d29f5c5bcbb36c64804f2886b6228824 更新版本号至 1.1.9，调整依赖项版本
 ```
 </details>
 
 ---
 ### 📦 [pascalorg/editor](https://github.com/pascalorg/editor)
-`⭐ Stars: 25,978` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [@pascal-app/cli@1.1.6](https://github.com/pascalorg/editor/releases/tag/%40pascal-app/cli%401.1.6) (2026-11-17)`
+`⭐ Stars: 26,047` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [@pascal-app/cli@1.1.6](https://github.com/pascalorg/editor/releases/tag/%40pascal-app/cli%401.1.6) (2026-11-17)`
 
 > **简介**：适用于 AECO、扫描到 BIM 的开源 3D 建筑软件。代理友好、浏览器优先、MCP、CLI。
 
@@ -1823,14 +2053,14 @@ The Pascal web editor runtime for `@pascal-app/cli@1.1.6`. The CLI downloads `pa
 
 ---
 ### 📦 [linshenkx/prompt-optimizer](https://github.com/linshenkx/prompt-optimizer)
-`⭐ Stars: 43,123` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.18.0](https://github.com/linshenkx/prompt-optimizer/releases/tag/v2.18.0) (2026-12-02)`
+`⭐ Stars: 43,259` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.18.1](https://github.com/linshenkx/prompt-optimizer/releases/tag/v2.18.1) (2026-12-07)`
 
 > **简介**：人工智能提示优化器，用于编写更好的提示并获得更好的人工智能结果。
 
 **💡 核心亮点更新 (中文)**：
-- **灵活的参考视频复制**：在分析之前修剪开始/结束片段，获取直接视频 URL，或在 **本机视频分析**（视频理解模型）和 **帧提取分析**（未配置本机视频模型时对视觉模型的关键帧进行采样）之间切换。
-- **更清晰的入门和快速卡片帮助**：新会话默认为 **用户提示优化** (`/#/basic/user`)，空输出卡和设置对话框显示可操作的工作流程指南，比较评估使用简单的产品术语而不是学术 ML 术语，每个“?”帮助模式都会打开一个可扫描的快速卡片，并具有一键式完整指南扩展功能。
-- **本机 Windows ARM64 桌面版本**：Windows 版本现在随“win-x64”一起提供“PromptOptimizer-<version>-win-arm64.exe”和“.zip”，共享统一的“latest.yml”源，以便“x64”和“arm64”安装都能收到匹配的应用内更新。
+- **可靠的 Windows NSIS 升级 (#396)**：使用本机 Win32 进程枚举和句柄验证路径匹配替换了 Windows 安装程序中的 `powershell.exe` / `tasklist` 进程探测，消除了错误的“PromptOptimizer 无法关闭”循环以及跨 ASCII 和 Unicode Windows 用户路径的静默 `/S` 升级失败。
+- **更安全的回滚和可操作的诊断**：从旧版“<= 2.18.0”安装升级会在临时目录中暂存兼容的卸载程序，而不是修改现有安装；如果正在运行的进程或锁定的文件仍然阻止删除，安装程序将保留当前安装并显示确切的阻止进程名称/PID/路径或锁定的文件路径。
+- **更新的内置模型目录（#395、#397）**：更新了主要提供商的默认图像和文本模型预设，将“MiniMax-M3.1-Flash”添加到 MiniMax 预设，添加了从已停用默认值的自动迁移，并将静态提供商预设限制为每个提供商最多 3 个精选模型。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -1840,24 +2070,19 @@ The Pascal web editor runtime for `@pascal-app/cli@1.1.6`. The CLI downloads `pa
 
 ### Summary
 
-Reference video replication now supports clip trimming, keyframe sampling with vision models, and direct video URL fetching. Across workspaces, the default entry moves to **User Prompt Optimization**, in-app `?` help modals open concise **Quick Cards** backed by unified documentation with expandable details, and the desktop release adds native **Windows ARM64** installers with in-app updates.
+`v2.18.1` fixes Windows desktop installer upgrade reliability—replacing fragile shell-based NSIS process checks with native Win32 handle-verified checks so upgrades no longer falsely report that the app cannot be closed or break existing installations on rollback—while refreshing the built-in text and image model catalog (including `MiniMax-M3.1-Flash`), hardening SQLite cold-start locking, and adding native MCP server instructions.
 
 ### Highlights
 
-- **Flexible Reference Video Replication**: Trim a start/end segment before analysis, fetch direct video URLs, or switch between **Native Video Analysis** (video understanding models) and **Frame Extraction Analysis** (sampling keyframes for vision models when no native video model is configured).
-- **Clearer Onboarding & Quick-Card Help**: New sessions default to **User Prompt Optimization** (`/#/basic/user`), empty output cards and setup dialogs show actionable workflow guidance, compare evaluation uses plain product terms instead of academic ML jargon, and every `?` help modal opens a scannable quick card with one-click full-guide expansion.
-- **Native Windows ARM64 Desktop Builds**: Windows releases now ship `PromptOptimizer-<version>-win-arm64.exe` and `.zip` alongside `win-x64`, sharing a unified `latest.yml` feed so both `x64` and `arm64` installations receive matching in-app updates.
-
-### Product Updates
-
-#### Desktop
-- Package separate `win-x64` and `win-arm64` NSIS installers and ZIP archives with a merged `latest.yml` update manifest s
+- **Reliable Windows NSIS Upgrades (#396)**: Replaced `powershell.exe` / `tasklist` process probing in the Windows installer with native Win32 process enumeration and handle-verified path matching, eliminating false "PromptOptimizer cannot be closed" loops and silent `/S` upgrade failures across both ASCII and Unicode Windows user paths.
+- **Safer Rollback & Actionable Diagnostics**: Upgrading from legacy `<= 2.18.0` installs stages a compatible uninstaller in a temporary directory instead of modifying the existing installation in place; if a running process or locked file still blocks removal, the installer preserves the current installation and displays the exact blocking process name/PID/path or locked file path.
+- **Refreshed Built-In Model Catalog (#395, #397)**: Updated default image and text model presets across major providers, added `MiniMax-M3.1-Flash` to MiniMax presets, added automatic migration from retired defaults, and capped static provider presets to at most 3 curated models per provider.
 ```
 </details>
 
 ---
 ### 📦 [RSSNext/Folo](https://github.com/RSSNext/Folo)
-`⭐ Stars: 39,422` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [desktop/v1.18.0](https://github.com/RSSNext/Folo/releases/tag/desktop/v1.18.0) (2026-11-15)`
+`⭐ Stars: 39,435` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [desktop/v1.18.0](https://github.com/RSSNext/Folo/releases/tag/desktop/v1.18.0) (2026-11-15)`
 
 > **简介**：🧡 Folo 是人工智能 RSS 阅读器
 
@@ -1897,49 +2122,45 @@ Special thanks to volunteer contributors @Lucas-Fong, @amannn and @Dev-next-gen 
 
 ---
 ### 📦 [roboflow/supervision](https://github.com/roboflow/supervision)
-`⭐ Stars: 51,791` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [0.32.3](https://github.com/roboflow/supervision/releases/tag/0.32.3) (2026-11-26)`
+`⭐ Stars: 51,965` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [0.33.0](https://github.com/roboflow/supervision/releases/tag/0.33.0) (2026-12-06)`
 
 > **简介**：我们为您编写可重复使用的计算机视觉工具。 💜
 
 **💡 核心亮点更新 (中文)**：
-- **定向软 NMS** 分数通过真实重叠旋转框，因此仅接触的框保留其分数。
-- `KeyPoints.from_inference` 采用 **`num_keypoints`**，因此当过滤掉尾部关键点时，帧会保留完整的骨架。
-- Pascal VOC 训练和具有相同类别的有效分割现在获得相同的类别 ID。
+- **检测融合**合并框、定向框和掩模的整体或测试时增强结果。
+- **推理解析** 在运行空间中调整大小不匹配的紧凑掩码的大小，在 20 掩码基准测试中速度提高 2.7 倍到 37 倍，并保持本机定向框响应的有序角和标题。
+- 彩色语义分割图，并将每个类别分成每个补丁的一个检测。
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-# v0.32.3: oriented soft-NMS, stable Pascal VOC ids and crowd-aware metrics
+# v0.33.0: Detection fusion and faster Inference parsing
 
-A patch release that adds soft-NMS for rotated boxes and fixes results that came out wrong or raised errors.
+## 📋 Summary
 
-- **Oriented soft-NMS** scores rotated boxes by their real overlap, so boxes that only touch keep their scores.
-- `KeyPoints.from_inference` takes **`num_keypoints`**, so frames keep the full skeleton when trailing key points were filtered out.
-- Pascal VOC train and valid splits with the same classes now get the same class ids.
-- Precision, Recall and F1Score stop counting COCO crowd regions as misses and false positives.
-- `JSONSink` writes `NaN` as `null`, so strict JSON parsers can read the file.
+Combine boxes from several models directly on `sv.Detections`, and parse Inference responses faster and in more detail.
 
-Drop-in for most users, but a few results shift, so skim the Migration guide.
+- **Detection fusion** merges ensemble or test-time augmentation results, for boxes, oriented boxes and masks.
+- **Inference parsing** resizes size-mismatched compact masks in run space, 2.7× to 37× faster in a 20-mask benchmark, and keeps ordered corners and headings of native oriented-box responses.
+- Colour semantic-segmentation maps and split each class into one detection per patch.
+- Measure and draw joint angles from key points.
+- Build detection datasets one image at a time.
+- Drawing and annotating on array views copies far less of the frame.
+
+Check the migration guide before upgrading. It covers scheduled removals, the `sv.OverlapFilter.NONE` value change, native oriented-box parsing and deprecated imports.
 
 ## ✨ Spotlights / highlights
 
-### Oriented soft-NMS measures the overlap of rotated boxes
+### 🤝 Detection fusion
 
-`sv.Detections.with_soft_nms` decayed oriented-box detections by their axis-aligned envelopes, so two rotated boxes that only touch along an edge still lost score. The new `sv.oriented_box_soft_non_max_suppression` computes the overlap on the four corners of each box, and `with_soft_nms` uses it when `data["xyxyxyxy"]` is present and no masks are. Mask overlap still takes precedence. (#3023)
-
-```python
-# two diamonds that share only an edge; their axis-aligned envelopes overlap
-scores = sv.oriented_box_soft_non_max_suppression(
-    predictions=predictions, oriented_boxes=oriented_boxes, sigma=0.5
-)
-scores.
+Weighted Box Fusion works directly on `sv.Detections`. Use `fuse` with one input per model or augmentation pass. For detections already merged into one input, pass `sources` and `num_models` to `with_fusion`. Without `sources`, `num_models` rescales confidence based on the number of detections in each cluster. `source_weights` controls each source's contribution, and `can_seed` marks which detections may start a cluster. Pass `return_groups=True` to get the fused detections and their input rows from on
 ```
 </details>
 
 ---
 ### 📦 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo)
-`⭐ Stars: 36,341` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.19.34](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.34) (2026-11-11)`
+`⭐ Stars: 36,405` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.19.34](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.34) (2026-11-11)`
 
 > **简介**：Honkai 的简单 Python Pydantic 模型：Star Rail 解析来自 Mihomo API 的数据。
 
@@ -1980,69 +2201,8 @@ scores.
 </details>
 
 ---
-### 📦 [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev)
-`⭐ Stars: 162,368` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.10](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10) (2026-11-03)`
-
-> **简介**：基于 Tauri 的现代 GUI 客户端，设计用于在 Windows、macOS 和 Linux 中运行，以提供定制的代理体验
-
-**💡 核心亮点更新 (中文)**：
-- 修复全局模式缺少 `GLOBAL` 策略组，无法单独选择全局出口
-- 修复服务模式下，SSH 节点的 `private-key` 使用私钥文件时内核无法启动
-- 修复服务模式下，内核更新的 GEO 数据库不会同步回应用目录，导致使用新分类的规则无法通过校验
-
-<details>
-<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
-
-```markdown
-## v2.5.10
-
-<details>
-<summary><strong> 🐞 修复问题 </strong></summary>
-
-- 修复全局模式缺少 `GLOBAL` 策略组，无法单独选择全局出口
-- 修复服务模式下，SSH 节点的 `private-key` 使用私钥文件时内核无法启动
-- 修复服务模式下，内核更新的 GEO 数据库不会同步回应用目录，导致使用新分类的规则无法通过校验
-- 修复订阅的 DNS 配置变化后，「DNS 覆写」实际已关闭但开关仍显示开启且没有提示
-
-**🖥️ Windows**
-
-- Windows：修复安装程序重新安装或覆盖时未提示退出运行中应用，导致卸载报错或覆盖失败
-
-</details>
-
-<details>
-<summary><strong> ✨ 新增功能 </strong></summary>
-
-
-</details>
-
-<details>
-<summary><strong> 🚀 优化改进 </strong></summary>
-
-
-</details>
-
-## 下载地址
-
-### Windows (不再支持Win7)
-#### 正常版本(推荐)
-- [64位(常用)](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_x64-setup.exe) | [ARM64(不常用)](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_arm64-setup.exe)
-
-#### 内置Webview2版(体积较大，仅在企业版系统或无法安装webview2时使用)
-- [64位](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_x64_fixed_webview2-setup.exe) | [ARM64](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_arm64_fixed_webview2-setup.exe)
-
-### macOS
-- [Apple M芯片](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_aarch64.dmg) | [Intel芯片](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_x64.dmg)
-
-### Linux
-#### DEB包(Debian系) 使用 apt ./路径 安装
-- [64位](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_amd64.deb) | [ARM64](htt
-```
-</details>
-
----
 ### 📦 [unslothai/unsloth](https://github.com/unslothai/unsloth)
-`⭐ Stars: 80,747` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.929-beta](https://github.com/unslothai/unsloth/releases/tag/v0.1.929-beta) (2026-12-04)`
+`⭐ Stars: 81,853` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.929-beta](https://github.com/unslothai/unsloth/releases/tag/v0.1.929-beta) (2026-12-04)`
 
 > **简介**：用于运行和训练法学硕士和扩散模型的本地 UI。支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。
 
@@ -2077,7 +2237,7 @@ Also, train LoRA directly on GGUFs, two more inference engines, and image and vi
 
 ---
 ### 📦 [arc53/DocsGPT](https://github.com/arc53/DocsGPT)
-`⭐ Stars: 18,395` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [1.2.0](https://github.com/arc53/DocsGPT/releases/tag/1.2.0) (2026-11-24)`
+`⭐ Stars: 18,403` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [1.2.0](https://github.com/arc53/DocsGPT/releases/tag/1.2.0) (2026-11-24)`
 
 > **简介**：用于代理、助理和企业搜索的私人人工智能平台。内置代理生成器、深入研究、文档分析、多模型支持以及代理的 API 连接。
 
@@ -2109,7 +2269,7 @@ Also, train LoRA directly on GGUFs, two more inference engines, and image and vi
 
 ---
 ### 📦 [lobehub/lobehub](https://github.com/lobehub/lobehub)
-`⭐ Stars: 86,419` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.3.7](https://github.com/lobehub/lobehub/releases/tag/v2.3.7) (2026-12-03)`
+`⭐ Stars: 86,489` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.3.7](https://github.com/lobehub/lobehub/releases/tag/v2.3.7) (2026-12-03)`
 
 > **简介**：🤯 LobeHub - 您团队中的超级代理。将超级代理添加到您的团队已使用的聊天中。他们自己承担工作，并且每周都会变得更好。
 
@@ -2147,7 +2307,7 @@ From PR #24338: https://github.com/lobehub/lobehub/pull/24338
 
 ---
 ### 📦 [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app)
-`⭐ Stars: 34,765` &nbsp;|&nbsp; `💻 语言: Dart` &nbsp;|&nbsp; `🏷️ 最新版本: [v5.9.15](https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15) (2026-11-19)`
+`⭐ Stars: 34,861` &nbsp;|&nbsp; `💻 语言: Dart` &nbsp;|&nbsp; `🏷️ 最新版本: [v5.9.15](https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15) (2026-11-19)`
 
 > **简介**：多平台自动代理客户端，支持Sing-box、X-ray、TUIC、Hysteria、Reality、Trojan、SSH等。开源、安全、无广告。
 
@@ -2186,7 +2346,7 @@ From PR #24338: https://github.com/lobehub/lobehub/pull/24338
 
 ---
 ### 📦 [Dooy/chatgpt-web-midjourney-proxy](https://github.com/Dooy/chatgpt-web-midjourney-proxy)
-`⭐ Stars: 6,806` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.26.9](https://github.com/Dooy/chatgpt-web-midjourney-proxy/releases/tag/v2.26.9) (2026-11-22)`
+`⭐ Stars: 6,807` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.26.9](https://github.com/Dooy/chatgpt-web-midjourney-proxy/releases/tag/v2.26.9) (2026-11-22)`
 
 > **简介**：一个UI全部由chatgpt web、midjourney、gpts、suno、luma、runway、viggle、flux、ideogram、realtime、pika、udio完成；同时支持Web/PWA/Linux/Win/MacOS平台
 
@@ -2206,13 +2366,14 @@ From PR #24338: https://github.com/lobehub/lobehub/pull/24338
 
 ---
 ### 📦 [labring/FastGPT](https://github.com/labring/FastGPT)
-`⭐ Stars: 30,140` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v4.17.6](https://github.com/labring/FastGPT/releases/tag/v4.17.6) (2026-11-26)`
+`⭐ Stars: 30,157` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v4.18.0](https://github.com/labring/FastGPT/releases/tag/v4.18.0) (2026-12-05)`
 
 > **简介**：FastGPT 是一个建立在法学硕士基础上的知识平台，提供一整套开箱即用的功能，例如数据处理、RAG 检索和可视化 AI 工作流程编排，让您轻松开发和部署复杂的问答系统，无需进行大量设置或配置。
 
 **💡 核心亮点更新 (中文)**：
-- 更新 fastgpt-app（FastGPT 主服务）镜像 tag: v4.17.6
-- 更新 fastgpt-pro（FastGPT 商业版）镜像 tag: v4.17.6
+* chore(deploy): 同步 V4.17.3 部署镜像与中英文发布文档 by  in https://github.com/labring/FastGPT/pull/8211
+* chore(memory): simplify WorkflowMemoryState lifecycle and add nested runtime scoping by  in https://github.com/labring/FastGPT/pull/8167
+* fix(i18n): 繁体翻译为空字符串时不再阻断简体中文回退 by  in https://github.com/labring/FastGPT/pull/8212
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -2220,66 +2381,58 @@ From PR #24338: https://github.com/lobehub/lobehub/pull/24338
 ```markdown
 ## 升级指南
 
+> 完整图文说明、兼容细节与分步升级手册请见产品文档：[V4.18.0 更新说明](https://doc.fastgpt.cn/docs/self-host/upgrading/4-18/4180)
+
 ### 镜像更新
 
-- 更新 fastgpt-app（FastGPT 主服务）镜像 tag: v4.17.6
-- 更新 fastgpt-pro（FastGPT 商业版）镜像 tag: v4.17.6
+- 更新 fastgpt-app（FastGPT 主服务）镜像 tag: v4.18.0
+- 更新 fastgpt-plugin 镜像 tag: v1.3.0
+- 更新 fastgpt-code-sandbox 镜像 tag: v5.0.2
+- 更新 aiproxy 镜像 tag: v0.8.1（使用渠道批量导入模型或缓存计费监控统计时）
+- 使用 PostgreSQL 向量库且 `pgvector < 0.8.0` 时，升级至 `0.8.0+` 对应大版本镜像（如已有 PG 15 数据卷可升至 `pgvector/pgvector:0.8.7-pg15`，勿直接切 PG 18），启动后执行 `ALTER EXTENSION vector UPDATE;`
+- 启用 Agent 沙盒时，需同步更新以下配套镜像：
+  - fastgpt-agent-sandbox（含自定义派生镜像）、fastgpt-agent-sandbox-root 镜像 tag: v0.5.0
+  - fastgpt-agent-sandbox-proxy 镜像 tag: v0.5.0
+  - fastgpt-agent-volume-manager 镜像 tag: v0.5.0
+  - opensandbox/server、opensandbox/execd、opensandbox/egress 镜像 tag: release-1.2.1
 
-### 配置说明
+### 重要与配置说明
 
-使用 `HTTP_PROXY` / `HTTPS_PROXY` 访问 MCP 服务时，FastGPT 所在容器必须能通过本地 DNS 解析目标域名，代理必须支持向目标端口建立 CONNECT 隧道，包含明文 HTTP 的 80 端口或自定义端口。
-
-需要直连的受控主机可通过 `NO_PROXY` 配置；直连请求仍执行 DNS 地址固定和 SSRF 校验。本次更新无需新增环境变量或执行应用升级脚本。
-
-## 🐛 修复
-
-1. 修复配置环境代理时 MCP 服务无法连接的问题，固定代理隧道连接的已校验 IP，防止代理侧重新解析域名绕过 SSRF 防护，并完善连接超时、取消与资源清理。
-2. 修复插件重新运行后清空输入时，部分字段仍保留上一次的值或无法恢复默认值的问题。
-3. 修复企业微信客户端在未开启 `sso.autoLogin` 时误跳转非企业微信 SSO 的问题；同时通过 `sso.autoLogin` 与 `WECOM_LOGIN_AUTO_REDIRECT` 两个开关组合控制企业微信终端内的自动跳转行为，无需更新 SSO 镜像。原仅依赖 `WECOM_LOGIN_AUTO_REDIRECT=true` 自动跳转的自建企业微信 SSO，升级后需开启全局 `sso.autoLogin` 才能继续在企业微信内自动跳转（开启后普通浏览器访问登录页也会自动跳转至 SSO）。
-4. 修复 API 知识库同步部分目录时，如果接入方不支持查询目录详情，已导入的目录或文件可能被误删的问题。
-
-**Full Changelog**: https://github.com/labring/FastGPT/compare/v4.17.5...v4.17.6
+- **升级前提与停机窗口**：请先在 4.17.x 完成所需历史迁移再升级；4.18.0 涉及系统配置迁移、文档级训练队列切换、向量库原生全文迁移及 OpenSandbox 升级，不支持与 4.17.x 混跑，升级前请备份 MongoDB 与对象存储数据。
+- **配置管理中心与 `config.json` 移除**：原 `config.json` 已移除，多数业务/子服务配置迁入管理后台「系统配置」统一维护（支持首次启动挂载 `/app/defaultConfig.json` 初始化），仅保留基础设施及启动必需环境变量；`SYNC_INDEX` 与旧版流式恢复生成中参数已下线。
+- **商业版环境变量**：必须显式配置 `TEAM_MODE`（`single` / `multi` / `sync`，`sync` 模式需配置 `EXTERNAL_USER_SYSTEM_BASE_URL`）；旧版 `TRANSFER_RESOURCE_ON_MEMBER_LEAVE` 与独立注册接口 `/api/proApi/support/user/account/register/emailAndPhone` 已下线。
+- **沙盒与外部兼容性**：沙盒统一升级为 `OpenSandbox`（`release-1.2.1`），下线 `sealosdevbox` 及其他历史沙盒；`piAgent` 引擎及 `AGENT_ENGINE` 已下线，统一使用内置 `fastAgent`；`GET /api/support/openapi/health` 改用 `Authorization: Bearer <apiKey>`；`chatId` 上限统一为 `1024` 字符；默认部署模板切换对象
 ```
 </details>
 
 ---
 ### 📦 [yihong0618/bilingual_book_maker](https://github.com/yihong0618/bilingual_book_maker)
-`⭐ Stars: 9,969` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.3.3](https://github.com/yihong0618/bilingual_book_maker/releases/tag/v1.3.3) (2026-11-25)`
+`⭐ Stars: 9,980` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.3.4](https://github.com/yihong0618/bilingual_book_maker/releases/tag/v1.3.4) (2026-12-06)`
 
 > **简介**：使用人工智能翻译制作双语 epub 书籍
 
 **💡 核心亮点更新 (中文)**：
-* 修复（epub）：在 https://github.com/yihong0618/bilingual_book_maker/pull/583 中保持双语导航目标的唯一性
-* 修复（epub）：通过 https://github.com/yihong0618/bilingual_book_maker/pull/586 为仅包含 NCX 的书籍生成导航（#584，已修剪）
-* 修复（epub）：通过 https://github.com/yihong0618/bilingual_book_maker/pull/584 为仅具有 NCX 的书籍生成导航
+*修复（openai）：将截止结构化批次发送到梯子，而不是通过https://github.com/yihong0618/bilingual_book_maker/pull/590重试
+*修复：每条路线的恢复、拒绝、钥匙和重复使用； --to-epub 在另一个端点上继续 https://github.com/yihong0618/bilingual_book_maker/pull/593
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-## Upgrade notes
-
-- Without `--prompt`, the openai-format, anthropic and Gemini routes now send `prompt_template.json`'s system and user text (#589). An EPUB run started with the old built-in prompt no longer resumes. To finish it with the prompt it started with, pass the old text; or delete its `.temp.bin` cache to start again:
-
-  ```sh
-  --prompt 'Please help me to translate,`{text}` to {language}, please return only translated content not include the origin text'
-  ```
-- A PDF reading-edition bundle translated before this release is translated once more on its next run.
-
 ## What's Changed
-* ci: run the 45-book EPUB corpus gate by @pc418 in https://github.com/yihong0618/bilingual_book_maker/pull/585
-* fix(epub): keep bilingual navigation targets unique by @Kwan-Li in https://github.com/yihong0618/bilingual_book_maker/pull/583
-* fix(epub): generate navigation for books with only an NCX (#584, trimmed) by @pc418 in https://github.com/yihong0618/bilingual_book_maker/pull/586
-* fix(epub): generate navigation for books with only an NCX by @Kwan-Li in https://github.com/yihong0618/bilingual_book_maker/pull/584
-* fix(epub): write a book whose table of contents is empty by @pc418 in https://github.com/yihong0618/bilingual_book_maker/pull/588
-* ci: verify the cached epubcheck zip on every run by @pc418 in https://github.com/yihong0618/bilingual_book_maker/pull/587
-* feat(prompt): the built-in prompt is prompt_template.json's pair; CI translates offline by @pc418 in https://github.co
+* fix(openai): send a cut-off structured batch to the ladder, not the retry by @Podwarden in https://github.com/yihong0618/bilingual_book_maker/pull/590
+* fix: resume, refusals, keys and reuse on every route; --to-epub continues on another endpoint by @pc418 in https://github.com/yihong0618/bilingual_book_maker/pull/593
+
+## New Contributors
+* @Podwarden made their first contribution in https://github.com/yihong0618/bilingual_book_maker/pull/590
+
+**Full Changelog**: https://github.com/yihong0618/bilingual_book_maker/compare/v1.3.3...v1.3.4
 ```
 </details>
 
 ---
 ### 📦 [1Panel-dev/1Panel](https://github.com/1Panel-dev/1Panel)
-`⭐ Stars: 37,592` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.1](https://github.com/1Panel-dev/1Panel/releases/tag/v2.5.1) (2026-11-12)`
+`⭐ Stars: 37,611` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.1](https://github.com/1Panel-dev/1Panel/releases/tag/v2.5.1) (2026-11-12)`
 
 > **简介**：🔥 1Panel is a modern, open-source Linux server management panel and a lightweight AI management platform. 1Panel 是专门为 AI 服务器打造的管理面板。
 
@@ -2326,8 +2479,44 @@ From PR #24338: https://github.com/lobehub/lobehub/pull/24338
 </details>
 
 ---
+### 📦 [invoke-ai/InvokeAI](https://github.com/invoke-ai/InvokeAI)
+`⭐ Stars: 29,256` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v7.0.0](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0) (2026-12-06)`
+
+> **简介**：Invoke 是一款领先的创意引擎，它使用图像和视频生成模型，使专业人士、艺术家和爱好者能够使用最新的人工智能驱动技术生成和创建视觉媒体。该解决方案提供了业界领先的应用程序接口，并作为多个商业产品的基础。
+
+**💡 核心亮点更新 (中文)**：
+- **v7 需要 Python 3.12。** 不再支持 Python 3.11。启动器会为您处理这个问题。
+- **新界面是默认的。** 如果需要旧界面，请使用 `--web-legacy` 启动 Invoke，但要注意旧版前端并不支持 v7 的所有新功能，并且某些旧功能可能不再按预期工作。
+- **默认情况下登录。** 第一次打开 Invoke 时，系统会要求您创建管理员帐户。请参阅[注意事项](#-cautions-before-you-upgrade-from-v6) 了解如何关闭它。
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+> [!CAUTION]
+> **Upgrading from v6? Please read the [cautions before you upgrade](#-cautions-before-you-upgrade-from-v6) first.** v7 upgrades your database in a way v6 can't read, and sign-in is now on by default.
+
+# Welcome to InvokeAI 7
+
+**InvokeAI 7** is the biggest release we've ever made: about 790 pull requests and 4,700 commits since v7 split from v6, four alphas, three betas, a release candidate, and more late nights than anyone involved will admit to. If we listed everything that changed you'd be scrolling until next Tuesday, so here are the highlights. The full documentation for v7 lives at **[invoke.ai](https://invoke.ai/)**, and the v6 docs have moved to **[v6.invoke.ai](https://v6.invoke.ai/)**.
+
+Before you start, three practical notes:
+
+- **v7 needs Python 3.12.** Python 3.11 is no longer supported. The Launcher handles this for you.
+- **The new interface is the default.** If you need the old one, start Invoke with `--web-legacy`, but be aware that the legacy front end does not support all of v7's new features, and some of the old features may no longer work as expected.
+- **Sign-in is on by default.** The first time you open Invoke you'll be asked to create an administrator account. See the [cautions](#-cautions-before-you-upgrade-from-v6) for how to turn it off.
+
+---
+
+## 🗂️ Projects: wander off and come back
+
+You can now start something new without the nagging feeling that you're about to lose what you were working on. Everything lives in a **
+```
+</details>
+
+---
 ### 📦 [eosphoros-ai/DB-GPT](https://github.com/eosphoros-ai/DB-GPT)
-`⭐ Stars: 20,366` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.8.3](https://github.com/eosphoros-ai/DB-GPT/releases/tag/v0.8.3) (2026-11-17)`
+`⭐ Stars: 20,378` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.8.3](https://github.com/eosphoros-ai/DB-GPT/releases/tag/v0.8.3) (2026-11-17)`
 
 > **简介**：用于下一代 AI + 数据产品的开源代理 AI 数据助手。
 
@@ -2376,34 +2565,34 @@ From PR #24338: https://github.com/lobehub/lobehub/pull/24338
 
 ---
 ### 📦 [The-Vibe-Company/quivr](https://github.com/The-Vibe-Company/quivr)
-`⭐ Stars: 39,666` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.20.0](https://github.com/The-Vibe-Company/quivr/releases/tag/v2.20.0) (2026-12-04)`
+`⭐ Stars: 39,673` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.23.1](https://github.com/The-Vibe-Company/quivr/releases/tag/v2.23.1) (2026-12-06)`
 
 > **简介**：一个开源引擎，可将连续的内容流转化为搜索和监控。持久摄取、混合搜索、警报以及格式、模型和业务规则的插件。
 
 **💡 核心亮点更新 (中文)**：
-* **摄取：**解释缓慢的派生尝试（[#4286](https://github.com/The-Vibe-Company/quivr/issues/4286)） ([139562a](https://github.com/The-Vibe-Company/quivr/commit/139562a5932b894a47e0788763dbb31f01321bb0))
+* **explorer:** 停止在查询更改时重新加载构面，并从文本结果中排除照片 ([#4339](https://github.com/The-Vibe-Company/quivr/issues/4339)) ([7bee4c0](https://github.com/The-Vibe-Company/quivr/commit/7bee4c0d7f58a2e3a07735332b3e803b50152667))
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-## [2.20.0](https://github.com/The-Vibe-Company/quivr/compare/v2.19.3...v2.20.0) (2026-12-04)
-
-
-### Features
-
-* **ingestion:** explain slow derive attempts ([#4286](https://github.com/The-Vibe-Company/quivr/issues/4286)) ([139562a](https://github.com/The-Vibe-Company/quivr/commit/139562a5932b894a47e0788763dbb31f01321bb0))
+## [2.23.1](https://github.com/The-Vibe-Company/quivr/compare/v2.23.0...v2.23.1) (2026-12-06)
 
 
 ### Bug Fixes
 
-* **connectors:** resume large tar.gz archives within the connector call cap ([#4288](https://github.com/The-Vibe-Company/quivr/issues/4288)) ([648136c](https://github.com/The-Vibe-Company/quivr/commit/648136c60159412da893fd98ec5526f8bb622894))
+* **explorer:** stop reloading facets on query changes and exclude photos from text results ([#4339](https://github.com/The-Vibe-Company/quivr/issues/4339)) ([7bee4c0](https://github.com/The-Vibe-Company/quivr/commit/7bee4c0d7f58a2e3a07735332b3e803b50152667))
+
+---
+This PR was generated with [Release Please](https://github.com/googleapis/release-please). See [documentation](https://github.com/googleapis/release-please#release-please).
+
+<!-- This is an auto-generated description by cubic. -->
 ```
 </details>
 
 ---
 ### 📦 [langgenius/dify](https://github.com/langgenius/dify)
-`⭐ Stars: 162,396` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [1.20.0](https://github.com/langgenius/dify/releases/tag/1.20.0) (2026-11-18)`
+`⭐ Stars: 162,560` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [1.20.0](https://github.com/langgenius/dify/releases/tag/1.20.0) (2026-11-18)`
 
 > **简介**：在一个协作工作空间上构建 Agentic 工作流程、RAG 管道，并提供丰富的 AI 模型和工具支持。在云、VPC 或自托管上部署，因此团队无需重建堆栈即可从原型转向生产。
 
@@ -2431,58 +2620,51 @@ From PR #24338: https://github.com/lobehub/lobehub/pull/24338
 
 ---
 ### 📦 [nextai-translator/nextai-translator](https://github.com/nextai-translator/nextai-translator)
-`⭐ Stars: 25,106` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.6.74](https://github.com/nextai-translator/nextai-translator/releases/tag/v0.6.74) (2026-12-04)`
+`⭐ Stars: 25,108` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.6.80](https://github.com/nextai-translator/nextai-translator/releases/tag/v0.6.80) (2026-12-06)`
 
 > **简介**：基于 ChatGPT API 的划词翻译浏览器插件和跨平台桌面端应用    -    Browser extension and cross-platform desktop application for translation based on ChatGPT API.
 
 **💡 核心亮点更新 (中文)**：
-- 设置标题（应用程序名称和选项卡）在 macOS 上再次显示，并且“保存”按钮不再位于翻译器页脚下方 (#1999)
+- 浏览器扩展：按翻译图标会保留页面选择，因此 Ctrl+C 仍会复制它 (#2008)
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-v0.6.74
+v0.6.80
 
-- The Settings header (app name and tabs) shows again on macOS, and the Save button no longer sits under the translator footer (#1999)
+- Browser extension: pressing the translate icon keeps the page selection, so Ctrl+C still copies it (#2008)
 ```
 </details>
 
 ---
 ### 📦 [langchain-ai/langchain](https://github.com/langchain-ai/langchain)
-`⭐ Stars: 150,371` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [langchain-core==1.9.0](https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.0) (2026-12-03)`
+`⭐ Stars: 150,468` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [langchain-core==1.9.2](https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2) (2026-12-07)`
 
 > **简介**：代理工程平台。
 
 **💡 核心亮点更新 (中文)**：
-自 langchain-core==1.8.5 以来的变化
+自 langchain-core==1.9.1 以来的变化
 
-版本（核心）：1.9.0 (42242)
-feat(core)：默认给每个 `BaseMessage` 一个 id (42073)
-feat(core)：为自动生成的默认值准备消息 ID (42069)
-修复（核心）：标准化更多内容块形状
+版本（核心）：1.9.2（42297）
+测试（核心）：等待每个批次运行在批次取消测试中结束（42298）
+修复（核心）：取消“ainvoke”时结束聊天模型运行（42294）
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-Changes since langchain-core==1.8.5
+Changes since langchain-core==1.9.1
 
-release(core): 1.9.0 (#42242)
-feat(core): give every `BaseMessage` an id by default (#42073)
-feat(core): prepare message ids for an auto-generated default (#42069)
-fix(core): standardize more content block shapes in content_blocks (#42205)
-fix(core): resolve block translators for hyphenated provider names (#42225)
-feat(core): expose prompt-cache policies in model profiles (#42204)
-release(core): 1.8.6 (#42190)
-fix(core,langchain,langchain-classic,anthropic,openrouter): replace retiring Claude 4.5 models (#42053)
-fix(core): decode JSON Pointer escapes in dereference_refs (#42189)
+release(core): 1.9.2 (#42297)
+test(core): wait for every batch run to end in the abatch cancellation test (#42298)
+fix(core): end chat model runs when `ainvoke` is cancelled (#42294)
 ```
 </details>
 
 ---
 ### 📦 [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)
-`⭐ Stars: 188,274` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [autogpt-platform-beta-v0.12.2](https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.2) (2026-12-02)`
+`⭐ Stars: 188,327` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [autogpt-platform-beta-v0.12.2](https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.2) (2026-12-02)`
 
 > **简介**：AutoGPT 为您提供一支由 AI 专家组成的团队，负责研究、内容、销售和运营。使用具有您自己的基础设施和模型访问权限的托管平台或自托管平台。
 
@@ -2522,7 +2704,7 @@ fix(core): decode JSON Pointer escapes in dereference_refs (#42189)
 
 ---
 ### 📦 [rockbenben/ChatGPT-Shortcut](https://github.com/rockbenben/ChatGPT-Shortcut)
-`⭐ Stars: 9,008` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v4.5.3](https://github.com/rockbenben/ChatGPT-Shortcut/releases/tag/v4.5.3) (2026-12-04)`
+`⭐ Stars: 9,017` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v4.5.3](https://github.com/rockbenben/ChatGPT-Shortcut/releases/tag/v4.5.3) (2026-12-04)`
 
 > **简介**：Stop writing prompts from scratch — a searchable prompt library for ChatGPT, Claude, Gemini and Cursor · Русский 한국어 العربية हिन्दी ไทย ｜ 别再从头写提示词：现成的拿来就用，好用的收进自己的库
 
@@ -2565,7 +2747,7 @@ fix(core): decode JSON Pointer escapes in dereference_refs (#42189)
 
 ---
 ### 📦 [pionxzh/chatgpt-exporter](https://github.com/pionxzh/chatgpt-exporter)
-`⭐ Stars: 2,934` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [userscript-v2.40.3](https://github.com/pionxzh/chatgpt-exporter/releases/tag/userscript-v2.40.3) (2026-12-03)`
+`⭐ Stars: 2,939` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [userscript-v2.40.3](https://github.com/pionxzh/chatgpt-exporter/releases/tag/userscript-v2.40.3) (2026-12-03)`
 
 > **简介**：导出并分享您的 ChatGPT 对话历史记录
 
@@ -2589,7 +2771,7 @@ fix(core): decode JSON Pointer escapes in dereference_refs (#42189)
 
 ---
 ### 📦 [zhayujie/CowAgent](https://github.com/zhayujie/CowAgent)
-`⭐ Stars: 48,214` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [2.3.0](https://github.com/zhayujie/CowAgent/releases/tag/2.3.0) (2026-11-26)`
+`⭐ Stars: 48,269` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [2.3.0](https://github.com/zhayujie/CowAgent/releases/tag/2.3.0) (2026-11-26)`
 
 > **简介**：开源个人人工智能助理和代理线束。计划任务，运行工具和技能，利用记忆和知识进行自我进化。多代理、多模式、多渠道。轻量级、可扩展、单行安装。
 
@@ -2622,7 +2804,7 @@ CowAgent now has a mobile app for iOS, Android, and HarmonyOS, on both phones an
 
 ---
 ### 📦 [lxhao61/integrated-examples](https://github.com/lxhao61/integrated-examples)
-`⭐ Stars: 2,539` &nbsp;|&nbsp; `💻 语言: Shell` &nbsp;|&nbsp; `🏷️ 最新版本: [20261108](https://github.com/lxhao61/integrated-examples/releases/tag/20261108) (2026-11-08)`
+`⭐ Stars: 2,540` &nbsp;|&nbsp; `💻 语言: Shell` &nbsp;|&nbsp; `🏷️ 最新版本: [20261108](https://github.com/lxhao61/integrated-examples/releases/tag/20261108) (2026-11-08)`
 
 > **简介**：以 Nginx 或 Caddy(v2 版) 配合 V2Ray(v4 版) 或 Xray、Caddy(v2 版) 加专用插件、Hysteria 等打造常用科学上网的优化配置及最优组合示例，且提供集成特定插件的 Caddy(v2 版) 文件，分享给大家食用及自己备份。
 
@@ -2653,7 +2835,7 @@ CowAgent now has a mobile app for iOS, Android, and HarmonyOS, on both phones an
 
 ---
 ### 📦 [mack-a/v2ray-agent](https://github.com/mack-a/v2ray-agent)
-`⭐ Stars: 22,548` &nbsp;|&nbsp; `💻 语言: Shell` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.5.44](https://github.com/mack-a/v2ray-agent/releases/tag/v3.5.44) (2026-12-03)`
+`⭐ Stars: 22,556` &nbsp;|&nbsp; `💻 语言: Shell` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.5.44](https://github.com/mack-a/v2ray-agent/releases/tag/v3.5.44) (2026-12-03)`
 
 > **简介**：Xray、Tuic、hysteria2、sing-box 八合一一键脚本
 
@@ -2677,14 +2859,14 @@ fix(脚本): 同步 SOCKS5 落地机与分流规则
 
 ---
 ### 📦 [electerm/electerm](https://github.com/electerm/electerm)
-`⭐ Stars: 15,774` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v6.0.6](https://github.com/electerm/electerm/releases/tag/v6.0.6) (2026-12-01)`
+`⭐ Stars: 15,800` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v6.3.6](https://github.com/electerm/electerm/releases/tag/v6.3.6) (2026-12-07)`
 
 > **简介**：免费开源终端/ssh/sftp/ftp/telnet/serialport/RDP/VNC/Spice客户端(Linux, Mac, Windows, Android, HarmonyOS, iOS)
 
 **💡 核心亮点更新 (中文)**：
-- 重新设计的 SFTP 浏览：记住最近的文件夹和选择，并以本地时间显示远程文件时间戳
-- SSH书签可以禁用远程监控（部分旧设备不支持）
-- 终端：当命令生成大量文本时暂停输出，切换每个会话的关键字突出显示，并从工具栏访问每个会话的输入设置
+- SFTP：下载文件时支持通过右键菜单选择目标文件夹
+- SSH书签可以继承远程区域设置
+- 提议将提示的 SSH 密码保存到其书签中
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -2692,40 +2874,46 @@ fix(脚本): 同步 SOCKS5 落地机与分流规则
 ```markdown
 ### Major updates
 
-- Uses IPC instead of WebSocket for internal communication, avoid close laptop break the connection issue
-- AI Agent Mode: manual and automatic approvals, the agent can create themes and quick commands, and discover and update application settings (#4851)
-- AI chat: multiple saved configurations (#4873), image attachments, and retries when switching models
-- MCP: Start the desktop app with `--mcp` or `--mcp-config-file` to enable MCP
-- UI: improve UI/UX in many areas
-- SSH: support set algorithm preferences in advanced bookmark options to support old devices
+- Improve sftp/tzsz/rzsz file transfer speed
+- Publish electerm releases to Fedora Copr (#4921)
 
 ### New features/UI/Updates
 
-- Reworked SFTP browsing: recent folders and selections are remembered, and remote file timestamps are shown in local time
-- SSH bookmarks can disable remote monitoring(some old devices do not support)
-- Terminal: pause output when a command produces a lot of text, toggle keyword highlighting per session, and access per-session input settings from the toolbar
+- SFTP: support choose the destination folder when downloading a file from the right-click menu by @NginxL
+- SSH bookmarks can inherit the remote locale
+- Offer to save a prompted SSH password to its bookmark
+- Keep the terminal search box below the active session toolbar
 
 ### Bug fixes
 
-- Fix terminal log folder validation on Windows (#4880)
-- Fix browser-encoded options in quick connect links
-- Fix idle prompt detection for background task monitoring so path following works correctly
-- Fix MCP widget shutdown when SSE clients are connected
-- Fix mobile first-letter auto-capitalization in text inputs on touch devices (#4863)
+- Fix the tab long-press menu on touch devices
 
 -----
 
 ### 重大更新
 
-- 内部通信改用 IPC 替代 WebSocket，避免合上笔记本后连接中断的问题
-- AI Agent 模式：支持手动和自动审批；可创建主题和快捷命令；可发现并修改应用设置 (#4851)
-- AI 聊天：可保存多套配置 (#48
+- 提升 sftp/tzsz/rzsz 文件传输速度
+- electerm 发布到 Fedora Copr (#4921)
+
+### 新功能/界面/更新
+
+- SFTP：右键下载文件时支持选择目标文件夹，感谢 @NginxL
+- SSH 书签可继承远程系统的语言环境
+- SSH 提示输入密码时，可将其保存到书签
+- 终端搜索框保持在活动会话工具栏下方
+
+### 问题修复
+
+- 修复触屏设备上标签长按菜单的问题
+
+-------
+Download下载: [https://electerm.org](https://electerm.org)
 ```
 </details>
 
 ---
 ### 📦 [pbatard/rufus](https://github.com/pbatard/rufus)
-`⭐ Stars: 38,585` &nbsp;|&nbsp; `💻 语言: C` &nbsp;|&nbsp; `🏷️ 最新版本: [v4.16](https://github.com/pbatard/rufus/releases/tag/v4.16) (2026-11-17)`
+`⭐ Stars: 38,621` &nbsp;|&nbsp; `💻 语言: C` &nbsp;|&nbsp; `🏷️ 最新版本: [v4.16](https://github.com/pbatard/rufus/releases/tag/v4.16) (2026-11-17)`
 
 > **简介**：可靠的 USB 格式化实用程序
 
@@ -2757,7 +2945,7 @@ fix(脚本): 同步 SOCKS5 落地机与分流规则
 
 ---
 ### 📦 [qier222/YesPlayMusic](https://github.com/qier222/YesPlayMusic)
-`⭐ Stars: 33,883` &nbsp;|&nbsp; `💻 语言: Dart` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.1.1](https://github.com/qier222/YesPlayMusic/releases/tag/v3.1.1) (2026-12-01)`
+`⭐ Stars: 33,925` &nbsp;|&nbsp; `💻 语言: Dart` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.1.1](https://github.com/qier222/YesPlayMusic/releases/tag/v3.1.1) (2026-12-01)`
 
 > **简介**：您的所有音乐尽在一台精致的播放器中。适用于 macOS、Windows 和 Linux 的开源桌面音乐播放器 - 具有插件支持。
 
@@ -2822,7 +3010,7 @@ fix(脚本): 同步 SOCKS5 落地机与分流规则
 
 ---
 ### 📦 [FreeCAD/FreeCAD](https://github.com/FreeCAD/FreeCAD)
-`⭐ Stars: 36,048` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [26.3](https://github.com/FreeCAD/FreeCAD/releases/tag/26.3) (2026-12-03)`
+`⭐ Stars: 36,213` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [26.3](https://github.com/FreeCAD/FreeCAD/releases/tag/26.3) (2026-12-03)`
 
 > **简介**：FreeCAD 的官方源代码，一个免费的开源多平台 3D 参数化建模器。
 
@@ -2852,7 +3040,7 @@ fix(脚本): 同步 SOCKS5 落地机与分流规则
 
 ---
 ### 📦 [pymumu/smartdns](https://github.com/pymumu/smartdns)
-`⭐ Stars: 11,491` &nbsp;|&nbsp; `💻 语言: C` &nbsp;|&nbsp; `🏷️ 最新版本: [Release48.5](https://github.com/pymumu/smartdns/releases/tag/Release48.5) (2026-11-20)`
+`⭐ Stars: 11,502` &nbsp;|&nbsp; `💻 语言: C` &nbsp;|&nbsp; `🏷️ 最新版本: [Release48.5](https://github.com/pymumu/smartdns/releases/tag/Release48.5) (2026-11-20)`
 
 > **简介**：A local DNS server to obtain the fastest website IP for the best Internet experience, support DoT, DoH, DoQ. 一个本地DNS服务器，获取最快的网站IP，获得最佳上网体验，支持DoH，DoT，DoQ。
 
@@ -2887,7 +3075,7 @@ APK包安装方法：https://pymumu.github.io/smartdns/install/openwrt/
 
 ---
 ### 📦 [XTLS/Xray-core](https://github.com/XTLS/Xray-core)
-`⭐ Stars: 43,317` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v26.11.9](https://github.com/XTLS/Xray-core/releases/tag/v26.11.9) (2026-11-09)`
+`⭐ Stars: 43,365` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v26.11.9](https://github.com/XTLS/Xray-core/releases/tag/v26.11.9) (2026-11-09)`
 
 > **简介**：X射线，穿透一切。也是最好的 v2ray 核心。魔法发生的地方。适合多种用途的开放平台。
 
@@ -2930,10 +3118,326 @@ APK包安装方法：https://pymumu.github.io/smartdns/install/openwrt/
 
 ---
 
+## <span id="-实用开源精选">📦 实用开源精选</span>
+
+### 📦 [onekb/OpenUU](https://github.com/onekb/OpenUU)
+`⭐ Stars: 1,263` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.8.3](https://github.com/onekb/OpenUU/releases/tag/v0.8.3) (2026-12-07)`
+
+> **简介**：暂无项目描述
+
+**💡 核心亮点更新 (中文)**：
+- **macOS 在登录时启动（`apps/macos/Sources/OpenUUApp/Shared/LaunchAtLoginManager.swift`、`App/OpenUUApp.swift`、`Views/SettingsAndNetworkViews.swift`）**：
+- 在由 `SMAppService.mainApp` 提供支持的 **设置** 中添加了本机 **在登录时启动** 支持（具有 `.requiresApproval` 状态检测和 **系统设置→登录项** 的快速快捷方式），自动回退到 `~/Library/LaunchAgents/ren.onekb.openuu.autostart.plist` 以进行非捆绑或临时构建。
+- **跨平台“启动时自动启动主机模式”（macOS 和 Windows，所有 10 种语言）**：
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+### English
+
+#### 🚀 Launch at Login & Auto-Start Host Mode on Launch (macOS & Windows)
+- **macOS Launch at Login (`apps/macos/Sources/OpenUUApp/Shared/LaunchAtLoginManager.swift`, `App/OpenUUApp.swift`, `Views/SettingsAndNetworkViews.swift`)**:
+  - Added native **Launch at Login** support in **Settings** powered by `SMAppService.mainApp` (with `.requiresApproval` state detection and a quick shortcut to **System Settings → Login Items**), automatically falling back to `~/Library/LaunchAgents/ren.onekb.openuu.autostart.plist` for unbundled or ad-hoc builds.
+- **Cross-platform "Auto-Start Host Mode on Launch" (macOS & Windows, all 10 languages)**:
+  - Placed a dedicated **Auto-Start Host Mode on Launch** toggle directly beneath **Launch at Startup / Login** on both macOS and Windows.
+  - **macOS**: Automatically enables Host Mode on app launch once required Screen Recording (or Direct Window Capture) and Accessibility permissions are granted, making unattended Macs ready for remote control right after login.
+  - **Windows (System Service & Standalone/Portable modes)**: Works in both modes — controls whether `OpenUUService` automatically brings up the `SYSTEM` Host worker on startup, or automatically starts Host Mode when launching `OpenUU.exe` in standalone/portable mode.
+- **Unified Windows Launch-at-Startup control (`apps/windows/OpenUUApp/Service/WindowsServiceManager.cs`, `App/AppState.cs`, `Views/MainWindow.xaml`)**:
+  - Added an explicit **Launch at Startup** toggle above
+```
+</details>
+
+---
+### 📦 [Reukix/Reloc](https://github.com/Reukix/Reloc)
+`⭐ Stars: 5,019` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.7](https://github.com/Reukix/Reloc/releases/tag/v1.0.7) (2026-11-29)`
+
+> **简介**：iOS配件级定位模拟器(iAP2 / MFi-v3 / NMEA)
+
+**💡 核心亮点更新 (中文)**：
+- **内部地图方向箭头跟随**：Apple 地图与自绘瓦片地图（OSM / ArcGIS / 卫星）在轨迹模拟、虚拟摇杆及中段起跑预览时自动切换为可旋转方向箭头标点，实时随轨迹前进航向旋转（Apple 地图双指旋转视角时同步保持方向锁定）。
+- **手绘轨迹支持续画与分段撤销**：单指画完一节后支持保留绘图态，双指平移或缩放地图后可从蓝色终点磁吸续接下一节（靠近最初绿色起点松手自动闭合绕圈），退出绘图后也提供独立「续画」入口，撤销升级为最多 20 层分段撤销栈。
+- **轨迹模拟自由调节配速**：步行与跑步模式下支持按配速（步进 `5s/km`）直接滑动及 `-` / `+` 微调；点击配速或速度胶囊可在模拟前与模拟中途实时打开自由配速面板，支持精确到 1 秒的「分 / 秒」调节、常用配速一键切换及 `km/h` 直接输入。
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+## Reloc v1.0.7
+
+### 更新
+
+- **内部地图方向箭头跟随**：Apple 地图与自绘瓦片地图（OSM / ArcGIS / 卫星）在轨迹模拟、虚拟摇杆及中段起跑预览时自动切换为可旋转方向箭头标点，实时随轨迹前进航向旋转（Apple 地图双指旋转视角时同步保持方向锁定）。
+- **手绘轨迹支持续画与分段撤销**：单指画完一节后支持保留绘图态，双指平移或缩放地图后可从蓝色终点磁吸续接下一节（靠近最初绿色起点松手自动闭合绕圈），退出绘图后也提供独立「续画」入口，撤销升级为最多 20 层分段撤销栈。
+- **轨迹模拟自由调节配速**：步行与跑步模式下支持按配速（步进 `5s/km`）直接滑动及 `-` / `+` 微调；点击配速或速度胶囊可在模拟前与模拟中途实时打开自由配速面板，支持精确到 1 秒的「分 / 秒」调节、常用配速一键切换及 `km/h` 直接输入。
+- **页面内一键切换预设路线**：轨迹卡片新增横向已保存预设快捷栏，一键切换已保存路线及对应配速、循环与停靠目标配置，标题栏右侧新增独立书签按钮快速保存当前路线。
+- **拟真卫星遥测与 EGM96 大地水准面**：在 `$GPGGA` / `$GPRMC` 报文中引入随时间自然缓慢波动的卫星数、HDOP、微漂移速度/航向与内置 EGM96 全球大地水准面起伏值，并新增 Stash 防回弹代理规则支持。
+- **新增阿拉伯语支持与动态 RTL 排版**：新增完整阿拉伯语（`ar`）界面与系统权限本地化（现共支持 6 种语言），修复阿拉伯语与其他语言动态切换后界面及画中画引导页未及时反转排版方向的问题；同步提供中 / 英 / 日 / 阿四语 README 与完整常见问题说明。
+
+---
+
+### What's New
+
+- **Directional Heading Arrow on Internal Maps**: Both Apple Maps and custom Web Mercator tile maps (OSM / ArcGIS / Satellite) now switch to a smoothly rotating directional arrow puck during trajectory simulation, joystick roaming, and mid-route start previews, staying aligned with movement bearing (including when rotating Apple Maps).
+- **Freehand Stroke Continuation & Multi-Segment Undo**: Stay in drawing mode after finishing a stroke to pan/zoom with two fingers and magnetically continue drawing from the blue tail dot (or return to the green start dot to close a loop), plus a dedicated Continue button on the route card and a 20-step segment undo stack.
+- **Free Pace & Speed Adjustment**: Walking and running mode
+```
+</details>
+
+---
+### 📦 [a3974892-cmd/wakeloom](https://github.com/a3974892-cmd/wakeloom)
+`⭐ Stars: 62` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.21.5](https://github.com/a3974892-cmd/wakeloom/releases/tag/v1.21.5) (2026-11-09)`
+
+> **简介**：暂无项目描述
+
+**💡 核心亮点更新 (中文)**：
+- 修复旧用户更新后的桌面图标：刷新 Windows 的旧 EXE 图标缓存，将指向当前程序的桌面快捷方式更新为 W 图标，保留启动目标与参数。
+- 仅发布 Windows；保留 Colab 本地和网关模式，不包含已撤回的 Kaggle 接入。
+- AI 对话新增代码块复制、双方消息时间及上下文整理，保留近期完整问答和失败反馈，显示实际带入的历史、附件与技能内容。
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+- 修复旧用户更新后的桌面图标：刷新 Windows 的旧 EXE 图标缓存，将指向当前程序的桌面快捷方式更新为 W 图标，保留启动目标与参数。
+- 仅发布 Windows；保留 Colab 本地和网关模式，不包含已撤回的 Kaggle 接入。
+- AI 对话新增代码块复制、双方消息时间及上下文整理，保留近期完整问答和失败反馈，显示实际带入的历史、附件与技能内容。
+- 附件可按内容读取 APK、EXE 等程序文件的静态结构和文字；不会执行上传程序，不代表模型能读取所有二进制内容。
+- 为已接入的 Qwen3.8、DeepSeek-R1-70B-Q5 增加可选自动执行：文件、终端与独立浏览器工具，检查执行结果，阻止重复失败，暂停求助并在补充后继续。用户须单独开启；实际执行效果取决于模型。
+- 自动执行日志支持收起、隐藏和调整高度；任务设置窗口不会因点击背景误关闭。
+- 新增独立的 Qwen 1M 纯文字实验配置，修正运行时上下文对齐校验；不修改原有文字/视觉配置。需要足够的 GPU 和内存，1M 长输入效果仍待实际验证。
+- 改善大模型导入的磁盘占用与容量检查；在校验完成后复用已下载文件，保留失败回退和空间保护。
+- 本地 GPU 申请使用独立超时及 HTTP/1.1 兼容连接；网络断开后查询同一次申请，避免盲目重发，增加诊断信息。不能改变 Colab 的账户限制或 GPU 库存。
+- 桌面更新保留现有设置、聊天、附件和技能；自动执行与界面改进无需重新部署正常运行的网关。需要新启动套件或 1M 配置的网关用户请按配套说明单独升级。
+```
+</details>
+
+---
+### 📦 [storytold/craft-anything](https://github.com/storytold/craft-anything)
+`⭐ Stars: 49,774` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.6.1](https://github.com/storytold/craft-anything/releases/tag/v0.6.1) (2026-11-12)`
+
+> **简介**：制作任何东西：了解任何软件的工作原理，并制作自己的软件。
+
+**💡 核心亮点更新 (中文)**：
+* 通过 https://github.com/storytold/craft-anything/pull/1348 将 Mach-O 零填充部分保留在文件支持的部分数据 (R3.12) 之外
+* 在填充添加的 SQLite 列（R3.12）时读取小数位分隔符 https://github.com/storytold/craft-anything/pull/1318
+* 在报告 Rust 依赖项 (R3.12) 之前验证 Cargo 包版本：https://github.com/storytold/craft-anything/pull/1329
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+## What's Changed
+* Keep Mach-O zero-fill sections out of file-backed section data (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/1348
+* Read decimal digit separators when filling added SQLite columns (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/1318
+* Verify Cargo package versions before reporting Rust dependencies (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/1329
+* Read the Swift standard type SQ as Equatable (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1350
+* Let a Deep build through Claude Code start subagents again (R2.2, #1105) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1351
+* Decode Swift protocols named in a protocol list (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1353
+* Read the kind letter of Swift addressors (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1354
+* Name the right generic parameter in Swift associated types (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1355
+* Name Swift allocating initialisers init outside classes (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1356
+* Keep parentheses around Swift optional function types (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1357
+* Decode Swift enum case symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/p
+```
+</details>
+
+---
+### 📦 [kenzok8/compile-package](https://github.com/kenzok8/compile-package)
+`⭐ Stars: 165` &nbsp;|&nbsp; `💻 语言: Shell` &nbsp;|&nbsp; `🏷️ 最新版本: [2026.12.06-22/57_arm_cortex-a15_neon-vfpv4](https://github.com/kenzok8/compile-package/releases/tag/2026.12.06-22/57_arm_cortex-a15_neon-vfpv4) (2026-12-06)`
+
+> **简介**：small-package仓库，每日更新插件编译
+
+**💡 核心亮点更新 (中文)**：
+定时更新插件，推送发布 💤:
+
+[下载链接] (https://dllkids.xyz/packages/arm_cortex-a15_neon-vfpv4/)
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+定时更新插件，推送发布 💤:
+
+[下载链接] (https://dllkids.xyz/packages/arm_cortex-a15_neon-vfpv4/)
+```
+</details>
+
+---
+### 📦 [jxxghp/MoviePilot](https://github.com/jxxghp/MoviePilot)
+`⭐ Stars: 12,247` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.3.1](https://github.com/jxxghp/MoviePilot/releases/tag/v3.3.1) (2026-12-06)`
+
+> **简介**：NAS媒体库自动化管理工具
+
+**💡 核心亮点更新 (中文)**：
+- **整理任务复核**：重新设计人工复核界面，支持搜索、按存储和执行步骤筛选，以及批量重新整理、确认完成或放弃任务；待处理与后台重试状态更清晰，批量操作可查看逐项失败原因。
+- **综艺与衍生内容识别**：支持识别加更、纯享、抢鲜、花絮、番外等内容；“仅保留最新版本”按内容变体分别清理，衍生内容入库不再误计入正片订阅进度，重命名模板可使用 `{{variant}}` 标记。
+- **订阅与搜索提速**：RSS 刷新和订阅搜索支持多站点并发，优化大量自定义识别词的处理；减少无法识别资源的重复查询和未变化缓存的重复写入，并加快整理历史统计与后台数据清理。
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+## 本次更新内容
+
+- **整理任务复核**：重新设计人工复核界面，支持搜索、按存储和执行步骤筛选，以及批量重新整理、确认完成或放弃任务；待处理与后台重试状态更清晰，批量操作可查看逐项失败原因。
+- **综艺与衍生内容识别**：支持识别加更、纯享、抢鲜、花絮、番外等内容；“仅保留最新版本”按内容变体分别清理，衍生内容入库不再误计入正片订阅进度，重命名模板可使用 `{{variant}}` 标记。
+- **订阅与搜索提速**：RSS 刷新和订阅搜索支持多站点并发，优化大量自定义识别词的处理；减少无法识别资源的重复查询和未变化缓存的重复写入，并加快整理历史统计与后台数据清理。
+- **订阅进度更准确**：修复并发更新导致下载进度丢失、个别失效订阅中断整轮信息刷新，以及单集资源更新后仍保留旧总集数的问题。
+- **下载与存储兼容性**：前后端均支持远程 Windows 下载器的盘符路径及路径映射；修复多实例存储使用旧名称时的源文件清理问题，减少 FUSE 云盘重新挂载后整理任务被误拦截的情况。
+- **搜索与推荐页面**：返回资源搜索页时保留近期搜索结果，后台刷新未找到资源时保留原有列表；修复快速切换页面后推荐卡片订阅、入库状态未恢复的问题。
+- **失败记录处理**：未生成目标文件的失败整理记录可以正常删除，改善音乐整理失败后的任务收尾与重复恢复处理。
+- **AI 助手记忆**：合并重复的记忆审核提案，已明确拒绝的相同提案不再反复出现，并及时读取外部修改后的记忆内容。
+
+## 完整变更记录
+
+- fix(download): support remote Windows save paths (#7733) by @jxxghp ([7e5130f](https://github.com/jxxghp/MoviePilot/commit/7e5130fd18edc3bc5692806668aa2acd41ce0bc0))
+- fix(transfer): resolve storage aliases before source cleanup (#7736) by @jxxghp ([b32519d](https://github.com/jxxghp/MoviePilot/commit/b32519dd6e978dbe8540bf1642ab3f7e8d836638))
+- feat(meta): 引入内容变体（content_variant）一等语义，隔离 latest 版本清理与订阅入库同步 (#7723) by @flipped0119 ([ecc01f5](https://github.com/jxxghp/MoviePilot/commit/ecc01f5592a4688d06108fe48cd57cfda0dc354b))
+- fix(transfer): 兼容 FUSE 重挂载后的设备号变化 (#7741) by @jxxghp ([627f71e](https://github.com/jxxghp/MoviePilot/commit/627f71eebd107833e9ddd954e6fd7be713c373d5))
+- fix(agent): deduplicate memory review proposals (#7743) by @jxxghp ([05077f3](https://github.com/jxxghp/MoviePilot/commit/05077f3b6555af6c177c0a85ef57243f
+```
+</details>
+
+---
+### 📦 [zbezj/HEU_KMS_Activator](https://github.com/zbezj/HEU_KMS_Activator)
+`⭐ Stars: 44,803` &nbsp;|&nbsp; `💻 语言: Other` &nbsp;|&nbsp; `🏷️ 最新版本: [65.0.1](https://github.com/zbezj/HEU_KMS_Activator/releases/tag/65.0.1) (2026-12-01)`
+
+> **简介**：暂无项目描述
+
+**💡 核心亮点更新 (中文)**：
+更新日志：
+[2026.12.01] v65.0.1 更新说明：
+   1.修复将Office正式版识别成Preview版本的问题。
+   2.修复报错array variable的问题。
+
+   HEU_KMS_Activator_v65.0.1.exe
+   MD5: A9452CD89BAE4B0B5C215D119CFD51DE
+   SHA1: E64D035A49A34F9B8B5BD988BBB6E8545A3543D1
+   SHA256: B5888345E28
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+更新日志：
+[2026.12.01] v65.0.1 更新说明：
+   1.修复将Office正式版识别成Preview版本的问题。
+   2.修复报错array variable的问题。
+
+   HEU_KMS_Activator_v65.0.1.exe
+   MD5: A9452CD89BAE4B0B5C215D119CFD51DE
+   SHA1: E64D035A49A34F9B8B5BD988BBB6E8545A3543D1
+   SHA256: B5888345E288C6B592DA0DE6940E7ACC74BF86E977DA62831EB0EC2DA00F1ECF
+   
+[2026.11.25] v65.0.0 更新说明：
+   1.增强Office许可证残留清理的逻辑，避免激活后弹出"检查此设备许可证状态时出现问题"的横幅提示。
+   2.新增了一张壁纸。
+   3.修复了一些文字描述性错误。
+   
+   文件:HEU_KMS_Activator_v65.0.0.exe
+   MD5: EC18EA33A9DDCE1D70FFB1E661D2AB67
+   SHA1: 732EE8486ECB51921220B560A1B86CBAD79F95A8
+   SHA256: 721349E5FA4D32694F73053088259D0B7CCE4D84AEB667E2194D49F78EFA8E4C
+
+解压密码：HEU168
+微信公众号：HEU168
+备用公众号：heu168yyds
+```
+</details>
+
+---
+### 📦 [LibreDWG/libredwg](https://github.com/LibreDWG/libredwg)
+`⭐ Stars: 1,707` &nbsp;|&nbsp; `💻 语言: C` &nbsp;|&nbsp; `🏷️ 最新版本: [0.15](https://github.com/LibreDWG/libredwg/releases/tag/0.15) (2026-11-28)`
+
+> **简介**：libredwg 的官方镜像。带有 CI 挂钩和夜间发布。公关没问题
+
+**💡 核心亮点更新 (中文)**：
+主要功能发布。
+
+现在支持编码到所有版本和所有 DXF 往返且没有 ODA 错误。
+许多其他安全性和错误修复。
+dwg2SVG 和 dwg2ps 现已弃用，请改用新的 dwgplot。
+我们现在使用 mmap 作为输入文件
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+A major feature release.
+
+Encoding to all versions and all DXF roundtrips without ODA errors are now supported.
+Many other security and bugfixes.
+dwg2SVG and dwg2ps are now deprecated, use the new dwgplot instead.
+We use now mmap for input files.
+Big-endian support.
+See https://www.gnu.org/software/libredwg/ and [NEWS](https://github.com/LibreDWG/libredwg/blob/0.15/NEWS)
+
+Here are the compressed sources:
+http://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.gz (21MB)
+http://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.xz (11MB)
+
+Here are the GPG detached signatures[*]:
+http://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.gz.sig
+http://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.xz.sig
+
+Use a mirror for higher download bandwidth:
+https://www.gnu.org/order/ftp.html
+
+Here are for now all the sources and binaries:
+https://github.com/LibreDWG/libredwg/releases/tag/0.15
+
+Here are the SHA256 checksums:
+```
+916801cc25e5a549ce3d64819c5e37d50e326169294783284d4b03a354cf5bee  libredwg-0.15.tar.gz
+fa24ad4798fcb68ac3432bc6658f037a58d094bde764fa2ca32d86a25266b48d  libredwg-0.15.tar.xz
+d1470a554df855d6adc6423e6e6dc564ff1ac64506d552c34816ce6b454e23da  libredwg-0.15-win64.zip
+4d7569af124021fa510cf6c0549922f8f0c0fb202389015ed9e516ce20356c46  libredwg-0.15-win32.zip
+```
+
+[*] Use a .sig file to verify that the corresponding file (without the
+.sig suffix) is intact. First, be sure to download both the .sig file
+and the corresponding tarball. Then, run a command like this:
+```
+</details>
+
+---
+### 📦 [sandboxie-plus/Sandboxie](https://github.com/sandboxie-plus/Sandboxie)
+`⭐ Stars: 20,237` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.19.1](https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1) (2026-11-21)`
+
+> **简介**：Sandboxie Plus 和 Classic
+
+**💡 核心亮点更新 (中文)**：
+![0 5 5](https://user-images.githubusercontent.com/3890945/105014988-575cb680-5a41-11eb-90d5-d942d28184b2.png)
+
+发行说明
+
+Sandboxie-Plus 1.19.1 在 SandMan 中引入了人工智能辅助故障排除。新的“使用 AI 代理进行故障排除”工具库
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+![0 5 5](https://user-images.githubusercontent.com/3890945/105014988-575cb680-5a41-11eb-90d5-d942d28184b2.png)
+
+### Release Notes
+
+Sandboxie-Plus 1.19.1 introduces AI-assisted troubleshooting in SandMan. The new “Troubleshoot with an AI Agent” toolbar button lets you connect an MCP-compatible AI client to investigate a sandbox issue. The feature is off by default and uses a local named pipe with a one-time pairing code. SandMan shows you the exact configuration changes or commands the agent proposes and asks for approval each time. You can review the session history and choose whether to submit an issue report with the agent’s findings and a log of the actions taken.
+
+This release fixes two performance problems. Sandboxed applications that frequently look up localized strings or resources could suffer severe slowdowns, including frame rate drops in games. Those lookups now benefit from Windows’ cached language settings again. Sandboxie also removes a configuration locking bottleneck that forced concurrent process launches to wait on one another.
+
+Sandbox border labels can now appear on any of the four window edges. A dedicated Box Border tab lets you choose the font, position and text orientation. The built-in INI editors gain optional line numbers and Ctrl+G navigation, and the new CustomProcessCommandLine setting lets you conditionally add, remove or replace arguments when launching a sandboxed process.
+
+Version 1.19.1 also restores Windows 7 compatibility after a
+```
+</details>
+
+---
+
 ## <span id="-系统与开发者工具">🛠️ 系统与开发者工具</span>
 
 ### 📦 [CapSoftware/Cap](https://github.com/CapSoftware/Cap)
-`⭐ Stars: 25,939` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [cap-v0.6.3](https://github.com/CapSoftware/Cap/releases/tag/cap-v0.6.3) (2026-11-11)`
+`⭐ Stars: 26,041` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [cap-v0.6.3](https://github.com/CapSoftware/Cap/releases/tag/cap-v0.6.3) (2026-11-11)`
 
 > **简介**：开源 Loom 替代方案。精美、可共享的屏幕录制。
 
@@ -2959,34 +3463,42 @@ Cap 0.6.3 lets you edit a Studio recording by editing its transcript, adds Voice
 
 ---
 ### 📦 [google-gemini/gemini-api-cli](https://github.com/google-gemini/gemini-api-cli)
-`⭐ Stars: 4,862` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.5.1](https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.5.1) (2026-12-02)`
+`⭐ Stars: 4,957` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.6.0](https://github.com/google-gemini/gemini-api-cli/releases/tag/v0.6.0) (2026-12-04)`
 
 > **简介**：Gemini API 的（实验性）CLI
 
 **💡 核心亮点更新 (中文)**：
-* 7bcd1ec3a317270db45d54da8e04dcae20c61baa feat(cli)：使gemini-4-neon成为默认模型
-* 721dbee6ab778cf174a43c33cebe2534dfa4c51f 删除envruntime中未使用的二进制线路编解码器并引入通用的StreamClient接口
-* 3dcbb6e542c222dad1e6f5b6e43cb390561d0cca feat(cli)：添加 install-skill 以安装 gemini-api-cli 代理技能
+* 将 `stream_function_call_arguments` 添加到 `GenerationConfig` ([4ead9fd](https://github.com/google-gemini/gemini-api-cli/commit/4ead9fde4747000fcd04da0f56c93bbdb0f47a6e))
+* 将 `SystemInputStep` 添加到交互 API ([7c19270](https://github.com/google-gemini/gemini-api-cli/commit/7c1927033b92fdef68fdaa28e78314afd070d966))
+* 将代理模板 (`client.agents.templates`) 和 `agents.update` 添加到 GenAI SDK ([3996165](https://github.com/google-gemini/gemini-api-cli/commit/399616531b6d3089ac63a79f8d3391eb7c15f9f2))
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
+## [0.6.0](https://github.com/google-gemini/gemini-api-cli/compare/v0.5.1...v0.6.0) (2026-12-03)
+
+
+### Features
+
+* Add `stream_function_call_arguments` to `GenerationConfig` ([4ead9fd](https://github.com/google-gemini/gemini-api-cli/commit/4ead9fde4747000fcd04da0f56c93bbdb0f47a6e))
+* Add `SystemInputStep` to the Interactions API ([7c19270](https://github.com/google-gemini/gemini-api-cli/commit/7c1927033b92fdef68fdaa28e78314afd070d966))
+* add Agent Templates (`client.agents.templates`) and `agents.update` to the GenAI SDKs ([3996165](https://github.com/google-gemini/gemini-api-cli/commit/399616531b6d3089ac63a79f8d3391eb7c15f9f2))
+* **cli:** support canonical environment runtime events and remove deprecated wire fields ([e4ca637](https://github.com/google-gemini/gemini-api-cli/commit/e4ca63761d7da8c2cb623febd9db0706c7fad3b3))
+* **cli:** unframe SSE interaction errors and hint on agentic video rejections ([8c57edc](https://github.com/google-gemini/gemini-api-cli/commit/8c57edca258610a754e9bd166e8304bea224d278))
+
 ## Changelog
-* e2bb4b990310c710293a2a14bc2cd999d2c9483e chore(cli): bump CLI version to v0.5.1
-* 7bcd1ec3a317270db45d54da8e04dcae20c61baa feat(cli): make gemini-4-neon the default model
-* 721dbee6ab778cf174a43c33cebe2534dfa4c51f Remove unused binary wire codec in envruntime and introduce a common StreamClient interface
-* 3dcbb6e542c222dad1e6f5b6e43cb390561d0cca feat(cli): add install-skill to install the gemini-api-cli agent skill
-* 8c8dd8d4dad2001aea6da022cf7c3b403d3dccc3 feat(cli): add Interactions API long-decode continuation
-* 9f0d2c9f606d11480b50564185f9bc71c2576468 chore: update Speakeasy OpenAPI generator to v2.965.1
-* 52636d17498a3f04d7e9f9115537f4b4e13df1a6 docs: describe Interactions API operations in plain words instead of RPC names
-* ff27df6ff109f56c4dcb46ed85d23124515f9e34 chore: remove deprecated deep-research-pro-preview-12-2025 from Interactions AgentOption
+* e495b8849d901e1a3666d46c8b36d61117eae8fe Merge pull request #266 from google-gemini/release-please--branches--main
+* c702fae53fa60f1afca8be7198e429ad9a8980c4 chore(main): release 0.6.0
+* a5eeedfb2107b92fe46b112feb9ee97700d7ffbf ci(release): configure release-please and Copybara PR import for auto-releases
+* 4ead9fde4747000fcd04da0f56c93bbdb0f47a6e feat: Add `stream_function_call_arguments` to `GenerationConfig`
+* 8c57edca258610a754e9bd166e8304bea224d278 fe
 ```
 </details>
 
 ---
 ### 📦 [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker)
-`⭐ Stars: 3,106` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.2.0](https://github.com/physicsdolphin/nv-uefi-unlocker/releases/tag/v2.2.0) (2026-11-30)`
+`⭐ Stars: 3,162` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.2.0](https://github.com/physicsdolphin/nv-uefi-unlocker/releases/tag/v2.2.0) (2026-11-30)`
 
 > **简介**：适用于 Windows Linux Hackintosh 和所有 EFI 可启动系统 (Rust) 的 UEFI 预驱动程序 NVIDIA GPU 解锁器：SEC2 洗涤器 -> FWSEC/WPR2 -> 签名引导程序 -> V67 四写入负载，回读验证。在大多数 RTX 20 30 40 系列上经过验证。
 
@@ -3015,7 +3527,7 @@ Cap 0.6.3 lets you edit a Studio recording by editing its transcript, adds Voice
 
 ---
 ### 📦 [Atlas-OS/Atlas](https://github.com/Atlas-OS/Atlas)
-`⭐ Stars: 22,426` &nbsp;|&nbsp; `💻 语言: PowerShell` &nbsp;|&nbsp; `🏷️ 最新版本: [0.6.2](https://github.com/Atlas-OS/Atlas/releases/tag/0.6.2) (2026-11-27)`
+`⭐ Stars: 22,477` &nbsp;|&nbsp; `💻 语言: PowerShell` &nbsp;|&nbsp; `🏷️ 最新版本: [0.6.2](https://github.com/Atlas-OS/Atlas/releases/tag/0.6.2) (2026-11-27)`
 
 > **简介**：对 Windows 的开放式轻量级修改，旨在优化性能、隐私和可用性。
 
@@ -3082,7 +3594,7 @@ Choose **Create an Atlas ISO**, then write it to a USB drive. [Installation guid
 
 ---
 ### 📦 [assimp/assimp](https://github.com/assimp/assimp)
-`⭐ Stars: 13,356` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v6.0.6](https://github.com/assimp/assimp/releases/tag/v6.0.6) (2026-11-09)`
+`⭐ Stars: 13,366` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v6.0.6](https://github.com/assimp/assimp/releases/tag/v6.0.6) (2026-11-09)`
 
 > **简介**：官方开放资产导入器库存储库。将 40 多种 3D 文件格式加载到一个统一且干净的数据结构中。
 
@@ -3115,90 +3627,140 @@ Choose **Create an Atlas ISO**, then write it to a USB drive. [Installation guid
 </details>
 
 ---
+### 📦 [ventoy/Ventoy](https://github.com/ventoy/Ventoy)
+`⭐ Stars: 81,578` &nbsp;|&nbsp; `💻 语言: C` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.1.19](https://github.com/ventoy/Ventoy/releases/tag/v1.1.19) (2026-12-04)`
 
-## <span id="-效率办公与创作">📝 效率办公与创作</span>
-
-### 📦 [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)
-`⭐ Stars: 2,474` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.3](https://github.com/mxhm11cr/WSM/releases/tag/v0.2.3) (2026-12-03)`
-
-> **简介**：在 Windows 桌面上运行 macOS 应用程序，并具有后台运行时和集成的应用程序窗口。
+> **简介**：一种新的可启动 USB 解决方案。
 
 **💡 核心亮点更新 (中文)**：
-- **42% / 恢复控制：** 更可靠的键盘和鼠标输入、清除过时的终端提示以及从早期 WSM 版本恢复安装检查点。重试已启动的安装不再不必要地通过恢复将其发回。
-- **46% / 磁盘准备：** 使用结构化磁盘信息验证已安装的可写安装卷，并安全地重复使用已准备好的磁盘。
-- **50–58% / 安装程序准备：** 以经过验证的简短块传输安装脚本，而不依赖于丢失的恢复实用程序。失败的包提取或复制不再被误认为成功；在继续安装之前会检测并修复不完整的安装程序文件。
+**变更日志**
+1.修复1.1.18中引入的grub2模式回归。 (3772 3817)
+2.修复Ubuntu Server 2204/2404/2604 (3810)的存储探测问题
+3.修复Ventoy2Disk.sh中的数据同步问题(3806)
+4.为VentoyPart ud添加清理服务
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-WSM 0.2.3 focuses on getting installation all the way to a working app library. After a full day of community testing, the reported setup blockers at **42%, 46%, 58%, 92% and 96%** have been addressed, with complete installations and working Mac app windows confirmed by testers.
+**Changelog**
+1. Fix the grub2 mode regression introduced in 1.1.18. (#3772 #3817)
+2. Fix the storage probe issue for Ubuntu Server 2204/2404/2604 (#3810)
+3. Fix the data sync issue in Ventoy2Disk.sh (#3806)
+4. Add a cleanup service for VentoyPart udev rules files.
+5. Fix the boot issue for nixos 2605+. (#3813)
+6. Fix the boot issue for latest coreos. (#3797)
+7. Fix the plugson check for conf replace setting. (#3793)
 
-## Installation and recovery
 
-- **42% / Recovery control:** more reliable keyboard and mouse input, cleared stale Terminal prompts, and recovery of installation checkpoints from earlier WSM builds. Retrying an already-started installation no longer unnecessarily sends it back through Recovery.
-- **46% / Disk preparation:** verify the mounted, writable installation volume using structured disk information and reuse an already prepared disk safely.
-- **50–58% / Installer preparation:** transfer setup scripts in short, verified chunks without depending on missing Recovery utilities. Failed package extraction or copying is no longer mistaken for success; incomplete installer files are detected and repaired before installation continues.
-- **58–92% / Installation and first boot:** preserve installation progress across retries, improve screen detection and display wake-up, and show the current phase and elapsed time while macOS installs and restarts.
-- **92–96% / First sign-in:** recognize Tahoe setup screens across different resolutions, centered layouts and Retina scaling. Improve handling of Apple Account skip options, Analytics and the final Welcome screen. FileVault remains off during automate
+
+
+
+**SHA256**
+```
+7eaa775fc5ecaef75ee81b5f0e98c976560db8e1d4032190ea8d70144da1e4a9  ventoy-1.1.19-linux.tar.gz
+3ef9d79c62c266f1eaadcd992b7c60fd77f2ec317e47a1fe1ad5359eb8685cc3  ventoy-1.1.19-livecd.iso
+08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00  ventoy-1.1.19-windows.zip
+```
+
+
+<br><br>
+------------------------------------------------------------------------------------------------------------------------
+Wana boot and install OS through network? Welcome to my new project iVentoy.
+
+About iVentoy https://www.iventoy.com/
+iVentoy is an enhanced PXE/HTTP(s) Boot server software with **IPv4/IPv6 dual-stack** support.
+Extremely easy to use, Many advanced features.
+x86 Legacy BIOS, IA32 UEFI, x86_64 UEFI (Secure Boot), ARM64 UEFI (Secure Boot) and LoongArch64 UEFI mode supported.
+120+ common types of OS supported (Windows/WinPE/Linux/Unix/VMware)
+Turn any PC, laptop, server, NAS, or Raspberry Pi into a IPv4/IPv6 PXE/HTTP(s) Boot server instantly!
+......
+
+
+[![Download Ventoy](https://a.fsdn.com/con/app/sf-download-b
+```
+</details>
+
+---
+
+## <span id="-效率办公与创作">📝 效率办公与创作</span>
+
+### 📦 [mxhm11cr/WSM](https://github.com/mxhm11cr/WSM)
+`⭐ Stars: 4,700` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.6](https://github.com/mxhm11cr/WSM/releases/tag/v0.2.6) (2026-12-06)`
+
+> **简介**：在 Windows 桌面上运行 macOS 应用程序，并具有后台运行时和集成的应用程序窗口。
+
+**💡 核心亮点更新 (中文)**：
+- 键盘轮询从 8 毫秒降至 **1 毫秒**，提高了打字速度，而不会丢失字母。
+- 在测试的工作流程中，滚动、视频和 Safari 感觉更加流畅。
+- 新安装保留 macOS 动画，而不是启用“减少运动”。现有安装保留其当前设置。
+
+<details>
+<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
+
+```markdown
+WSM 0.2.6 focuses on how Mac apps feel on the Windows desktop: approximately **60 fps app streaming**, much faster visible input response, sharper window handling and clearer explanations when an app cannot launch. It also fixes the 0.2.5 runtime-start regression and adds support paths for AMD PCs and Windows on ARM64.
+
+**iOS Simulator is now a regular supported feature, no longer experimental.** A new working-device recording is embedded in the README.
+
+WSM remains in active development. Performance, app compatibility and hardware coverage still vary.
+
+##  Faster input and smoother app windows
+
+QEMU now reads the screen when macOS presents a new frame and sends it promptly, avoiding the earlier wait across display refreshes. In development measurements:
+
+| Measurement | Previous tested path | 0.2.6 |
+| --- | --- | --- |
+| Key press to visible pixels | About 200 ms | **31 ms median** |
+| Click to visible pixels | — | **About 29 ms** |
+| Full-screen content change | About 218 ms | **About 57 ms** |
+| App window streaming | About 30 fps | **About 60 fps** |
+
+- Keyboard polling drops from 8 ms to **1 ms**, improving fast typing without losing letters.
+- Scrolling, video and Safari feel smoother in the tested workflows.
+- New installs keep macOS animations instead of enabling Reduce Motion. Existing installations retain their current setting.
+- Idle CPU usage outside the simulator workload is unchanged in the reported measurements.
+
+These are measurements of
 ```
 </details>
 
 ---
 ### 📦 [s1dashu/quiet-md](https://github.com/s1dashu/quiet-md)
-`⭐ Stars: 3,417` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.1](https://github.com/s1dashu/quiet-md/releases/tag/v0.2.1) (2026-12-01)`
+`⭐ Stars: 3,585` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.2.3](https://github.com/s1dashu/quiet-md/releases/tag/v0.2.3) (2026-12-05)`
 
 > **简介**：适用于 macOS、Windows 和 Linux 的超快本机笔记应用程序和富文本编辑器。使用 Rust + GPUI 构建。本地优先且设计精美。
 
 **💡 核心亮点更新 (中文)**：
-- **改名 Quiet**：应用现在叫 Quiet（macOS 上是 Quiet.app），quiet.md 是官网。从 0.2.0 应用内更新上来的仍叫 quiet.md.app，下一次应用内更新时才改名为 Quiet.app，旧的那份移到废纸篓（想马上改，可以退出 Quiet 后在「应用程序」里把 quiet.md.app 改名为 Quiet）；Windows 的开始菜单和桌面快捷方式改名，已安装的位置不变。文档库、设置和 `quiet` 命令行都不受影响。
-- **更省内存、更流畅**：1.5 万篇笔记的大文档库开两个窗口，内存从约 935 MB 降到约 330 MB（新窗口不再一次建出侧栏的每一行，界面用过的临时内存会还回去）。空闲时 CPU 不再被停不下来的侧栏动画和重复扫描占着；文件夹页的列表只画看得见的行；悬停文件夹卡片、打开页面、窗口切换和打开大数据库都更快，数据库卡片按打开时的样子显示表格缩略图。
-- **编辑**：
+- 修复桌面版无法用 Google 登录同步的问题：0.2.2 在 macOS、Windows 和 Linux 上点「用 Google 登录」后，Google 都会报 `invalid_request`。升级到 0.2.3 后重新登录即可，本地文件不受影响。
+- Fixes signing in to sync with Google on the desktop: in 0.2.2, Sign in with Google failed with `invalid_request` on macOS, Windows and Linux. Update to 0.2.3 and sign in again; your local files are untouched.
+- macOS: Apple Silicon and Intel DMGs, Developer ID signed and notarized; the ZIPs are published for in-app updates and Homebrew (`brew install --cask quiet-md`).
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-# Quiet 0.2.1
+# Quiet 0.2.3
 
 ## 中文
 
-这个版本把应用改名为 Quiet，修复了 0.2.0 之后大家反馈的问题，并集中优化了大文档库的内存和流畅度。
+- 修复桌面版无法用 Google 登录同步的问题：0.2.2 在 macOS、Windows 和 Linux 上点「用 Google 登录」后，Google 都会报 `invalid_request`。升级到 0.2.3 后重新登录即可，本地文件不受影响。
 
-- **改名 Quiet**：应用现在叫 Quiet（macOS 上是 Quiet.app），quiet.md 是官网。从 0.2.0 应用内更新上来的仍叫 quiet.md.app，下一次应用内更新时才改名为 Quiet.app，旧的那份移到废纸篓（想马上改，可以退出 Quiet 后在「应用程序」里把 quiet.md.app 改名为 Quiet）；Windows 的开始菜单和桌面快捷方式改名，已安装的位置不变。文档库、设置和 `quiet` 命令行都不受影响。
-- **更省内存、更流畅**：1.5 万篇笔记的大文档库开两个窗口，内存从约 935 MB 降到约 330 MB（新窗口不再一次建出侧栏的每一行，界面用过的临时内存会还回去）。空闲时 CPU 不再被停不下来的侧栏动画和重复扫描占着；文件夹页的列表只画看得见的行；悬停文件夹卡片、打开页面、窗口切换和打开大数据库都更快，数据库卡片按打开时的样子显示表格缩略图。
-- **编辑**：
-  - 从正文左右两侧的空白处按住拖动，可以框选多个块；
-  - 正文上按住 ⌘ 滚动滚轮或在触控板上捏合，可以缩放正文（Windows 和 Linux 上是 Ctrl+滚轮）；
-  - `/` 菜单在中文输入法还没上屏时就开始筛选，也认拼音，打 `/biao` 就能找到「表格」；
-  - 鼠标斜着移向子菜单时，经过别的行不会把子菜单换掉；子菜单放不下时翻到另一侧。
-- **复制粘贴**：
-  - 复制的内容在三个平台上都带格式，粘到飞书、Word、浏览器保留格式；复制多个整块时，纯文本那份就是原文，不加 Markdown 符号；
-  - 单独复制一张图片（点一下图片按 ⌘C，或用图片工具栏的复制），可以直接粘进豆包、WorkBuddy、微信和飞书的输入框。
-- **Markdown**：
-  - 脚注显示成上标，保存时原样写回；
-  - Obsidian 带 `?lastModify` 和 `|宽度` 的图片能显示；
-  - `> [!tip]` 这类提示块显示成高亮块，并能原样保存；
-  - Markdown 表格设置过的列宽重新打开后还在；
-  - 图片的 Windows 路径分隔符和旧的绝对路径都能找到图片；
-  - Obsidian 风格的文件里编辑或新加的行不会多出空行；
-  - Markdown 页里的 @ 提及保存为相对链接（#471）。
-- **文件夹和侧栏**：
-  - 置顶和顶层文件夹可以拖动排序；
-  - 标题按访达的方式排序（「第 2 章」排在「第 10 章」前面）；
-  - 点开一项不会让列表当场重排；
-  - 在访达里新建或清空的文件夹会显示出来（#493）；
-  - 文件夹和顶层文件夹的菜单里有「在新窗口中打开」；
-  - 复制文件夹时，副本里的内部链接指向副本自己；
-  - 文件和文件夹一起拖进来时，每一层都会导入；
-  - 「导入文件夹」和「添加文件夹」写明各自做什么。
-- **数据库和表格**：
-  - 「笔记」列的空单元格双击后先弹出选择器，选「新建笔记」才新建；
-  - 在记录详情和另一个窗口里同时打开同一篇笔记时，两边不再互相覆盖；
-  - 没调过宽度的表格跟随正文宽度（#485）。
-- **其他修复**：
-  - 外部程序改写文档前先存一个版本，可以找回（#488）；
-  - 中文输入法组字时删空内容不再崩溃（#
+## English
+
+- Fixes signing in to sync with Google on the desktop: in 0.2.2, Sign in with Google failed with `invalid_request` on macOS, Windows and Linux. Update to 0.2.3 and sign in again; your local files are untouched.
+
+## Packages / 安装包
+
+- macOS: Apple Silicon and Intel DMGs, Developer ID signed and notarized; the ZIPs are published for in-app updates and Homebrew (`brew install --cask quiet-md`).
+- Windows: x64 installer; unsigned, as before. It includes `quiet.exe` and, by default, adds it to your PATH.
+- Linux: experimental x86_64 AppImage (glibc 2.35 baseline); in-app updates are supported when running the AppImage. Run it with `--cli`, or through a link named `quiet`, for the command-line tool.
+
+Linux: `chmod +x quiet-md-0.2.3-x86_64.AppImage`, then run it. If FUSE is unavailable, run it with `--appimage-extract-and-run`.
+
+All packages include SHA-256 checksums and detached Minisign signatures, verified with `packaging/update-key.pub`.
+
+**Full changelog**: https://github.com/s1dashu/quiet-md/compare/v0.2.2...v0.2.3
 ```
 </details>
 
@@ -3225,7 +3787,7 @@ WSM 0.2.3 focuses on getting installation all the way to a working app library. 
 
 ---
 ### 📦 [huami1314/GestaltX](https://github.com/huami1314/GestaltX)
-`⭐ Stars: 9,293` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.1.1](https://github.com/huami1314/GestaltX/releases/tag/v1.1.1) (2026-11-13)`
+`⭐ Stars: 9,402` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.1.1](https://github.com/huami1314/GestaltX/releases/tag/v1.1.1) (2026-11-13)`
 
 > **简介**：适用于 iOS 27.x 的 MobileGestalt 编辑器，具有区域代码调整、设备预设、备份功能。
 
@@ -3275,7 +3837,7 @@ Build `11140102`.
 
 ---
 ### 📦 [RongleCat/grok-bot-anywhere](https://github.com/RongleCat/grok-bot-anywhere)
-`⭐ Stars: 85` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.5](https://github.com/RongleCat/grok-bot-anywhere/releases/tag/v0.1.5) (2026-11-13)`
+`⭐ Stars: 87` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.1.5](https://github.com/RongleCat/grok-bot-anywhere/releases/tag/v0.1.5) (2026-11-13)`
 
 > **简介**：Grok Bot Anywhere：带有 macOS 原生 Composer 和动态微信共享目的地的 Electron 桌面客户端
 
@@ -3334,7 +3896,7 @@ macOS 两个 DMG 由 CI 做 Developer ID 签名、公证和 stapler。Windows zi
 
 ---
 ### 📦 [JamesQiu2005/SpektraLab](https://github.com/JamesQiu2005/SpektraLab)
-`⭐ Stars: 2,092` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [spektralab-v2.4.2](https://github.com/JamesQiu2005/SpektraLab/releases/tag/spektralab-v2.4.2) (2026-11-18)`
+`⭐ Stars: 2,122` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [spektralab-v2.4.2](https://github.com/JamesQiu2005/SpektraLab/releases/tag/spektralab-v2.4.2) (2026-11-18)`
 
 > **简介**：SpektraLab — macOS 电影和打印模拟器。 SwiftUI 应用程序 + Metal/C++ 渲染引擎，链接进来，运行时没有 Python。 andreavolpato/spektrafilm 的一个分支。
 
@@ -3360,7 +3922,7 @@ SHA-256 `02f0e258177ae43c158d93b82a2ba
 
 ---
 ### 📦 [xiaoyang111222/cn-math-taxonomy](https://github.com/xiaoyang111222/cn-math-taxonomy)
-`⭐ Stars: 9,925` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v2026.11.27](https://github.com/xiaoyang111222/cn-math-taxonomy/releases/tag/v2026.11.27) (2026-11-28)`
+`⭐ Stars: 10,128` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v2026.11.27](https://github.com/xiaoyang111222/cn-math-taxonomy/releases/tag/v2026.11.27) (2026-11-28)`
 
 > **简介**：中小学 11 学科知识图谱数据集（JSON）：4,234 知识点、6,671 条先修关系、17,104 道题；对齐国家课程标准与人教版/统编版教材，含沪教版等版本映射。CC BY-NC 4.0。
 
@@ -3392,26 +3954,29 @@ SHA-256 `02f0e258177ae43c158d93b82a2ba
 
 ---
 ### 📦 [robbietilton/Compositor](https://github.com/robbietilton/Compositor)
-`⭐ Stars: 19,030` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.8.2](https://github.com/robbietilton/Compositor/releases/tag/v1.8.2) (2026-12-02)`
+`⭐ Stars: 19,063` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.9.2](https://github.com/robbietilton/Compositor/releases/tag/v1.9.2) (2026-12-06)`
 
 > **简介**：适用于 Mac 的 Photoshop 替代品
 
 **💡 核心亮点更新 (中文)**：
-- 导出大型 16 位 PSD 文件时内存使用量较低（#344，谢谢
-- MCP：调整和过滤层现在在 get_project 中公开自己的参数，支持 set_ adjustment 中的部分更新，并在错误时命名无效字段 (#347)
+- 更平滑、更快的液化和涂抹
+- 修复了具有效果的图层上的滤镜和调整预览
+- 图层效果更改可一步撤消
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-- Lower memory usage when exporting large and 16-bit PSD files (#344, thanks @naco-siren)
-- MCP: adjustment and filter layers now expose their own parameters in get_project, support partial updates in set_adjustment, and name invalid fields on error (#347)
+- Smoother, faster Liquify and Smudge
+- Fixed filter and adjustment previews on layers with effects
+- Layer effect changes undo in one step
+- Save prompt matches the tab's name
 ```
 </details>
 
 ---
 ### 📦 [jgraph/drawio-desktop](https://github.com/jgraph/drawio-desktop)
-`⭐ Stars: 64,274` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v32.8.0](https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.0) (2026-12-03)`
+`⭐ Stars: 64,307` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v32.8.0](https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.0) (2026-12-03)`
 
 > **简介**：Draw.io 的官方电子版本
 
@@ -3445,7 +4010,7 @@ Linux - [deb](https://github.com/jgraph/drawio-desktop/releases/download/v32.8.0
 
 ---
 ### 📦 [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF)
-`⭐ Stars: 98,059` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.5.0](https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.5.0) (2026-11-22)`
+`⭐ Stars: 98,292` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.5.0](https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.5.0) (2026-11-22)`
 
 > **简介**：GitHub 上排名第一的 PDF 应用程序，可让您在任何地方的任何设备上编辑 PDF
 
@@ -3485,14 +4050,14 @@ Note (breaking chang
 
 ---
 ### 📦 [halo-dev/halo](https://github.com/halo-dev/halo)
-`⭐ Stars: 40,482` &nbsp;|&nbsp; `💻 语言: Java` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.27.3](https://github.com/halo-dev/halo/releases/tag/v2.27.3) (2026-11-13)`
+`⭐ Stars: 40,528` &nbsp;|&nbsp; `💻 语言: Java` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.27.4](https://github.com/halo-dev/halo/releases/tag/v2.27.4) (2026-12-04)`
 
 > **简介**：Halo 是一款强大易用的开源建站工具，从个人博客、知识库，到企业官网、在线商城，Halo 都能助您轻松实现，一站式满足您的多样化建站需求。
 
 **💡 核心亮点更新 (中文)**：
-- 自动清理不再使用的邮箱验证、邮箱登录、安全确认及密码重置通知订阅，避免历史记录长期累积 by  in #10490
+- 限制用户名和显示名称长度，修复长名称在控制台和用户中心的展示溢出 by  in #10563
 - 修复了已知安全问题
-- 修复导入或创建文章时作者为空可能导致发布超时的问题 by  in #10457
+- 修复系统初始化恢复时并发安装预置插件可能失败的问题 by  in #10495
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -3502,28 +4067,28 @@ Note (breaking chang
 
 ## 功能优化
 
-- 自动清理不再使用的邮箱验证、邮箱登录、安全确认及密码重置通知订阅，避免历史记录长期累积 by @ruibaby in #10490
+- 限制用户名和显示名称长度，修复长名称在控制台和用户中心的展示溢出 by @ruibaby in #10563
 
 ## 问题修复
 
 - 修复了已知安全问题
-- 修复导入或创建文章时作者为空可能导致发布超时的问题 by @ruibaby in #10457
-- 修复控制台和用户中心中复选框选中后仍显示灰色边框的问题 by @ruibaby in #10475
-- 修复主题端评论列表按创建时间排序时请求失败的问题 by @ruibaby in #10476
-- 修复系统初始化中断后无法继续完成的问题，支持重新进入初始化页面继续执行 by @ruibaby in #10488
+- 修复系统初始化恢复时并发安装预置插件可能失败的问题 by @ruibaby in #10495
+- 修复邮箱验证等通知在连续触发时后续操作被跳过的问题 by @ruibaby in #10510
+- 修复已安装主题被误判为本地开发状态的问题 by @ruibaby in #10514
+- 修复插件批量卸载未先停用插件、单个失败会中断后续卸载的问题，并修复失败插件状态轮询 by @ruibaby in #10627
+- 修复通知保留天数设置为 0 或负数时仍执行清理的问题 by @ruibaby in #10626
+- 修复编辑器在段落开头按 Tab 无法进行首行缩进的问题 by @ruibaby in #10581
+- 修复文章分类页加载时短暂显示空状态的问题 by @ruibaby in #10634
+- 修复控制台弹窗位置、复选框组对齐、密钥选择空状态和附件策略标题的若干界面问题 by @ruibaby in #10602, #10635, #10576, #10621
+- 修复系统初始化时管理员邮箱未规范化的问题 by @ruibaby in #10717
 
-## 依赖更新
-
-- 升级 Thymeleaf 至 3.1.6.RELEASE by @ruibaby in #10462
-- 更新部分前端依赖 by @ruibaby in #10450
-
-**Full Changelog**: https://github.com/halo-dev/halo/compare/v2.27.2...v2.27.3
+**Full Changelog**: https://github.com/halo-dev/halo/compare/v2.27.3...v2.27.4
 ```
 </details>
 
 ---
 ### 📦 [emoacht/Monitorian](https://github.com/emoacht/Monitorian)
-`⭐ Stars: 4,845` &nbsp;|&nbsp; `💻 语言: C#` &nbsp;|&nbsp; `🏷️ 最新版本: [4.16.16-Installer](https://github.com/emoacht/Monitorian/releases/tag/4.16.16-Installer) (2026-12-03)`
+`⭐ Stars: 4,849` &nbsp;|&nbsp; `💻 语言: C#` &nbsp;|&nbsp; `🏷️ 最新版本: [4.16.16-Installer](https://github.com/emoacht/Monitorian/releases/tag/4.16.16-Installer) (2026-12-03)`
 
 > **简介**：轻松调节多台显示器亮度的 Windows 桌面工具
 
@@ -3540,7 +4105,7 @@ Note (breaking chang
 
 ---
 ### 📦 [YerongAI/Office-Tool](https://github.com/YerongAI/Office-Tool)
-`⭐ Stars: 14,854` &nbsp;|&nbsp; `💻 语言: PowerShell` &nbsp;|&nbsp; `🏷️ 最新版本: [v11.9.15.0](https://github.com/YerongAI/Office-Tool/releases/tag/v11.9.15.0) (2026-11-11)`
+`⭐ Stars: 14,868` &nbsp;|&nbsp; `💻 语言: PowerShell` &nbsp;|&nbsp; `🏷️ 最新版本: [v11.9.15.0](https://github.com/YerongAI/Office-Tool/releases/tag/v11.9.15.0) (2026-11-11)`
 
 > **简介**：Office Tool Plus 本地化项目。
 
@@ -3578,28 +4143,28 @@ ko-kr: @VenusGirl
 
 ---
 ### 📦 [TDesktop-x64/tdesktop](https://github.com/TDesktop-x64/tdesktop)
-`⭐ Stars: 3,046` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.2.14](https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.14) (2026-12-01)`
+`⭐ Stars: 3,057` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.2.15](https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.15) (2026-12-06)`
 
 > **简介**：64Gram（非官方 Telegram 桌面）
 
 **💡 核心亮点更新 (中文)**：
-v1.2.14 (TDesktop v7.4.7)
+v1.2.15 (TDesktop v7.5.1)
 
-没有变更日志:)
+1.【新增】等宽字体设置
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-v1.2.14 (TDesktop v7.4.7)
+v1.2.15 (TDesktop v7.5.1)
 
-No changelog :)
+1. [New] Monospace font setting
 ```
 </details>
 
 ---
 ### 📦 [microsoft/vscode](https://github.com/microsoft/vscode)
-`⭐ Stars: 195,743` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [1.149.0](https://github.com/microsoft/vscode/releases/tag/1.149.0) (2026-12-02)`
+`⭐ Stars: 195,771` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [1.149.0](https://github.com/microsoft/vscode/releases/tag/1.149.0) (2026-12-02)`
 
 > **简介**：视觉工作室代码
 
@@ -3619,31 +4184,31 @@ https://code.visualstudio.com/updates/v1_149
 ## <span id="-影音媒体与下载">🎬 影音媒体与下载</span>
 
 ### 📦 [nihui/h3-ncnn-vulkan](https://github.com/nihui/h3-ncnn-vulkan)
-`⭐ Stars: 1,691` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [20261201](https://github.com/nihui/h3-ncnn-vulkan/releases/tag/20261201) (2026-12-01)`
+`⭐ Stars: 2,222` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [20261205](https://github.com/nihui/h3-ncnn-vulkan/releases/tag/20261205) (2026-12-05)`
 
 > **简介**：MiniMax-H3 的 ncnn 实现，用于从文本、关键帧或多模式参考生成视频和立体声音频
 
 **💡 核心亮点更新 (中文)**：
-<img width="2400" height="2316" alt="h3-ncnn-vulkan-20261201-update" src="https://github.com/user-attachments/assets/dd83ed30-616b-4c26-936b-83cfb47b1a3d" />
+<img width="2048" height="1689" alt="h3-ncnn-vulkan-20261205-update" src="https://github.com/user-attachments/assets/6d731462-5157-4183-bf6f-133fdc42aefc" />
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-<img width="2400" height="2316" alt="h3-ncnn-vulkan-20261201-update" src="https://github.com/user-attachments/assets/dd83ed30-616b-4c26-936b-83cfb47b1a3d" />
+<img width="2048" height="1689" alt="h3-ncnn-vulkan-20261205-update" src="https://github.com/user-attachments/assets/6d731462-5157-4183-bf6f-133fdc42aefc" />
 ```
 </details>
 
 ---
 ### 📦 [mikf/gallery-dl](https://github.com/mikf/gallery-dl)
-`⭐ Stars: 20,750` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.32.21](https://github.com/mikf/gallery-dl/releases/tag/v1.32.21) (2026-11-21)`
+`⭐ Stars: 20,788` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.32.22](https://github.com/mikf/gallery-dl/releases/tag/v1.32.22) (2026-12-04)`
 
 > **简介**：用于从多个图像托管站点下载图像库和集合的命令行程序
 
 **💡 核心亮点更新 (中文)**：
 - **补充**
-- [fastpic] 添加 `image` 提取器 ([`gh#9886`](https://github.com/mikf/gallery-dl/issues/9886))
-- [topfaps] 添加支持 ([`cb#281`](https://codeberg.org/mikf/gallery-dl/issues/281) [`pr#595`](https://codeberg.org/mikf/gallery-dl/pulls/595))
+- [porngifpic] 添加支持 ([`cb#687`](https://codeberg.org/mikf/gallery-dl/issues/687) [`pr#688`](https://codeberg.org/mikf/gallery-dl/pulls/688))
+- [cgcosplay] 添加初始支持 ([`pr#663`](https://codeberg.org/mikf/gallery-dl/pulls/663))
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
@@ -3652,32 +4217,39 @@ https://code.visualstudio.com/updates/v1_149
 Active development has moved to [Codeberg](https://codeberg.org/mikf/gallery-dl)\
 (see [[Announcement] Moving to Codeberg](https://github.com/mikf/gallery-dl/issues/9374) for details)
 
-https://codeberg.org/mikf/gallery-dl/releases/tag/v1.32.21
+https://codeberg.org/mikf/gallery-dl/releases/tag/v1.32.22
 
 -------------------
 
 ### Extractors
 - **Additions**
-  - [fastpic] add `image` extractor ([`gh#9886`](https://github.com/mikf/gallery-dl/issues/9886))
-  - [topfaps] add support ([`cb#281`](https://codeberg.org/mikf/gallery-dl/issues/281) [`pr#595`](https://codeberg.org/mikf/gallery-dl/pulls/595))
-- **Removals**
-  - [E621] remove `e6ai.net`
-- **aryion**
-  - extract `date_uploaded` metadata ([`cb#632`](https://codeberg.org/mikf/gallery-dl/issues/632))
-- **celebforum**
-  - fix `KeyError: 'articleSection'` ([`cb#635`](https://codeberg.org/mikf/gallery-dl/issues/635))
-  - support `/thread/` URLs, fix `forum` extractor ([`cb#635`](https://codeberg.org/mikf/gallery-dl/issues/635))
+  - [porngifpic] add support ([`cb#687`](https://codeberg.org/mikf/gallery-dl/issues/687) [`pr#688`](https://codeberg.org/mikf/gallery-dl/pulls/688))
+  - [cgcosplay] add initial support ([`pr#663`](https://codeberg.org/mikf/gallery-dl/pulls/663))
+- **35photo**
+  - improve error messages ([`cb#678`](https://codeberg.org/mikf/gallery-dl/issues/678))
 - **Danbooru**
-  - don't send session cookies with API keys ([`cb#638`](https://codeberg.org/mikf/gallery-dl/issues/638) [`gh#9902`](https://github.com/mikf/gallery-dl/issues/9902))
+  - fix clearing session cookies ([`cb#690`](https://codeberg.org/mikf/gallery-dl/issues/690) [`cb#691`](https://codeberg.org/mikf/gallery-dl/issues/691))
 - **e621**
-  - update to new API response layout ([`cb#645`](https://codeberg.org/mikf/gallery-dl/issues/645) [`cb#649`](https://codeberg.org/mikf/gallery-dl/issues/649) [`gh#9895`](https://github.com/mikf/gallery-dl/issues/9895))
-  - normalize `v2` API responses & request `mode=extended` ([`pr#647`](https://codeberg.org/mikf/gallery-dl/pulls/647) [`gh#9898`](https:/
+  - implement extracting `verified` metadata ([`cb#674`](https://codeberg.org/mikf/gallery-dl/issues/674))
+- **exhentai**
+  - provide `original` metadata
+- **gelbooru_v02**
+  - make it simpler to specify `api_key` & `user_id`
+- **hentaifoundry**
+  - fix extracting full-sized images ([`cb#686`](https://codeberg.org/mikf/gallery-dl/issues/686))
+- **imagefap**
+  - prevent downloading duplicates ([`gh#9910`](https://github.com/mikf/gallery-dl/issues/9910))
+- **imagetwist**
+  - fix & update extractors ([`cb#671`](https://codeberg.org/mikf/gallery-dl/issues/671))
+- **instagram**
+  - fix overwriting `num` for `static-videos`
+  - fix `cursor`
 ```
 </details>
 
 ---
 ### 📦 [anefzaoui/misterdownloadmanager](https://github.com/anefzaoui/misterdownloadmanager)
-`⭐ Stars: 21,097` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.5.2](https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.5.2) (2026-11-09)`
+`⭐ Stars: 22,040` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.5.2](https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.5.2) (2026-11-09)`
 
 > **简介**：isterdownloadmanager：终极开源、无尘室下载管理器，使用纯 Rust 从头编写，适用于 Windows、Mac 和 Linux
 
@@ -3705,7 +4277,7 @@ A big fixes release: YouTube and video downloads, crashes and freezes, downloads
 
 ---
 ### 📦 [Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN)
-`⭐ Stars: 3,232` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.8](https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.8) (2026-11-28)`
+`⭐ Stars: 3,278` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.8](https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.8) (2026-11-28)`
 
 > **简介**：iOS / iPadOS 国行 Apple 智能、eSIM 与 MobileGestalt 系统配置工具箱（中英双语 · 防白苹果安全加固版） | Bootloop-Safe iOS / iPadOS MobileGestalt, Apple Intelligence & eSIM Toolbox (EN/ZH)
 
@@ -3743,7 +4315,7 @@ A big fixes release: YouTube and video downloads, crashes and freezes, downloads
 
 ---
 ### 📦 [ziyuanhuishequ/release-downloader](https://github.com/ziyuanhuishequ/release-downloader)
-`⭐ Stars: 245` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.7.2](https://github.com/ziyuanhuishequ/release-downloader/releases/tag/v1.7.2) (2026-12-02)`
+`⭐ Stars: 320` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.7.2](https://github.com/ziyuanhuishequ/release-downloader/releases/tag/v1.7.2) (2026-12-02)`
 
 > **简介**：批量下载 GitHub Release 并自动归档：免安装 exe（Windows/macOS）+ 浏览器扩展（Chrome/Edge/Firefox）。扩展国内免魔法直连 GitHub，下载走 20 条加速线路池 + 多线程分片，实测可破50M/S
 
@@ -3810,7 +4382,7 @@ A big fixes release: YouTube and video downloads, crashes and freezes, downloads
 
 ---
 ### 📦 [threerocks/sweety-handdraw-video](https://github.com/threerocks/sweety-handdraw-video)
-`⭐ Stars: 1,342` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.1.0](https://github.com/threerocks/sweety-handdraw-video/releases/tag/v3.1.0) (2026-11-11)`
+`⭐ Stars: 1,352` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.1.0](https://github.com/threerocks/sweety-handdraw-video/releases/tag/v3.1.0) (2026-11-11)`
 
 > **简介**：从主题或文章制作完整手绘讲解视频：按部位描线、逐字书写、VoiceStudio 配音、五项内置制作依赖。
 
@@ -3867,7 +4439,7 @@ python3 labs/oil-portrait/make.py status                         # 每个任务�
 
 ---
 ### 📦 [KnifeLemon/Filee](https://github.com/KnifeLemon/Filee)
-`⭐ Stars: 33,718` &nbsp;|&nbsp; `💻 语言: C#` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.0](https://github.com/KnifeLemon/Filee/releases/tag/v2.5.0) (2026-11-16)`
+`⭐ Stars: 34,456` &nbsp;|&nbsp; `💻 语言: C#` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.0](https://github.com/KnifeLemon/Filee/releases/tag/v2.5.0) (2026-11-16)`
 
 > **简介**：免费的开源文件转换器。通过拖放功能离线转换 263 格式 — 图像、PDF、Word、Excel、PowerPoint、HWP/HWPX、视频、音频、电子书和档案。无需上传，无需 Office。
 
@@ -3928,7 +4500,7 @@ bug fixes
 
 ---
 ### 📦 [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV)
-`⭐ Stars: 26,904` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.24.1](https://github.com/LibreSpark/LibreTV/releases/tag/v2.24.1) (2026-11-30)`
+`⭐ Stars: 27,231` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.24.3](https://github.com/LibreSpark/LibreTV/releases/tag/v2.24.3) (2026-12-06)`
 
 > **简介**：一分钟搭建影视站，支持Docker等部署方式
 
@@ -3938,8 +4510,8 @@ bug fixes
 Docker（多架构 linux/amd64 / linux/arm64）
 
 ```bash
-docker pull docker.io/bestzwei/libretv:2.24.1
-docker pull ghcr.io/librespark/libretv:2.24.1
+docker pull docker.io/bestzwei/libretv:2.24.3
+docker pull ghcr.io/librespark/libretv:2.24.3
 ```
 
 两个 registry 的镜像内容一致（同一组 digest），`latest` 也指向本版本。
@@ -3958,8 +4530,8 @@ sha256sum -c SHA2
 ### Docker（多架构 linux/amd64 / linux/arm64）
 
 ```bash
-docker pull docker.io/bestzwei/libretv:2.24.1
-docker pull ghcr.io/librespark/libretv:2.24.1
+docker pull docker.io/bestzwei/libretv:2.24.3
+docker pull ghcr.io/librespark/libretv:2.24.3
 ```
 
 两个 registry 的镜像内容一致（同一组 digest），`latest` 也指向本版本。
@@ -3968,7 +4540,7 @@ docker pull ghcr.io/librespark/libretv:2.24.1
 
 ```bash
 sha256sum -c SHA256SUMS
-tar -xzf libretv-2.24.1-standalone.tar.gz -C libretv
+tar -xzf libretv-2.24.3-standalone.tar.gz -C libretv
 cd libretv && PASSWORD=your-password PORT=8080 node server.js
 ```
 
@@ -3978,13 +4550,13 @@ cd libretv && PASSWORD=your-password PORT=8080 node server.js
 
 ## 变更
 
-完整对比：https://github.com/LibreSpark/LibreTV/compare/v2.24.0...v2.24.1
+完整对比：https://github.com/LibreSpark/LibreTV/compare/v2.24.2...v2.24.3
 ```
 </details>
 
 ---
 ### 📦 [dyang886/Game-Cheats-Manager](https://github.com/dyang886/Game-Cheats-Manager)
-`⭐ Stars: 17,221` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.5](https://github.com/dyang886/Game-Cheats-Manager/releases/tag/v2.5.5) (2026-11-14)`
+`⭐ Stars: 17,290` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.5](https://github.com/dyang886/Game-Cheats-Manager/releases/tag/v2.5.5) (2026-11-14)`
 
 > **简介**：轻松下载和管理单人游戏秘籍，方便您
 
@@ -4015,29 +4587,30 @@ cd libretv && PASSWORD=your-password PORT=8080 node server.js
 
 ---
 ### 📦 [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub)
-`⭐ Stars: 47,519` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2026.12.4-8815.g2f79f11](https://github.com/DIYgod/RSSHub/releases/tag/v2026.12.4-8815.g2f79f11) (2026-12-04)`
+`⭐ Stars: 47,573` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2026.12.7-8826.gf4e6c4d](https://github.com/DIYgod/RSSHub/releases/tag/v2026.12.7-8826.gf4e6c4d) (2026-12-07)`
 
 > **简介**：🧡 一切都是RSSible
 
 **💡 核心亮点更新 (中文)**：
-- 2f79f11 修复（route/wmpvp）：在提要中保留没有标签的新闻
--ghcr.io/diygod/rsshub:2f79f11ed5436fb75dbb8b4b7c916d5954269f24
-- ghcr.io/diygod/rsshub:chromium-bundled-2f79f11ed5436fb75dbb8b4b7c916d5954269f24
+- f4e6c4d 修复(route/xueqiu): 使用 www 主机作为作品集页面 (#24153)
+- f222d0a test(route/nhentai)：恢复 v2 API feed 测试 (#24151)
+-ghcr.io/diygod/rsshub:f4e6c4d149f0dcebdec4ee7b2d881e58abd88f79
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-Source commit: 2f79f11ed5436fb75dbb8b4b7c916d5954269f24
+Source commit: f4e6c4d149f0dcebdec4ee7b2d881e58abd88f79
 
-Changes since v2026.12.4-8814.gf6e5d85:
-- 2f79f11 fix(route/wmpvp): keep news without tags in the feed
+Changes since v2026.12.6-8825.ga9947d0:
+- f4e6c4d fix(route/xueqiu): use www host for portfolio page (#24153)
+- f222d0a test(route/nhentai): restore the v2 API feed test (#24151)
 
 Published multi-platform images:
-- ghcr.io/diygod/rsshub:2f79f11ed5436fb75dbb8b4b7c916d5954269f24
-- ghcr.io/diygod/rsshub:chromium-bundled-2f79f11ed5436fb75dbb8b4b7c916d5954269f24
-- diygod/rsshub:2f79f11ed5436fb75dbb8b4b7c916d5954269f24
-- diygod/rsshub:chromium-bundled-2f79f11ed5436fb75dbb8b4b7c916d5954269f24
+- ghcr.io/diygod/rsshub:f4e6c4d149f0dcebdec4ee7b2d881e58abd88f79
+- ghcr.io/diygod/rsshub:chromium-bundled-f4e6c4d149f0dcebdec4ee7b2d881e58abd88f79
+- diygod/rsshub:f4e6c4d149f0dcebdec4ee7b2d881e58abd88f79
+- diygod/rsshub:chromium-bundled-f4e6c4d149f0dcebdec4ee7b2d881e58abd88f79
 
 Use these commit-specific image tags to reproduce this release. Daily Docker tags may be updated by subsequent builds.
 ```
@@ -4045,7 +4618,7 @@ Use these commit-specific image tags to reproduce this release. Daily Docker tag
 
 ---
 ### 📦 [gyroflow/gyroflow](https://github.com/gyroflow/gyroflow)
-`⭐ Stars: 9,805` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.7.1](https://github.com/gyroflow/gyroflow/releases/tag/v1.7.1) (2026-11-20)`
+`⭐ Stars: 9,819` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.7.1](https://github.com/gyroflow/gyroflow/releases/tag/v1.7.1) (2026-11-20)`
 
 > **简介**：使用陀螺仪数据进行视频稳定
 
@@ -4075,7 +4648,7 @@ Use these commit-specific image tags to reproduce this release. Daily Docker tag
 
 ---
 ### 📦 [lyswhut/lx-music-desktop](https://github.com/lyswhut/lx-music-desktop)
-`⭐ Stars: 55,986` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.12.7](https://github.com/lyswhut/lx-music-desktop/releases/tag/v2.12.7) (2026-11-28)`
+`⭐ Stars: 56,082` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.12.7](https://github.com/lyswhut/lx-music-desktop/releases/tag/v2.12.7) (2026-11-28)`
 
 > **简介**：一个基于 Electron 的音乐软件
 
@@ -4124,30 +4697,30 @@ MD5 (lx-music-desktop-2.12.7-arm64.dmg) = 3fe7e8a6754c08cf2
 
 ---
 ### 📦 [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp)
-`⭐ Stars: 212,739` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [2026.11.23](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.11.23) (2026-11-23)`
+`⭐ Stars: 213,528` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [2026.12.06](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.06) (2026-12-06)`
 
 > **简介**：功能丰富的命令行音频/视频下载器
 
 **💡 核心亮点更新 (中文)**：
 - **实用程序**
-- `find_xpath_attr`：[支持属性值中的引号](https://github.com/yt-dlp/yt-dlp/commit/1507b26936b46d8613b3df197184a1fa1530afac) ([#17857](https://github.com/yt-dlp/yt-dlp/issues/17857)) 作者：[doe1080](https://github.com/doe1080)
-- **arte**：[修复字幕提取](https://github.com/yt-dlp/yt-dlp/commit/49b0a3fc79cc2a430abc7880855906346484685d) ([#17675](https://github.com/yt-dlp/yt-dlp/issues/17675)) [BlackBadPinguin](https://github.com/BlackBadPinguin)
+- [弃用 `encodeArgument`](https://github.com/yt-dlp/yt-dlp/commit/7b9efbd9a908c2fb4ea983bc5ebb69bcde9c3f35) ([#17621](https://github.com/yt-dlp/yt-dlp/issues/17621)) [doe1080](https://github.com/doe1080)
+- [弃用`long_to_bytes`和`bytes_to_long`](https://github.com/yt-dlp/yt-dlp/commit/c07411aa7533f96c5d7a31aeb16d92fdfc91022d) ([#17630](https://github.com/yt-dlp/yt-dlp/issues/17630)) 作者：[doe1080](https://github.com/doe1080)
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-[![Installation](https://img.shields.io/badge/-Which%20file%20to%20download%3F-white.svg?style=for-the-badge)](https://github.com/yt-dlp/yt-dlp#installation "Installation instructions") [![Discord](https://img.shields.io/discord/807245652072857610?color=blue&labelColor=555555&label=&logo=discord&style=for-the-badge)](https://discord.gg/H5MNcFW63r "Discord") [![Donate](https://img.shields.io/badge/_-Donate-red.svg?logo=githubsponsors&labelColor=555555&style=for-the-badge)](https://github.com/yt-dlp/yt-dlp/blob/master/Maintainers.md#maintainers "Donate") [![Documentation](https://img.shields.io/badge/-Docs-brightgreen.svg?style=for-the-badge&logo=GitBook&labelColor=555555)](https://github.com/yt-dlp/yt-dlp/tree/2026.11.23#readme "Documentation") [![Nightly](https://img.shields.io/badge/Nightly%20builds-purple.svg?style=for-the-badge)](https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest "Nightly builds") [![Master](https://img.shields.io/badge/Master%20builds-lightblue.svg?style=for-the-badge)](https://github.com/yt-dlp/yt-dlp-master-builds/releases/latest "Master builds")
+[![Installation](https://img.shields.io/badge/-Which%20file%20to%20download%3F-white.svg?style=for-the-badge)](https://github.com/yt-dlp/yt-dlp#installation "Installation instructions") [![Discord](https://img.shields.io/discord/807245652072857610?color=blue&labelColor=555555&label=&logo=discord&style=for-the-badge)](https://discord.gg/H5MNcFW63r "Discord") [![Donate](https://img.shields.io/badge/_-Donate-red.svg?logo=githubsponsors&labelColor=555555&style=for-the-badge)](https://github.com/yt-dlp/yt-dlp/blob/master/Maintainers.md#maintainers "Donate") [![Documentation](https://img.shields.io/badge/-Docs-brightgreen.svg?style=for-the-badge&logo=GitBook&labelColor=555555)](https://github.com/yt-dlp/yt-dlp/tree/2026.12.06#readme "Documentation") [![Nightly](https://img.shields.io/badge/Nightly%20builds-purple.svg?style=for-the-badge)](https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest "Nightly builds") [![Master](https://img.shields.io/badge/Master%20builds-lightblue.svg?style=for-the-badge)](https://github.com/yt-dlp/yt-dlp-master-builds/releases/latest "Master builds")
 
 #### A description of the various files is in the [README](https://github.com/yt-dlp/yt-dlp#release-files)
 
-The zipimport Unix executable and release tarball contain code licensed under ISC and MIT. The PyInstaller-bundled executables are subject to these and other licenses, all of which are compiled in [THIRD_PARTY_LICENSES.txt](https://github.com/yt-dlp/yt-dlp/blob/6f73a8d1664a58cdef8c25f01ffb5a
+The zipimport Unix executable and release tarball contain code licensed under ISC and MIT. The PyInstaller-bundled executables are subject to these and other licenses, all of which are compiled in [THIRD_PARTY_LICENSES.txt](https://github.com/yt-dlp/yt-dlp/blob/8e2116f51251506f0f041f089695a3
 ```
 </details>
 
 ---
 ### 📦 [obsproject/obs-studio](https://github.com/obsproject/obs-studio)
-`⭐ Stars: 80,479` &nbsp;|&nbsp; `💻 语言: C` &nbsp;|&nbsp; `🏷️ 最新版本: [33.0.3](https://github.com/obsproject/obs-studio/releases/tag/33.0.3) (2026-11-22)`
+`⭐ Stars: 80,657` &nbsp;|&nbsp; `💻 语言: C` &nbsp;|&nbsp; `🏷️ 最新版本: [33.0.3](https://github.com/obsproject/obs-studio/releases/tag/33.0.3) (2026-11-22)`
 
 > **简介**：OBS Studio - 用于直播和屏幕录制的免费开源软件
 
@@ -4191,7 +4764,7 @@ The zipimport Unix executable and release tarball contain code licensed under IS
 
 ---
 ### 📦 [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon)
-`⭐ Stars: 5,679` &nbsp;|&nbsp; `💻 语言: CSS` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.2.0](https://github.com/jerrykuku/luci-theme-argon/releases/tag/v3.2.0) (2026-11-24)`
+`⭐ Stars: 5,690` &nbsp;|&nbsp; `💻 语言: CSS` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.2.0](https://github.com/jerrykuku/luci-theme-argon/releases/tag/v3.2.0) (2026-11-24)`
 
 > **简介**：Argon 是一个干净整洁的 OpenWrt LuCI 主题，允许用户使用图像或视频自定义其登录界面。   它还支持明暗模式自动和手动切换。
 
@@ -4233,7 +4806,7 @@ From v3.1.0 or later, open **System → Argon Config → Theme updates** to chec
 
 ---
 ### 📦 [LibreELEC/LibreELEC.tv](https://github.com/LibreELEC/LibreELEC.tv)
-`⭐ Stars: 2,883` &nbsp;|&nbsp; `💻 语言: Makefile` &nbsp;|&nbsp; `🏷️ 最新版本: [12.95.1](https://github.com/LibreELEC/LibreELEC.tv/releases/tag/12.95.1) (2026-11-14)`
+`⭐ Stars: 2,885` &nbsp;|&nbsp; `💻 语言: Makefile` &nbsp;|&nbsp; `🏷️ 最新版本: [12.95.1](https://github.com/LibreELEC/LibreELEC.tv/releases/tag/12.95.1) (2026-11-14)`
 
 > **简介**：刚好够 KODI 运行的操作系统
 
@@ -4242,7 +4815,7 @@ From v3.1.0 or later, open **System → Argon Config → Theme updates** to chec
 
 ---
 ### 📦 [agalwood/Motrix](https://github.com/agalwood/Motrix)
-`⭐ Stars: 59,162` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.2](https://github.com/agalwood/Motrix/releases/tag/v2.5.2) (2026-12-02)`
+`⭐ Stars: 59,266` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.2](https://github.com/agalwood/Motrix/releases/tag/v2.5.2) (2026-12-02)`
 
 > **简介**：功能齐全的下载管理器。
 
@@ -4276,7 +4849,7 @@ The yt-dlp extractor is opt-in and requires a work
 
 ---
 ### 📦 [subhra74/xdm](https://github.com/subhra74/xdm)
-`⭐ Stars: 9,038` &nbsp;|&nbsp; `💻 语言: Kotlin` &nbsp;|&nbsp; `🏷️ 最新版本: [9.0.12](https://github.com/subhra74/xdm/releases/tag/9.0.12) (2026-11-22)`
+`⭐ Stars: 9,080` &nbsp;|&nbsp; `💻 语言: Kotlin` &nbsp;|&nbsp; `🏷️ 最新版本: [9.0.12](https://github.com/subhra74/xdm/releases/tag/9.0.12) (2026-11-22)`
 
 > **简介**：自 2013 年以来，快速、可靠的下载加速器和视频下载器
 
@@ -4310,297 +4883,10 @@ The yt-dlp extractor is opt-in and requires a work
 
 ---
 
-## <span id="-实用开源精选">📦 实用开源精选</span>
-
-### 📦 [Reukix/Reloc](https://github.com/Reukix/Reloc)
-`⭐ Stars: 4,789` &nbsp;|&nbsp; `💻 语言: Swift` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.7](https://github.com/Reukix/Reloc/releases/tag/v1.0.7) (2026-11-29)`
-
-> **简介**：iOS配件级定位模拟器(iAP2 / MFi-v3 / NMEA)
-
-**💡 核心亮点更新 (中文)**：
-- **内部地图方向箭头跟随**：Apple 地图与自绘瓦片地图（OSM / ArcGIS / 卫星）在轨迹模拟、虚拟摇杆及中段起跑预览时自动切换为可旋转方向箭头标点，实时随轨迹前进航向旋转（Apple 地图双指旋转视角时同步保持方向锁定）。
-- **手绘轨迹支持续画与分段撤销**：单指画完一节后支持保留绘图态，双指平移或缩放地图后可从蓝色终点磁吸续接下一节（靠近最初绿色起点松手自动闭合绕圈），退出绘图后也提供独立「续画」入口，撤销升级为最多 20 层分段撤销栈。
-- **轨迹模拟自由调节配速**：步行与跑步模式下支持按配速（步进 `5s/km`）直接滑动及 `-` / `+` 微调；点击配速或速度胶囊可在模拟前与模拟中途实时打开自由配速面板，支持精确到 1 秒的「分 / 秒」调节、常用配速一键切换及 `km/h` 直接输入。
-
-<details>
-<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
-
-```markdown
-## Reloc v1.0.7
-
-### 更新
-
-- **内部地图方向箭头跟随**：Apple 地图与自绘瓦片地图（OSM / ArcGIS / 卫星）在轨迹模拟、虚拟摇杆及中段起跑预览时自动切换为可旋转方向箭头标点，实时随轨迹前进航向旋转（Apple 地图双指旋转视角时同步保持方向锁定）。
-- **手绘轨迹支持续画与分段撤销**：单指画完一节后支持保留绘图态，双指平移或缩放地图后可从蓝色终点磁吸续接下一节（靠近最初绿色起点松手自动闭合绕圈），退出绘图后也提供独立「续画」入口，撤销升级为最多 20 层分段撤销栈。
-- **轨迹模拟自由调节配速**：步行与跑步模式下支持按配速（步进 `5s/km`）直接滑动及 `-` / `+` 微调；点击配速或速度胶囊可在模拟前与模拟中途实时打开自由配速面板，支持精确到 1 秒的「分 / 秒」调节、常用配速一键切换及 `km/h` 直接输入。
-- **页面内一键切换预设路线**：轨迹卡片新增横向已保存预设快捷栏，一键切换已保存路线及对应配速、循环与停靠目标配置，标题栏右侧新增独立书签按钮快速保存当前路线。
-- **拟真卫星遥测与 EGM96 大地水准面**：在 `$GPGGA` / `$GPRMC` 报文中引入随时间自然缓慢波动的卫星数、HDOP、微漂移速度/航向与内置 EGM96 全球大地水准面起伏值，并新增 Stash 防回弹代理规则支持。
-- **新增阿拉伯语支持与动态 RTL 排版**：新增完整阿拉伯语（`ar`）界面与系统权限本地化（现共支持 6 种语言），修复阿拉伯语与其他语言动态切换后界面及画中画引导页未及时反转排版方向的问题；同步提供中 / 英 / 日 / 阿四语 README 与完整常见问题说明。
-
----
-
-### What's New
-
-- **Directional Heading Arrow on Internal Maps**: Both Apple Maps and custom Web Mercator tile maps (OSM / ArcGIS / Satellite) now switch to a smoothly rotating directional arrow puck during trajectory simulation, joystick roaming, and mid-route start previews, staying aligned with movement bearing (including when rotating Apple Maps).
-- **Freehand Stroke Continuation & Multi-Segment Undo**: Stay in drawing mode after finishing a stroke to pan/zoom with two fingers and magnetically continue drawing from the blue tail dot (or return to the green start dot to close a loop), plus a dedicated Continue button on the route card and a 20-step segment undo stack.
-- **Free Pace & Speed Adjustment**: Walking and running mode
-```
-</details>
-
----
-### 📦 [a3974892-cmd/wakeloom](https://github.com/a3974892-cmd/wakeloom)
-`⭐ Stars: 62` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.21.5](https://github.com/a3974892-cmd/wakeloom/releases/tag/v1.21.5) (2026-11-09)`
-
-> **简介**：暂无项目描述
-
-**💡 核心亮点更新 (中文)**：
-- 修复旧用户更新后的桌面图标：刷新 Windows 的旧 EXE 图标缓存，将指向当前程序的桌面快捷方式更新为 W 图标，保留启动目标与参数。
-- 仅发布 Windows；保留 Colab 本地和网关模式，不包含已撤回的 Kaggle 接入。
-- AI 对话新增代码块复制、双方消息时间及上下文整理，保留近期完整问答和失败反馈，显示实际带入的历史、附件与技能内容。
-
-<details>
-<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
-
-```markdown
-- 修复旧用户更新后的桌面图标：刷新 Windows 的旧 EXE 图标缓存，将指向当前程序的桌面快捷方式更新为 W 图标，保留启动目标与参数。
-- 仅发布 Windows；保留 Colab 本地和网关模式，不包含已撤回的 Kaggle 接入。
-- AI 对话新增代码块复制、双方消息时间及上下文整理，保留近期完整问答和失败反馈，显示实际带入的历史、附件与技能内容。
-- 附件可按内容读取 APK、EXE 等程序文件的静态结构和文字；不会执行上传程序，不代表模型能读取所有二进制内容。
-- 为已接入的 Qwen3.8、DeepSeek-R1-70B-Q5 增加可选自动执行：文件、终端与独立浏览器工具，检查执行结果，阻止重复失败，暂停求助并在补充后继续。用户须单独开启；实际执行效果取决于模型。
-- 自动执行日志支持收起、隐藏和调整高度；任务设置窗口不会因点击背景误关闭。
-- 新增独立的 Qwen 1M 纯文字实验配置，修正运行时上下文对齐校验；不修改原有文字/视觉配置。需要足够的 GPU 和内存，1M 长输入效果仍待实际验证。
-- 改善大模型导入的磁盘占用与容量检查；在校验完成后复用已下载文件，保留失败回退和空间保护。
-- 本地 GPU 申请使用独立超时及 HTTP/1.1 兼容连接；网络断开后查询同一次申请，避免盲目重发，增加诊断信息。不能改变 Colab 的账户限制或 GPU 库存。
-- 桌面更新保留现有设置、聊天、附件和技能；自动执行与界面改进无需重新部署正常运行的网关。需要新启动套件或 1M 配置的网关用户请按配套说明单独升级。
-```
-</details>
-
----
-### 📦 [storytold/craft-anything](https://github.com/storytold/craft-anything)
-`⭐ Stars: 48,240` &nbsp;|&nbsp; `💻 语言: Rust` &nbsp;|&nbsp; `🏷️ 最新版本: [v0.6.1](https://github.com/storytold/craft-anything/releases/tag/v0.6.1) (2026-11-12)`
-
-> **简介**：制作任何东西：了解任何软件的工作原理，并制作自己的软件。
-
-**💡 核心亮点更新 (中文)**：
-* 通过 https://github.com/storytold/craft-anything/pull/1348 将 Mach-O 零填充部分保留在文件支持的部分数据 (R3.12) 之外
-* 在填充添加的 SQLite 列（R3.12）时读取小数位分隔符 https://github.com/storytold/craft-anything/pull/1318
-* 在报告 Rust 依赖项 (R3.12) 之前验证 Cargo 包版本：https://github.com/storytold/craft-anything/pull/1329
-
-<details>
-<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
-
-```markdown
-## What's Changed
-* Keep Mach-O zero-fill sections out of file-backed section data (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/1348
-* Read decimal digit separators when filling added SQLite columns (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/1318
-* Verify Cargo package versions before reporting Rust dependencies (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/1329
-* Read the Swift standard type SQ as Equatable (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1350
-* Let a Deep build through Claude Code start subagents again (R2.2, #1105) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1351
-* Decode Swift protocols named in a protocol list (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1353
-* Read the kind letter of Swift addressors (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1354
-* Name the right generic parameter in Swift associated types (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1355
-* Name Swift allocating initialisers init outside classes (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1356
-* Keep parentheses around Swift optional function types (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/1357
-* Decode Swift enum case symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/p
-```
-</details>
-
----
-### 📦 [kenzok8/compile-package](https://github.com/kenzok8/compile-package)
-`⭐ Stars: 165` &nbsp;|&nbsp; `💻 语言: Shell` &nbsp;|&nbsp; `🏷️ 最新版本: [2026.12.04-14/43_aarch64_cortex-a76](https://github.com/kenzok8/compile-package/releases/tag/2026.12.04-14/43_aarch64_cortex-a76) (2026-12-04)`
-
-> **简介**：small-package仓库，每日更新插件编译
-
-**💡 核心亮点更新 (中文)**：
-定时更新插件，推送发布 💤:
-
-[下载链接] (https://dllkids.xyz/packages/aarch64_cortex-a76/)
-
-<details>
-<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
-
-```markdown
-定时更新插件，推送发布 💤:
-
-[下载链接] (https://dllkids.xyz/packages/aarch64_cortex-a76/)
-```
-</details>
-
----
-### 📦 [jxxghp/MoviePilot](https://github.com/jxxghp/MoviePilot)
-`⭐ Stars: 12,225` &nbsp;|&nbsp; `💻 语言: Python` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.3.0](https://github.com/jxxghp/MoviePilot/releases/tag/v3.3.0) (2026-12-02)`
-
-> **简介**：NAS媒体库自动化管理工具
-
-**💡 核心亮点更新 (中文)**：
-- **多实例存储**：同类存储可配置多个独立实例；下载、整理、监控、刮削和工作流按选定账号执行，同时兼容原有配置与插件。
-- **个人 MCP API 密钥**：个人资料页可创建和管理专属密钥，并设置只读权限与访问范围；调用实时遵循用户权限，同时增加来源校验和限流。
-- **媒体服务器播放**：章节预览支持代理缩略图；个人绑定账号用于播放记录和媒体库访问，代理播放跨 302 跳转仍会传递浏览器标识，提升不同服务端的兼容性。
-
-<details>
-<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
-
-```markdown
-## 本次更新内容
-
-- **多实例存储**：同类存储可配置多个独立实例；下载、整理、监控、刮削和工作流按选定账号执行，同时兼容原有配置与插件。
-- **个人 MCP API 密钥**：个人资料页可创建和管理专属密钥，并设置只读权限与访问范围；调用实时遵循用户权限，同时增加来源校验和限流。
-- **媒体服务器播放**：章节预览支持代理缩略图；个人绑定账号用于播放记录和媒体库访问，代理播放跨 302 跳转仍会传递浏览器标识，提升不同服务端的兼容性。
-- **音乐整理**：艺人名规范化更稳妥地处理括号别名；整专整理保留每首曲目的标题、曲序和碟号，避免专辑信息覆盖单曲标签。
-- **界面体验**：个人信息页新增 MCP 密钥管理，统一海报卡片在轮播和网格视图中的尺寸，并修复浅色底栏可读性、存储卡片删除和密钥弹窗样式。
-- **流程稳定性**：修复订阅删除后残留活动的问题；工作流分享缓存支持多条记录并设置过期时间。
-
-## 完整变更记录
-
-- fix(subscription): 回收无归属订阅活动并修复完成与删除竞态 by @wikrin ([b66843f](https://github.com/jxxghp/MoviePilot/commit/b66843f77d3abaccb9b778e13c40436294c5f6c6))
-- style(subscription): 调整活动清理测试的导入顺序 by @wikrin ([72ca082](https://github.com/jxxghp/MoviePilot/commit/72ca082bd7d16457707b02e8c983e6a58e6faf1f))
-- feat(auth): default official native passkey origins and expose status reasons by @jxxghp ([4e6820e](https://github.com/jxxghp/MoviePilot/commit/4e6820eb01a0a6ac703cd8d4748160330a243298))
-- fix(auth): 支持管理员确认原生通行密钥实例入口 by @jxxghp ([64bf681](https://github.com/jxxghp/MoviePilot/commit/64bf6812d8387edca15f3d15723d2f7a7963fc2c))
-- fix(auth): 按需加载原生认证入口策略保持启动预算 by @jxxghp ([06ec27b](https://github.com/jxxghp/MoviePilot/commit/06ec27bdf167dfca7e73c98bef4a719a2aa56772))
-- fix(server): add 60s ttl and multi-entry cache for workflow shares (#7699) (#7701) by @Gaoshou101 ([b3dc12c](https://github.com/jxxghp/MoviePilot/commit/b3dc12cfa7b71676983c3a2dcc12449dd64bba6f))
-- fix(mediaserver): 正在观看与媒体库列表严格使用个人绑定令牌 by @jxxghp ([bd525bc](https://github.com/jxxghp/MoviePilot/commit/bd525bc
-```
-</details>
-
----
-### 📦 [zbezj/HEU_KMS_Activator](https://github.com/zbezj/HEU_KMS_Activator)
-`⭐ Stars: 44,732` &nbsp;|&nbsp; `💻 语言: Other` &nbsp;|&nbsp; `🏷️ 最新版本: [65.0.1](https://github.com/zbezj/HEU_KMS_Activator/releases/tag/65.0.1) (2026-12-01)`
-
-> **简介**：暂无项目描述
-
-**💡 核心亮点更新 (中文)**：
-更新日志：
-[2026.12.01] v65.0.1 更新说明：
-   1.修复将Office正式版识别成Preview版本的问题。
-   2.修复报错array variable的问题。
-
-   HEU_KMS_Activator_v65.0.1.exe
-   MD5: A9452CD89BAE4B0B5C215D119CFD51DE
-   SHA1: E64D035A49A34F9B8B5BD988BBB6E8545A3543D1
-   SHA256: B5888345E28
-
-<details>
-<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
-
-```markdown
-更新日志：
-[2026.12.01] v65.0.1 更新说明：
-   1.修复将Office正式版识别成Preview版本的问题。
-   2.修复报错array variable的问题。
-
-   HEU_KMS_Activator_v65.0.1.exe
-   MD5: A9452CD89BAE4B0B5C215D119CFD51DE
-   SHA1: E64D035A49A34F9B8B5BD988BBB6E8545A3543D1
-   SHA256: B5888345E288C6B592DA0DE6940E7ACC74BF86E977DA62831EB0EC2DA00F1ECF
-   
-[2026.11.25] v65.0.0 更新说明：
-   1.增强Office许可证残留清理的逻辑，避免激活后弹出"检查此设备许可证状态时出现问题"的横幅提示。
-   2.新增了一张壁纸。
-   3.修复了一些文字描述性错误。
-   
-   文件:HEU_KMS_Activator_v65.0.0.exe
-   MD5: EC18EA33A9DDCE1D70FFB1E661D2AB67
-   SHA1: 732EE8486ECB51921220B560A1B86CBAD79F95A8
-   SHA256: 721349E5FA4D32694F73053088259D0B7CCE4D84AEB667E2194D49F78EFA8E4C
-
-解压密码：HEU168
-微信公众号：HEU168
-备用公众号：heu168yyds
-```
-</details>
-
----
-### 📦 [LibreDWG/libredwg](https://github.com/LibreDWG/libredwg)
-`⭐ Stars: 1,696` &nbsp;|&nbsp; `💻 语言: C` &nbsp;|&nbsp; `🏷️ 最新版本: [0.15](https://github.com/LibreDWG/libredwg/releases/tag/0.15) (2026-11-28)`
-
-> **简介**：libredwg 的官方镜像。带有 CI 挂钩和夜间发布。公关没问题
-
-**💡 核心亮点更新 (中文)**：
-主要功能发布。
-
-现在支持编码到所有版本和所有 DXF 往返且没有 ODA 错误。
-许多其他安全性和错误修复。
-dwg2SVG 和 dwg2ps 现已弃用，请改用新的 dwgplot。
-我们现在使用 mmap 作为输入文件
-
-<details>
-<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
-
-```markdown
-A major feature release.
-
-Encoding to all versions and all DXF roundtrips without ODA errors are now supported.
-Many other security and bugfixes.
-dwg2SVG and dwg2ps are now deprecated, use the new dwgplot instead.
-We use now mmap for input files.
-Big-endian support.
-See https://www.gnu.org/software/libredwg/ and [NEWS](https://github.com/LibreDWG/libredwg/blob/0.15/NEWS)
-
-Here are the compressed sources:
-http://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.gz (21MB)
-http://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.xz (11MB)
-
-Here are the GPG detached signatures[*]:
-http://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.gz.sig
-http://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.xz.sig
-
-Use a mirror for higher download bandwidth:
-https://www.gnu.org/order/ftp.html
-
-Here are for now all the sources and binaries:
-https://github.com/LibreDWG/libredwg/releases/tag/0.15
-
-Here are the SHA256 checksums:
-```
-916801cc25e5a549ce3d64819c5e37d50e326169294783284d4b03a354cf5bee  libredwg-0.15.tar.gz
-fa24ad4798fcb68ac3432bc6658f037a58d094bde764fa2ca32d86a25266b48d  libredwg-0.15.tar.xz
-d1470a554df855d6adc6423e6e6dc564ff1ac64506d552c34816ce6b454e23da  libredwg-0.15-win64.zip
-4d7569af124021fa510cf6c0549922f8f0c0fb202389015ed9e516ce20356c46  libredwg-0.15-win32.zip
-```
-
-[*] Use a .sig file to verify that the corresponding file (without the
-.sig suffix) is intact. First, be sure to download both the .sig file
-and the corresponding tarball. Then, run a command like this:
-```
-</details>
-
----
-### 📦 [sandboxie-plus/Sandboxie](https://github.com/sandboxie-plus/Sandboxie)
-`⭐ Stars: 20,210` &nbsp;|&nbsp; `💻 语言: C++` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.19.1](https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1) (2026-11-21)`
-
-> **简介**：Sandboxie Plus 和 Classic
-
-**💡 核心亮点更新 (中文)**：
-![0 5 5](https://user-images.githubusercontent.com/3890945/105014988-575cb680-5a41-11eb-90d5-d942d28184b2.png)
-
-发行说明
-
-Sandboxie-Plus 1.19.1 在 SandMan 中引入了人工智能辅助故障排除。新的“使用 AI 代理进行故障排除”工具库
-
-<details>
-<summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
-
-```markdown
-![0 5 5](https://user-images.githubusercontent.com/3890945/105014988-575cb680-5a41-11eb-90d5-d942d28184b2.png)
-
-### Release Notes
-
-Sandboxie-Plus 1.19.1 introduces AI-assisted troubleshooting in SandMan. The new “Troubleshoot with an AI Agent” toolbar button lets you connect an MCP-compatible AI client to investigate a sandbox issue. The feature is off by default and uses a local named pipe with a one-time pairing code. SandMan shows you the exact configuration changes or commands the agent proposes and asks for approval each time. You can review the session history and choose whether to submit an issue report with the agent’s findings and a log of the actions taken.
-
-This release fixes two performance problems. Sandboxed applications that frequently look up localized strings or resources could suffer severe slowdowns, including frame rate drops in games. Those lookups now benefit from Windows’ cached language settings again. Sandboxie also removes a configuration locking bottleneck that forced concurrent process launches to wait on one another.
-
-Sandbox border labels can now appear on any of the four window edges. A dedicated Box Border tab lets you choose the font, position and text orientation. The built-in INI editors gain optional line numbers and Ctrl+G navigation, and the new CustomProcessCommandLine setting lets you conditionally add, remove or replace arguments when launching a sandboxed process.
-
-Version 1.19.1 also restores Windows 7 compatibility after a
-```
-</details>
-
----
-
 ## <span id="-网络与代理技术">🌐 网络与代理技术</span>
 
 ### 📦 [AdguardTeam/AdGuardHome](https://github.com/AdguardTeam/AdGuardHome)
-`⭐ Stars: 39,055` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.1](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.1) (2026-12-02)`
+`⭐ Stars: 39,119` &nbsp;|&nbsp; `💻 语言: TypeScript` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.0.1](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.1) (2026-12-02)`
 
 > **简介**：网络范围内的广告和跟踪器阻止 DNS 服务器
 
@@ -4651,7 +4937,7 @@ See also the [v1.0.1 GitHub milestone][ms-v1.0.1].
 
 ---
 ### 📦 [SagerNet/sing-box](https://github.com/SagerNet/sing-box)
-`⭐ Stars: 40,572` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.14.7](https://github.com/SagerNet/sing-box/releases/tag/v1.14.7) (2026-12-01)`
+`⭐ Stars: 40,667` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v1.14.8](https://github.com/SagerNet/sing-box/releases/tag/v1.14.8) (2026-12-06)`
 
 > **简介**：通用代理平台
 
@@ -4670,26 +4956,26 @@ See also the [v1.0.1 GitHub milestone][ms-v1.0.1].
 
 ---
 ### 📦 [sub-store-org/Sub-Store](https://github.com/sub-store-org/Sub-Store)
-`⭐ Stars: 11,041` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [2.44.39](https://github.com/sub-store-org/Sub-Store/releases/tag/2.44.39) (2026-12-03)`
+`⭐ Stars: 11,058` &nbsp;|&nbsp; `💻 语言: JavaScript` &nbsp;|&nbsp; `🏷️ 最新版本: [2.44.41](https://github.com/sub-store-org/Sub-Store/releases/tag/2.44.41) (2026-12-06)`
 
 > **简介**：QX、Loon、Surge、Stash、Egern 和 Shadowrocket 的高级订阅管理器！
 
 **💡 核心亮点更新 (中文)**：
-* feat: Loon XHTTP alpn 逻辑优化 ([838bf24](https://github.com/sub-store-org/Sub-Store/commit/838bf24))
+* fix: 修复 mihomo VLESS 下行 REALITY ([1c9b036](https://github.com/sub-store-org/Sub-Store/commit/1c9b036))
 
 <details>
 <summary>🔍 点击展开查看官方原版 Release 说明 (Raw Notes)</summary>
 
 ```markdown
-## <small>2.44.39 (2026-12-03)</small>
+## <small>2.44.41 (2026-12-06)</small>
 
-* feat: Loon XHTTP alpn 逻辑优化 ([838bf24](https://github.com/sub-store-org/Sub-Store/commit/838bf24))
+* fix: 修复 mihomo VLESS 下行 REALITY ([1c9b036](https://github.com/sub-store-org/Sub-Store/commit/1c9b036))
 ```
 </details>
 
 ---
 ### 📦 [enfein/mieru](https://github.com/enfein/mieru)
-`⭐ Stars: 2,847` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.40.0](https://github.com/enfein/mieru/releases/tag/v3.40.0) (2026-11-23)`
+`⭐ Stars: 2,852` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v3.40.0](https://github.com/enfein/mieru/releases/tag/v3.40.0) (2026-11-23)`
 
 > **简介**：mieru is a socks5 / HTTP / HTTPS proxy to bypass censorship. 見える是一款 socks5 / HTTP / HTTPS 网络代理翻墙工具。
 
@@ -4725,7 +5011,7 @@ See also the [v1.0.1 GitHub milestone][ms-v1.0.1].
 
 ---
 ### 📦 [v2rayA/v2rayA](https://github.com/v2rayA/v2rayA)
-`⭐ Stars: 15,930` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.17](https://github.com/v2rayA/v2rayA/releases/tag/v2.5.17) (2026-12-03)`
+`⭐ Stars: 15,943` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [v2.5.17](https://github.com/v2rayA/v2rayA/releases/tag/v2.5.17) (2026-12-03)`
 
 > **简介**：一个基于 Xray 的核心的 Web 客户端，在 Linux、Windows 和 macOS 上具有全局透明代理。
 
@@ -4756,7 +5042,7 @@ See also the [v1.0.1 GitHub milestone][ms-v1.0.1].
 
 ---
 ### 📦 [HyNetworks/hysteria](https://github.com/HyNetworks/hysteria)
-`⭐ Stars: 23,304` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [app/v2.14.0](https://github.com/HyNetworks/hysteria/releases/tag/app/v2.14.0) (2026-11-15)`
+`⭐ Stars: 23,331` &nbsp;|&nbsp; `💻 语言: Go` &nbsp;|&nbsp; `🏷️ 最新版本: [app/v2.14.0](https://github.com/HyNetworks/hysteria/releases/tag/app/v2.14.0) (2026-11-15)`
 
 > **简介**：Hysteria 是一款功能强大、速度快如闪电且抗审查的开源代理软件
 
@@ -4788,7 +5074,7 @@ See also the [v1.0.1 GitHub milestone][ms-v1.0.1].
 
 ---
 ### 📦 [Anankke/SSPanel-UIM](https://github.com/Anankke/SSPanel-UIM)
-`⭐ Stars: 10,445` &nbsp;|&nbsp; `💻 语言: PHP` &nbsp;|&nbsp; `🏷️ 最新版本: [26.3.0](https://github.com/Anankke/SSPanel-UIM/releases/tag/26.3.0) (2026-11-13)`
+`⭐ Stars: 10,451` &nbsp;|&nbsp; `💻 语言: PHP` &nbsp;|&nbsp; `🏷️ 最新版本: [26.3.0](https://github.com/Anankke/SSPanel-UIM/releases/tag/26.3.0) (2026-11-13)`
 
 > **简介**：多用途代理服务管理系统
 
@@ -4823,7 +5109,7 @@ Upgrade from 26.2.0 with `bash update.sh release 26.3.0 2025073100`. No schema c
 
 ---
 ### 📦 [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat)
-`⭐ Stars: 21,173` &nbsp;|&nbsp; `💻 语言: Other` &nbsp;|&nbsp; `🏷️ 最新版本: [202612032204](https://github.com/Loyalsoldier/v2ray-rules-dat/releases/tag/202612032204) (2026-12-03)`
+`⭐ Stars: 21,196` &nbsp;|&nbsp; `💻 语言: Other` &nbsp;|&nbsp; `🏷️ 最新版本: [202612062204](https://github.com/Loyalsoldier/v2ray-rules-dat/releases/tag/202612062204) (2026-12-06)`
 
 > **简介**：🦄 🎃 👻 V2Ray 路由规则文件加强版，可代替 V2Ray 官方 geoip.dat 和 geosite.dat，适用于 V2Ray、Xray-core、mihomo(Clash-Meta)、hysteria、Trojan-Go 和 leaf。Enhanced edition of V2Ray rules dat files, applicable to V2Ray, Xray-core, mihomo(Clash-Meta), hysteria, Trojan-Go and leaf.
 
@@ -4832,7 +5118,7 @@ Upgrade from 26.2.0 with `bash update.sh release 26.3.0 2025073100`. No schema c
 
 ---
 ### 📦 [Openwrt-Passwall/openwrt-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall)
-`⭐ Stars: 10,047` &nbsp;|&nbsp; `💻 语言: Lua` &nbsp;|&nbsp; `🏷️ 最新版本: [26.12.1-1](https://github.com/Openwrt-Passwall/openwrt-passwall/releases/tag/26.12.1-1) (2026-12-01)`
+`⭐ Stars: 10,055` &nbsp;|&nbsp; `💻 语言: Lua` &nbsp;|&nbsp; `🏷️ 最新版本: [26.12.1-1](https://github.com/Openwrt-Passwall/openwrt-passwall/releases/tag/26.12.1-1) (2026-12-01)`
 
 > **简介**：暂无项目描述
 
@@ -4883,7 +5169,7 @@ apk add --allow-untrusted /path/to/package.apk
 
 ---
 ### 📦 [netchx/netch](https://github.com/netchx/netch)
-`⭐ Stars: 17,969` &nbsp;|&nbsp; `💻 语言: C#` &nbsp;|&nbsp; `🏷️ 最新版本: [2.1.4](https://github.com/netchx/netch/releases/tag/2.1.4) (2026-11-30)`
+`⭐ Stars: 17,973` &nbsp;|&nbsp; `💻 语言: C#` &nbsp;|&nbsp; `🏷️ 最新版本: [2.1.4](https://github.com/netchx/netch/releases/tag/2.1.4) (2026-11-30)`
 
 > **简介**：一个简单的代理客户端
 
@@ -4924,148 +5210,149 @@ apk add --allow-untrusted /path/to/package.apk
 ## 🛑 建议清理 / 放弃维护项目
 
 <details>
-<summary>⚠️ 点击展开已放弃维护或超过 1 年停更的仓库清单 (140 个)</summary>
+<summary>⚠️ 点击展开已放弃维护或超过 1 年停更的仓库清单 (141 个)</summary>
 
 | 仓库名称 | Stars | 状态说明 | 操作建议 |
 | :--- | :---: | :--- | :---: |
-| [remotely-save/remotely-save](https://github.com/remotely-save/remotely-save) | 8,383 | 超过 753 天无代码提交 | [进入取消 Star](https://github.com/remotely-save/remotely-save) |
-| [nexu-io/nexu](https://github.com/nexu-io/nexu) | 3,299 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/nexu-io/nexu) |
-| [cityflow-project/CityFlow](https://github.com/cityflow-project/CityFlow) | 1,037 | 超过 471 天无代码提交 | [进入取消 Star](https://github.com/cityflow-project/CityFlow) |
-| [facebookresearch/demucs](https://github.com/facebookresearch/demucs) | 10,434 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/facebookresearch/demucs) |
-| [fufankeji/DeepSeek-OCR-Web](https://github.com/fufankeji/DeepSeek-OCR-Web) | 569 | 超过 402 天无代码提交 | [进入取消 Star](https://github.com/fufankeji/DeepSeek-OCR-Web) |
-| [JimmyLv/awesome-nano-banana](https://github.com/JimmyLv/awesome-nano-banana) | 8,781 | 超过 451 天无代码提交 | [进入取消 Star](https://github.com/JimmyLv/awesome-nano-banana) |
-| [btjawa/BiliTools](https://github.com/btjawa/BiliTools) | 4,963 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/btjawa/BiliTools) |
-| [ehang-io/nps](https://github.com/ehang-io/nps) | 34,258 | 超过 918 天无代码提交 | [进入取消 Star](https://github.com/ehang-io/nps) |
-| [kkangert/kspider](https://github.com/kkangert/kspider) | 1,261 | 超过 837 天无代码提交 | [进入取消 Star](https://github.com/kkangert/kspider) |
-| [xenova/whisper-web](https://github.com/xenova/whisper-web) | 3,343 | 超过 793 天无代码提交 | [进入取消 Star](https://github.com/xenova/whisper-web) |
-| [shadowsocks/luci-app-shadowsocks](https://github.com/shadowsocks/luci-app-shadowsocks) | 1,147 | 超过 1285 天无代码提交 | [进入取消 Star](https://github.com/shadowsocks/luci-app-shadowsocks) |
-| [sinaptik-ai/pandas-ai](https://github.com/sinaptik-ai/pandas-ai) | 23,978 | 超过 401 天无代码提交 | [进入取消 Star](https://github.com/sinaptik-ai/pandas-ai) |
-| [adithya-s-k/marker-api](https://github.com/adithya-s-k/marker-api) | 979 | 超过 779 天无代码提交 | [进入取消 Star](https://github.com/adithya-s-k/marker-api) |
+| [remotely-save/remotely-save](https://github.com/remotely-save/remotely-save) | 8,391 | 超过 756 天无代码提交 | [进入取消 Star](https://github.com/remotely-save/remotely-save) |
+| [NanmiCoder/MediaCrawler](https://github.com/NanmiCoder/MediaCrawler) | 72,128 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/NanmiCoder/MediaCrawler) |
+| [nexu-io/nexu](https://github.com/nexu-io/nexu) | 3,297 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/nexu-io/nexu) |
+| [cityflow-project/CityFlow](https://github.com/cityflow-project/CityFlow) | 1,037 | 超过 474 天无代码提交 | [进入取消 Star](https://github.com/cityflow-project/CityFlow) |
+| [facebookresearch/demucs](https://github.com/facebookresearch/demucs) | 10,438 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/facebookresearch/demucs) |
+| [fufankeji/DeepSeek-OCR-Web](https://github.com/fufankeji/DeepSeek-OCR-Web) | 569 | 超过 405 天无代码提交 | [进入取消 Star](https://github.com/fufankeji/DeepSeek-OCR-Web) |
+| [JimmyLv/awesome-nano-banana](https://github.com/JimmyLv/awesome-nano-banana) | 8,779 | 超过 454 天无代码提交 | [进入取消 Star](https://github.com/JimmyLv/awesome-nano-banana) |
+| [btjawa/BiliTools](https://github.com/btjawa/BiliTools) | 4,960 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/btjawa/BiliTools) |
+| [ehang-io/nps](https://github.com/ehang-io/nps) | 34,260 | 超过 921 天无代码提交 | [进入取消 Star](https://github.com/ehang-io/nps) |
+| [kkangert/kspider](https://github.com/kkangert/kspider) | 1,260 | 超过 840 天无代码提交 | [进入取消 Star](https://github.com/kkangert/kspider) |
+| [xenova/whisper-web](https://github.com/xenova/whisper-web) | 3,344 | 超过 796 天无代码提交 | [进入取消 Star](https://github.com/xenova/whisper-web) |
+| [shadowsocks/luci-app-shadowsocks](https://github.com/shadowsocks/luci-app-shadowsocks) | 1,148 | 超过 1288 天无代码提交 | [进入取消 Star](https://github.com/shadowsocks/luci-app-shadowsocks) |
+| [sinaptik-ai/pandas-ai](https://github.com/sinaptik-ai/pandas-ai) | 23,980 | 超过 404 天无代码提交 | [进入取消 Star](https://github.com/sinaptik-ai/pandas-ai) |
+| [adithya-s-k/marker-api](https://github.com/adithya-s-k/marker-api) | 979 | 超过 782 天无代码提交 | [进入取消 Star](https://github.com/adithya-s-k/marker-api) |
 | [yuchannslv5/warpflare](https://github.com/yuchannslv5/warpflare) | 334 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/yuchannslv5/warpflare) |
-| [vvbbnn00/WARP-Clash-API](https://github.com/vvbbnn00/WARP-Clash-API) | 8,784 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/vvbbnn00/WARP-Clash-API) |
-| [chika0801/hysteria-install](https://github.com/chika0801/hysteria-install) | 178 | 超过 882 天无代码提交 | [进入取消 Star](https://github.com/chika0801/hysteria-install) |
-| [bohanwood/debi](https://github.com/bohanwood/debi) | 1,770 | 超过 372 天无代码提交 | [进入取消 Star](https://github.com/bohanwood/debi) |
-| [yeahwu/InstallOS](https://github.com/yeahwu/InstallOS) | 86 | 超过 1639 天无代码提交 | [进入取消 Star](https://github.com/yeahwu/InstallOS) |
+| [vvbbnn00/WARP-Clash-API](https://github.com/vvbbnn00/WARP-Clash-API) | 8,782 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/vvbbnn00/WARP-Clash-API) |
+| [chika0801/hysteria-install](https://github.com/chika0801/hysteria-install) | 178 | 超过 885 天无代码提交 | [进入取消 Star](https://github.com/chika0801/hysteria-install) |
+| [bohanwood/debi](https://github.com/bohanwood/debi) | 1,770 | 超过 375 天无代码提交 | [进入取消 Star](https://github.com/bohanwood/debi) |
+| [yeahwu/InstallOS](https://github.com/yeahwu/InstallOS) | 86 | 超过 1642 天无代码提交 | [进入取消 Star](https://github.com/yeahwu/InstallOS) |
 | [bulianglin/psub](https://github.com/bulianglin/psub) | 1,756 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/bulianglin/psub) |
-| [chatchat-space/Langchain-Chatchat](https://github.com/chatchat-space/Langchain-Chatchat) | 38,715 | 超过 388 天无代码提交 | [进入取消 Star](https://github.com/chatchat-space/Langchain-Chatchat) |
-| [lizongying/my-tv](https://github.com/lizongying/my-tv) | 31,956 | 超过 897 天无代码提交 | [进入取消 Star](https://github.com/lizongying/my-tv) |
-| [joevess/IPTV](https://github.com/joevess/IPTV) | 10,272 | 超过 702 天无代码提交 | [进入取消 Star](https://github.com/joevess/IPTV) |
-| [lecepin/WeChatVideoDownloader](https://github.com/lecepin/WeChatVideoDownloader) | 4,655 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/lecepin/WeChatVideoDownloader) |
-| [hiroi-sora/Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) | 49,207 | 超过 378 天无代码提交 | [进入取消 Star](https://github.com/hiroi-sora/Umi-OCR) |
-| [linexjlin/GPTs](https://github.com/linexjlin/GPTs) | 32,014 | 超过 798 天无代码提交 | [进入取消 Star](https://github.com/linexjlin/GPTs) |
-| [imDazui/Tvlist-awesome-m3u-m3u8](https://github.com/imDazui/Tvlist-awesome-m3u-m3u8) | 30,553 | 超过 384 天无代码提交 | [进入取消 Star](https://github.com/imDazui/Tvlist-awesome-m3u-m3u8) |
-| [lxfater/Awesome-GPTs](https://github.com/lxfater/Awesome-GPTs) | 1,155 | 超过 1108 天无代码提交 | [进入取消 Star](https://github.com/lxfater/Awesome-GPTs) |
-| [ClashDotNetFramework/experimental-clash](https://github.com/ClashDotNetFramework/experimental-clash) | 238 | 超过 1823 天无代码提交 | [进入取消 Star](https://github.com/ClashDotNetFramework/experimental-clash) |
-| [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge) | 21,811 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/zzzgydi/clash-verge) |
-| [ddgth/cf2dns](https://github.com/ddgth/cf2dns) | 5,218 | 超过 697 天无代码提交 | [进入取消 Star](https://github.com/ddgth/cf2dns) |
-| [zizifn/edgetunnel](https://github.com/zizifn/edgetunnel) | 9,360 | 超过 736 天无代码提交 | [进入取消 Star](https://github.com/zizifn/edgetunnel) |
-| [missuo/Hysteria2](https://github.com/missuo/Hysteria2) | 204 | 超过 827 天无代码提交 | [进入取消 Star](https://github.com/missuo/Hysteria2) |
-| [Misaka-blog/hysteria-install](https://github.com/Misaka-blog/hysteria-install) | 631 | 超过 959 天无代码提交 | [进入取消 Star](https://github.com/Misaka-blog/hysteria-install) |
-| [MatsuriDayo/nekoray](https://github.com/MatsuriDayo/nekoray) | 15,197 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/MatsuriDayo/nekoray) |
-| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | 28,802 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/blackmatrix7/ios_rule_script) |
-| [FranzKafkaYu/x-ui](https://github.com/FranzKafkaYu/x-ui) | 8,408 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/FranzKafkaYu/x-ui) |
-| [rwv/chinese-dos-games](https://github.com/rwv/chinese-dos-games) | 10,365 | 超过 848 天无代码提交 | [进入取消 Star](https://github.com/rwv/chinese-dos-games) |
-| [getumbrel/llama-gpt](https://github.com/getumbrel/llama-gpt) | 10,925 | 超过 954 天无代码提交 | [进入取消 Star](https://github.com/getumbrel/llama-gpt) |
-| [WangWenBin2017/OpenWrt-SSRPLUS](https://github.com/WangWenBin2017/OpenWrt-SSRPLUS) | 559 | 超过 641 天无代码提交 | [进入取消 Star](https://github.com/WangWenBin2017/OpenWrt-SSRPLUS) |
+| [chatchat-space/Langchain-Chatchat](https://github.com/chatchat-space/Langchain-Chatchat) | 38,722 | 超过 392 天无代码提交 | [进入取消 Star](https://github.com/chatchat-space/Langchain-Chatchat) |
+| [lizongying/my-tv](https://github.com/lizongying/my-tv) | 31,966 | 超过 900 天无代码提交 | [进入取消 Star](https://github.com/lizongying/my-tv) |
+| [joevess/IPTV](https://github.com/joevess/IPTV) | 10,267 | 超过 705 天无代码提交 | [进入取消 Star](https://github.com/joevess/IPTV) |
+| [lecepin/WeChatVideoDownloader](https://github.com/lecepin/WeChatVideoDownloader) | 4,654 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/lecepin/WeChatVideoDownloader) |
+| [hiroi-sora/Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) | 49,286 | 超过 381 天无代码提交 | [进入取消 Star](https://github.com/hiroi-sora/Umi-OCR) |
+| [linexjlin/GPTs](https://github.com/linexjlin/GPTs) | 32,013 | 超过 801 天无代码提交 | [进入取消 Star](https://github.com/linexjlin/GPTs) |
+| [imDazui/Tvlist-awesome-m3u-m3u8](https://github.com/imDazui/Tvlist-awesome-m3u-m3u8) | 30,581 | 超过 387 天无代码提交 | [进入取消 Star](https://github.com/imDazui/Tvlist-awesome-m3u-m3u8) |
+| [lxfater/Awesome-GPTs](https://github.com/lxfater/Awesome-GPTs) | 1,155 | 超过 1111 天无代码提交 | [进入取消 Star](https://github.com/lxfater/Awesome-GPTs) |
+| [ClashDotNetFramework/experimental-clash](https://github.com/ClashDotNetFramework/experimental-clash) | 238 | 超过 1826 天无代码提交 | [进入取消 Star](https://github.com/ClashDotNetFramework/experimental-clash) |
+| [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge) | 21,816 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/zzzgydi/clash-verge) |
+| [ddgth/cf2dns](https://github.com/ddgth/cf2dns) | 5,218 | 超过 700 天无代码提交 | [进入取消 Star](https://github.com/ddgth/cf2dns) |
+| [zizifn/edgetunnel](https://github.com/zizifn/edgetunnel) | 9,362 | 超过 740 天无代码提交 | [进入取消 Star](https://github.com/zizifn/edgetunnel) |
+| [missuo/Hysteria2](https://github.com/missuo/Hysteria2) | 204 | 超过 830 天无代码提交 | [进入取消 Star](https://github.com/missuo/Hysteria2) |
+| [Misaka-blog/hysteria-install](https://github.com/Misaka-blog/hysteria-install) | 631 | 超过 962 天无代码提交 | [进入取消 Star](https://github.com/Misaka-blog/hysteria-install) |
+| [MatsuriDayo/nekoray](https://github.com/MatsuriDayo/nekoray) | 15,191 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/MatsuriDayo/nekoray) |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | 28,795 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/blackmatrix7/ios_rule_script) |
+| [FranzKafkaYu/x-ui](https://github.com/FranzKafkaYu/x-ui) | 8,405 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/FranzKafkaYu/x-ui) |
+| [rwv/chinese-dos-games](https://github.com/rwv/chinese-dos-games) | 10,367 | 超过 851 天无代码提交 | [进入取消 Star](https://github.com/rwv/chinese-dos-games) |
+| [getumbrel/llama-gpt](https://github.com/getumbrel/llama-gpt) | 10,921 | 超过 957 天无代码提交 | [进入取消 Star](https://github.com/getumbrel/llama-gpt) |
+| [WangWenBin2017/OpenWrt-SSRPLUS](https://github.com/WangWenBin2017/OpenWrt-SSRPLUS) | 559 | 超过 644 天无代码提交 | [进入取消 Star](https://github.com/WangWenBin2017/OpenWrt-SSRPLUS) |
 | [prompt-engineering/click-prompt](https://github.com/prompt-engineering/click-prompt) | 2,383 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/prompt-engineering/click-prompt) |
-| [AutodeskAILab/Building-GAN](https://github.com/AutodeskAILab/Building-GAN) | 101 | 超过 1644 天无代码提交 | [进入取消 Star](https://github.com/AutodeskAILab/Building-GAN) |
-| [novicezk/midjourney-proxy](https://github.com/novicezk/midjourney-proxy) | 5,373 | 超过 487 天无代码提交 | [进入取消 Star](https://github.com/novicezk/midjourney-proxy) |
-| [adams549659584/go-proxy-bingai](https://github.com/adams549659584/go-proxy-bingai) | 8,375 | 超过 988 天无代码提交 | [进入取消 Star](https://github.com/adams549659584/go-proxy-bingai) |
+| [AutodeskAILab/Building-GAN](https://github.com/AutodeskAILab/Building-GAN) | 101 | 超过 1647 天无代码提交 | [进入取消 Star](https://github.com/AutodeskAILab/Building-GAN) |
+| [novicezk/midjourney-proxy](https://github.com/novicezk/midjourney-proxy) | 5,374 | 超过 491 天无代码提交 | [进入取消 Star](https://github.com/novicezk/midjourney-proxy) |
+| [adams549659584/go-proxy-bingai](https://github.com/adams549659584/go-proxy-bingai) | 8,370 | 超过 992 天无代码提交 | [进入取消 Star](https://github.com/adams549659584/go-proxy-bingai) |
 | [tryptech/obs-zoom-and-follow](https://github.com/tryptech/obs-zoom-and-follow) | 440 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/tryptech/obs-zoom-and-follow) |
-| [XingangPan/DragGAN](https://github.com/XingangPan/DragGAN) | 35,824 | 超过 929 天无代码提交 | [进入取消 Star](https://github.com/XingangPan/DragGAN) |
-| [lewangdev/faster-whisper-youtube](https://github.com/lewangdev/faster-whisper-youtube) | 557 | 超过 1202 天无代码提交 | [进入取消 Star](https://github.com/lewangdev/faster-whisper-youtube) |
-| [artidoro/qlora](https://github.com/artidoro/qlora) | 11,075 | 超过 906 天无代码提交 | [进入取消 Star](https://github.com/artidoro/qlora) |
+| [XingangPan/DragGAN](https://github.com/XingangPan/DragGAN) | 35,819 | 超过 932 天无代码提交 | [进入取消 Star](https://github.com/XingangPan/DragGAN) |
+| [lewangdev/faster-whisper-youtube](https://github.com/lewangdev/faster-whisper-youtube) | 558 | 超过 1205 天无代码提交 | [进入取消 Star](https://github.com/lewangdev/faster-whisper-youtube) |
+| [artidoro/qlora](https://github.com/artidoro/qlora) | 11,077 | 超过 909 天无代码提交 | [进入取消 Star](https://github.com/artidoro/qlora) |
 | [langgenius/webapp-conversation](https://github.com/langgenius/webapp-conversation) | 1,094 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/langgenius/webapp-conversation) |
-| [3andne/restls](https://github.com/3andne/restls) | 380 | 超过 1124 天无代码提交 | [进入取消 Star](https://github.com/3andne/restls) |
-| [jtsang4/claude-to-chatgpt](https://github.com/jtsang4/claude-to-chatgpt) | 1,296 | 超过 837 天无代码提交 | [进入取消 Star](https://github.com/jtsang4/claude-to-chatgpt) |
-| [yorunning/clash-conf](https://github.com/yorunning/clash-conf) | 104 | 超过 870 天无代码提交 | [进入取消 Star](https://github.com/yorunning/clash-conf) |
+| [3andne/restls](https://github.com/3andne/restls) | 380 | 超过 1128 天无代码提交 | [进入取消 Star](https://github.com/3andne/restls) |
+| [jtsang4/claude-to-chatgpt](https://github.com/jtsang4/claude-to-chatgpt) | 1,296 | 超过 841 天无代码提交 | [进入取消 Star](https://github.com/jtsang4/claude-to-chatgpt) |
+| [yorunning/clash-conf](https://github.com/yorunning/clash-conf) | 104 | 超过 873 天无代码提交 | [进入取消 Star](https://github.com/yorunning/clash-conf) |
 | [svc-develop-team/so-vits-svc](https://github.com/svc-develop-team/so-vits-svc) | 28,013 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/svc-develop-team/so-vits-svc) |
-| [xiaye13579/BBLL](https://github.com/xiaye13579/BBLL) | 17,520 | 超过 644 天无代码提交 | [进入取消 Star](https://github.com/xiaye13579/BBLL) |
-| [camenduru/MiniGPT-4-colab](https://github.com/camenduru/MiniGPT-4-colab) | 120 | 超过 1222 天无代码提交 | [进入取消 Star](https://github.com/camenduru/MiniGPT-4-colab) |
-| [Vision-CAIR/MiniGPT-4](https://github.com/Vision-CAIR/MiniGPT-4) | 25,543 | 超过 822 天无代码提交 | [进入取消 Star](https://github.com/Vision-CAIR/MiniGPT-4) |
-| [acheong08/ChatGPT](https://github.com/acheong08/ChatGPT) | 28,031 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/acheong08/ChatGPT) |
-| [microsoft/JARVIS](https://github.com/microsoft/JARVIS) | 25,835 | 超过 492 天无代码提交 | [进入取消 Star](https://github.com/microsoft/JARVIS) |
-| [choephix/auto-gpt-webui](https://github.com/choephix/auto-gpt-webui) | 116 | 超过 990 天无代码提交 | [进入取消 Star](https://github.com/choephix/auto-gpt-webui) |
-| [facebookresearch/segment-anything](https://github.com/facebookresearch/segment-anything) | 55,220 | 超过 806 天无代码提交 | [进入取消 Star](https://github.com/facebookresearch/segment-anything) |
-| [zai-org/ChatGLM-6B](https://github.com/zai-org/ChatGLM-6B) | 40,815 | 超过 890 天无代码提交 | [进入取消 Star](https://github.com/zai-org/ChatGLM-6B) |
-| [ihciah/shadow-tls](https://github.com/ihciah/shadow-tls) | 2,681 | 超过 587 天无代码提交 | [进入取消 Star](https://github.com/ihciah/shadow-tls) |
-| [jxbbb/ADAPT](https://github.com/jxbbb/ADAPT) | 421 | 超过 905 天无代码提交 | [进入取消 Star](https://github.com/jxbbb/ADAPT) |
-| [mayooear/ai-pdf-chatbot-langchain](https://github.com/mayooear/ai-pdf-chatbot-langchain) | 16,569 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/mayooear/ai-pdf-chatbot-langchain) |
-| [lencx/ChatGPT](https://github.com/lencx/ChatGPT) | 54,697 | 超过 826 天无代码提交 | [进入取消 Star](https://github.com/lencx/ChatGPT) |
-| [nekohasekai/SagerNet](https://github.com/nekohasekai/SagerNet) | 56 | 超过 1789 天无代码提交 | [进入取消 Star](https://github.com/nekohasekai/SagerNet) |
-| [P3TERX/Actions-OpenWrt](https://github.com/P3TERX/Actions-OpenWrt) | 7,599 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/P3TERX/Actions-OpenWrt) |
-| [R86S/R86S-QuickInstaller](https://github.com/R86S/R86S-QuickInstaller) | 64 | 超过 1210 天无代码提交 | [进入取消 Star](https://github.com/R86S/R86S-QuickInstaller) |
-| [WeNeedHome/SummaryOfLoanSuspension](https://github.com/WeNeedHome/SummaryOfLoanSuspension) | 20,302 | 超过 874 天无代码提交 | [进入取消 Star](https://github.com/WeNeedHome/SummaryOfLoanSuspension) |
-| [zanzhz1101/LingMaxDNS](https://github.com/zanzhz1101/LingMaxDNS) | 23 | 超过 1605 天无代码提交 | [进入取消 Star](https://github.com/zanzhz1101/LingMaxDNS) |
-| [IrineSistiana/mosdns-cn](https://github.com/IrineSistiana/mosdns-cn) | 324 | 超过 1646 天无代码提交 | [进入取消 Star](https://github.com/IrineSistiana/mosdns-cn) |
-| [chika0801/Xray-install](https://github.com/chika0801/Xray-install) | 272 | 超过 1098 天无代码提交 | [进入取消 Star](https://github.com/chika0801/Xray-install) |
-| [scutan90/DeepLearning-500-questions](https://github.com/scutan90/DeepLearning-500-questions) | 57,745 | 超过 890 天无代码提交 | [进入取消 Star](https://github.com/scutan90/DeepLearning-500-questions) |
-| [Chikage0o0/Linux-NetSpeed](https://github.com/Chikage0o0/Linux-NetSpeed) | 3,730 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/Chikage0o0/Linux-NetSpeed) |
+| [xiaye13579/BBLL](https://github.com/xiaye13579/BBLL) | 17,515 | 超过 647 天无代码提交 | [进入取消 Star](https://github.com/xiaye13579/BBLL) |
+| [camenduru/MiniGPT-4-colab](https://github.com/camenduru/MiniGPT-4-colab) | 120 | 超过 1225 天无代码提交 | [进入取消 Star](https://github.com/camenduru/MiniGPT-4-colab) |
+| [Vision-CAIR/MiniGPT-4](https://github.com/Vision-CAIR/MiniGPT-4) | 25,537 | 超过 826 天无代码提交 | [进入取消 Star](https://github.com/Vision-CAIR/MiniGPT-4) |
+| [acheong08/ChatGPT](https://github.com/acheong08/ChatGPT) | 28,030 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/acheong08/ChatGPT) |
+| [microsoft/JARVIS](https://github.com/microsoft/JARVIS) | 25,861 | 超过 495 天无代码提交 | [进入取消 Star](https://github.com/microsoft/JARVIS) |
+| [choephix/auto-gpt-webui](https://github.com/choephix/auto-gpt-webui) | 116 | 超过 993 天无代码提交 | [进入取消 Star](https://github.com/choephix/auto-gpt-webui) |
+| [facebookresearch/segment-anything](https://github.com/facebookresearch/segment-anything) | 55,226 | 超过 809 天无代码提交 | [进入取消 Star](https://github.com/facebookresearch/segment-anything) |
+| [zai-org/ChatGLM-6B](https://github.com/zai-org/ChatGLM-6B) | 40,809 | 超过 893 天无代码提交 | [进入取消 Star](https://github.com/zai-org/ChatGLM-6B) |
+| [ihciah/shadow-tls](https://github.com/ihciah/shadow-tls) | 2,680 | 超过 590 天无代码提交 | [进入取消 Star](https://github.com/ihciah/shadow-tls) |
+| [jxbbb/ADAPT](https://github.com/jxbbb/ADAPT) | 421 | 超过 909 天无代码提交 | [进入取消 Star](https://github.com/jxbbb/ADAPT) |
+| [mayooear/ai-pdf-chatbot-langchain](https://github.com/mayooear/ai-pdf-chatbot-langchain) | 16,570 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/mayooear/ai-pdf-chatbot-langchain) |
+| [lencx/ChatGPT](https://github.com/lencx/ChatGPT) | 54,696 | 超过 829 天无代码提交 | [进入取消 Star](https://github.com/lencx/ChatGPT) |
+| [nekohasekai/SagerNet](https://github.com/nekohasekai/SagerNet) | 56 | 超过 1792 天无代码提交 | [进入取消 Star](https://github.com/nekohasekai/SagerNet) |
+| [P3TERX/Actions-OpenWrt](https://github.com/P3TERX/Actions-OpenWrt) | 7,598 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/P3TERX/Actions-OpenWrt) |
+| [R86S/R86S-QuickInstaller](https://github.com/R86S/R86S-QuickInstaller) | 64 | 超过 1213 天无代码提交 | [进入取消 Star](https://github.com/R86S/R86S-QuickInstaller) |
+| [WeNeedHome/SummaryOfLoanSuspension](https://github.com/WeNeedHome/SummaryOfLoanSuspension) | 20,300 | 超过 877 天无代码提交 | [进入取消 Star](https://github.com/WeNeedHome/SummaryOfLoanSuspension) |
+| [zanzhz1101/LingMaxDNS](https://github.com/zanzhz1101/LingMaxDNS) | 23 | 超过 1608 天无代码提交 | [进入取消 Star](https://github.com/zanzhz1101/LingMaxDNS) |
+| [IrineSistiana/mosdns-cn](https://github.com/IrineSistiana/mosdns-cn) | 324 | 超过 1649 天无代码提交 | [进入取消 Star](https://github.com/IrineSistiana/mosdns-cn) |
+| [chika0801/Xray-install](https://github.com/chika0801/Xray-install) | 272 | 超过 1101 天无代码提交 | [进入取消 Star](https://github.com/chika0801/Xray-install) |
+| [scutan90/DeepLearning-500-questions](https://github.com/scutan90/DeepLearning-500-questions) | 57,750 | 超过 893 天无代码提交 | [进入取消 Star](https://github.com/scutan90/DeepLearning-500-questions) |
+| [Chikage0o0/Linux-NetSpeed](https://github.com/Chikage0o0/Linux-NetSpeed) | 3,729 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/Chikage0o0/Linux-NetSpeed) |
 | [KFERMercer/OpenWrt-CI](https://github.com/KFERMercer/OpenWrt-CI) | 1,402 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/KFERMercer/OpenWrt-CI) |
-| [qTox/qTox](https://github.com/qTox/qTox) | 4,971 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/qTox/qTox) |
-| [quericy/one-key-ikev2-vpn](https://github.com/quericy/one-key-ikev2-vpn) | 2,104 | 超过 2208 天无代码提交 | [进入取消 Star](https://github.com/quericy/one-key-ikev2-vpn) |
-| [riverscn/openwrt-iptvhelper](https://github.com/riverscn/openwrt-iptvhelper) | 371 | 超过 1925 天无代码提交 | [进入取消 Star](https://github.com/riverscn/openwrt-iptvhelper) |
-| [frainzy1477/luci-app-clash](https://github.com/frainzy1477/luci-app-clash) | 1,620 | 超过 1715 天无代码提交 | [进入取消 Star](https://github.com/frainzy1477/luci-app-clash) |
-| [Sanster/IOPaint](https://github.com/Sanster/IOPaint) | 23,285 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/Sanster/IOPaint) |
-| [LANDrop/LANDrop](https://github.com/LANDrop/LANDrop) | 6,000 | 超过 842 天无代码提交 | [进入取消 Star](https://github.com/LANDrop/LANDrop) |
+| [qTox/qTox](https://github.com/qTox/qTox) | 4,972 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/qTox/qTox) |
+| [quericy/one-key-ikev2-vpn](https://github.com/quericy/one-key-ikev2-vpn) | 2,104 | 超过 2212 天无代码提交 | [进入取消 Star](https://github.com/quericy/one-key-ikev2-vpn) |
+| [riverscn/openwrt-iptvhelper](https://github.com/riverscn/openwrt-iptvhelper) | 371 | 超过 1928 天无代码提交 | [进入取消 Star](https://github.com/riverscn/openwrt-iptvhelper) |
+| [frainzy1477/luci-app-clash](https://github.com/frainzy1477/luci-app-clash) | 1,619 | 超过 1718 天无代码提交 | [进入取消 Star](https://github.com/frainzy1477/luci-app-clash) |
+| [Sanster/IOPaint](https://github.com/Sanster/IOPaint) | 23,284 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/Sanster/IOPaint) |
+| [LANDrop/LANDrop](https://github.com/LANDrop/LANDrop) | 6,000 | 超过 845 天无代码提交 | [进入取消 Star](https://github.com/LANDrop/LANDrop) |
 | [saveweb/review-2021](https://github.com/saveweb/review-2021) | 754 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/saveweb/review-2021) |
-| [iranee/qnap-aliyunpan-webdav](https://github.com/iranee/qnap-aliyunpan-webdav) | 272 | 超过 1517 天无代码提交 | [进入取消 Star](https://github.com/iranee/qnap-aliyunpan-webdav) |
-| [haoel/haoel.github.io](https://github.com/haoel/haoel.github.io) | 13,088 | 超过 1302 天无代码提交 | [进入取消 Star](https://github.com/haoel/haoel.github.io) |
-| [tindy2013/stairspeedtest-reborn](https://github.com/tindy2013/stairspeedtest-reborn) | 3,815 | 超过 1274 天无代码提交 | [进入取消 Star](https://github.com/tindy2013/stairspeedtest-reborn) |
+| [iranee/qnap-aliyunpan-webdav](https://github.com/iranee/qnap-aliyunpan-webdav) | 272 | 超过 1520 天无代码提交 | [进入取消 Star](https://github.com/iranee/qnap-aliyunpan-webdav) |
+| [haoel/haoel.github.io](https://github.com/haoel/haoel.github.io) | 13,089 | 超过 1305 天无代码提交 | [进入取消 Star](https://github.com/haoel/haoel.github.io) |
+| [tindy2013/stairspeedtest-reborn](https://github.com/tindy2013/stairspeedtest-reborn) | 3,814 | 超过 1277 天无代码提交 | [进入取消 Star](https://github.com/tindy2013/stairspeedtest-reborn) |
 | [P3TERX/warp.sh](https://github.com/P3TERX/warp.sh) | 3,913 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/P3TERX/warp.sh) |
-| [TheMRLL/WinXray](https://github.com/TheMRLL/WinXray) | 2,783 | 超过 1011 天无代码提交 | [进入取消 Star](https://github.com/TheMRLL/WinXray) |
-| [Mikubill/cowtransfer-uploader](https://github.com/Mikubill/cowtransfer-uploader) | 447 | 超过 1757 天无代码提交 | [进入取消 Star](https://github.com/Mikubill/cowtransfer-uploader) |
-| [281677160/build-actions](https://github.com/281677160/build-actions) | 388 | 超过 493 天无代码提交 | [进入取消 Star](https://github.com/281677160/build-actions) |
-| [vaxilu/x-ui](https://github.com/vaxilu/x-ui) | 19,064 | 超过 836 天无代码提交 | [进入取消 Star](https://github.com/vaxilu/x-ui) |
-| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | 37,896 | 超过 849 天无代码提交 | [进入取消 Star](https://github.com/xinntao/Real-ESRGAN) |
-| [zu1k/proxypool](https://github.com/zu1k/proxypool) | 4,039 | 超过 1333 天无代码提交 | [进入取消 Star](https://github.com/zu1k/proxypool) |
-| [TachibanaYoshino/AnimeGAN](https://github.com/TachibanaYoshino/AnimeGAN) | 4,613 | 超过 1583 天无代码提交 | [进入取消 Star](https://github.com/TachibanaYoshino/AnimeGAN) |
-| [yuanzhoulvpi2017/tiny_python](https://github.com/yuanzhoulvpi2017/tiny_python) | 173 | 超过 1397 天无代码提交 | [进入取消 Star](https://github.com/yuanzhoulvpi2017/tiny_python) |
+| [TheMRLL/WinXray](https://github.com/TheMRLL/WinXray) | 2,782 | 超过 1014 天无代码提交 | [进入取消 Star](https://github.com/TheMRLL/WinXray) |
+| [Mikubill/cowtransfer-uploader](https://github.com/Mikubill/cowtransfer-uploader) | 447 | 超过 1761 天无代码提交 | [进入取消 Star](https://github.com/Mikubill/cowtransfer-uploader) |
+| [281677160/build-actions](https://github.com/281677160/build-actions) | 388 | 超过 496 天无代码提交 | [进入取消 Star](https://github.com/281677160/build-actions) |
+| [vaxilu/x-ui](https://github.com/vaxilu/x-ui) | 19,063 | 超过 839 天无代码提交 | [进入取消 Star](https://github.com/vaxilu/x-ui) |
+| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | 38,010 | 超过 852 天无代码提交 | [进入取消 Star](https://github.com/xinntao/Real-ESRGAN) |
+| [zu1k/proxypool](https://github.com/zu1k/proxypool) | 4,038 | 超过 1336 天无代码提交 | [进入取消 Star](https://github.com/zu1k/proxypool) |
+| [TachibanaYoshino/AnimeGAN](https://github.com/TachibanaYoshino/AnimeGAN) | 4,614 | 超过 1586 天无代码提交 | [进入取消 Star](https://github.com/TachibanaYoshino/AnimeGAN) |
+| [yuanzhoulvpi2017/tiny_python](https://github.com/yuanzhoulvpi2017/tiny_python) | 173 | 超过 1401 天无代码提交 | [进入取消 Star](https://github.com/yuanzhoulvpi2017/tiny_python) |
 | [haiibo/OpenWrt](https://github.com/haiibo/OpenWrt) | 3,157 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/haiibo/OpenWrt) |
 | [VergilGao/openwrt-packages](https://github.com/VergilGao/openwrt-packages) | 11 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/VergilGao/openwrt-packages) |
 | [VergilGao/openwrt-compiler](https://github.com/VergilGao/openwrt-compiler) | 13 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/VergilGao/openwrt-compiler) |
-| [OpenELEC/OpenELEC.tv](https://github.com/OpenELEC/OpenELEC.tv) | 1,621 | 超过 3379 天无代码提交 | [进入取消 Star](https://github.com/OpenELEC/OpenELEC.tv) |
-| [github/copilot-docs](https://github.com/github/copilot-docs) | 23,139 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/github/copilot-docs) |
-| [Kiougar/luci-wrtbwmon](https://github.com/Kiougar/luci-wrtbwmon) | 355 | 超过 1897 天无代码提交 | [进入取消 Star](https://github.com/Kiougar/luci-wrtbwmon) |
-| [EtherDream/jsproxy](https://github.com/EtherDream/jsproxy) | 9,313 | 超过 977 天无代码提交 | [进入取消 Star](https://github.com/EtherDream/jsproxy) |
-| [cheat-engine/cheat-engine](https://github.com/cheat-engine/cheat-engine) | 19,568 | 超过 594 天无代码提交 | [进入取消 Star](https://github.com/cheat-engine/cheat-engine) |
-| [ffffffff0x/Dork-Admin](https://github.com/ffffffff0x/Dork-Admin) | 1,911 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/ffffffff0x/Dork-Admin) |
-| [ffffffff0x/Digital-Privacy](https://github.com/ffffffff0x/Digital-Privacy) | 4,933 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/ffffffff0x/Digital-Privacy) |
-| [Autodesk/civilconnection](https://github.com/Autodesk/civilconnection) | 122 | 超过 1463 天无代码提交 | [进入取消 Star](https://github.com/Autodesk/civilconnection) |
-| [0xHJK/CleanApps](https://github.com/0xHJK/CleanApps) | 165 | 超过 1929 天无代码提交 | [进入取消 Star](https://github.com/0xHJK/CleanApps) |
-| [KANIKIG/Multi-EasyGost](https://github.com/KANIKIG/Multi-EasyGost) | 1,936 | 超过 977 天无代码提交 | [进入取消 Star](https://github.com/KANIKIG/Multi-EasyGost) |
-| [Kurokosama/AutoBuild-OpenWRT](https://github.com/Kurokosama/AutoBuild-OpenWRT) | 88 | 超过 1616 天无代码提交 | [进入取消 Star](https://github.com/Kurokosama/AutoBuild-OpenWRT) |
+| [OpenELEC/OpenELEC.tv](https://github.com/OpenELEC/OpenELEC.tv) | 1,621 | 超过 3383 天无代码提交 | [进入取消 Star](https://github.com/OpenELEC/OpenELEC.tv) |
+| [github/copilot-docs](https://github.com/github/copilot-docs) | 23,136 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/github/copilot-docs) |
+| [Kiougar/luci-wrtbwmon](https://github.com/Kiougar/luci-wrtbwmon) | 355 | 超过 1900 天无代码提交 | [进入取消 Star](https://github.com/Kiougar/luci-wrtbwmon) |
+| [EtherDream/jsproxy](https://github.com/EtherDream/jsproxy) | 9,312 | 超过 980 天无代码提交 | [进入取消 Star](https://github.com/EtherDream/jsproxy) |
+| [cheat-engine/cheat-engine](https://github.com/cheat-engine/cheat-engine) | 19,578 | 超过 597 天无代码提交 | [进入取消 Star](https://github.com/cheat-engine/cheat-engine) |
+| [ffffffff0x/Dork-Admin](https://github.com/ffffffff0x/Dork-Admin) | 1,912 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/ffffffff0x/Dork-Admin) |
+| [ffffffff0x/Digital-Privacy](https://github.com/ffffffff0x/Digital-Privacy) | 4,934 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/ffffffff0x/Digital-Privacy) |
+| [Autodesk/civilconnection](https://github.com/Autodesk/civilconnection) | 122 | 超过 1466 天无代码提交 | [进入取消 Star](https://github.com/Autodesk/civilconnection) |
+| [0xHJK/CleanApps](https://github.com/0xHJK/CleanApps) | 165 | 超过 1932 天无代码提交 | [进入取消 Star](https://github.com/0xHJK/CleanApps) |
+| [KANIKIG/Multi-EasyGost](https://github.com/KANIKIG/Multi-EasyGost) | 1,936 | 超过 980 天无代码提交 | [进入取消 Star](https://github.com/KANIKIG/Multi-EasyGost) |
+| [Kurokosama/AutoBuild-OpenWRT](https://github.com/Kurokosama/AutoBuild-OpenWRT) | 88 | 超过 1619 天无代码提交 | [进入取消 Star](https://github.com/Kurokosama/AutoBuild-OpenWRT) |
 | [differentrain/DeletionTool](https://github.com/differentrain/DeletionTool) | 94 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/differentrain/DeletionTool) |
-| [hideuvpn/android-google-play-store](https://github.com/hideuvpn/android-google-play-store) | 3,724 | 超过 1598 天无代码提交 | [进入取消 Star](https://github.com/hideuvpn/android-google-play-store) |
+| [hideuvpn/android-google-play-store](https://github.com/hideuvpn/android-google-play-store) | 3,732 | 超过 1601 天无代码提交 | [进入取消 Star](https://github.com/hideuvpn/android-google-play-store) |
 | [XJP-GIT/AntiZhaPian](https://github.com/XJP-GIT/AntiZhaPian) | 3,159 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/XJP-GIT/AntiZhaPian) |
-| [jerrykuku/luci-app-ttnode](https://github.com/jerrykuku/luci-app-ttnode) | 89 | 超过 1774 天无代码提交 | [进入取消 Star](https://github.com/jerrykuku/luci-app-ttnode) |
-| [KevinSHIT/NaiveSharp](https://github.com/KevinSHIT/NaiveSharp) | 97 | 超过 2219 天无代码提交 | [进入取消 Star](https://github.com/KevinSHIT/NaiveSharp) |
-| [prasmussen/gdrive](https://github.com/prasmussen/gdrive) | 8,936 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/prasmussen/gdrive) |
-| [tostercx/GTAO_Booster_PoC](https://github.com/tostercx/GTAO_Booster_PoC) | 2,861 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/tostercx/GTAO_Booster_PoC) |
-| [ilxp/luci-app-ikoolproxy](https://github.com/ilxp/luci-app-ikoolproxy) | 501 | 超过 629 天无代码提交 | [进入取消 Star](https://github.com/ilxp/luci-app-ikoolproxy) |
-| [kiddin9/luci-app-dnsfilter](https://github.com/kiddin9/luci-app-dnsfilter) | 123 | 超过 662 天无代码提交 | [进入取消 Star](https://github.com/kiddin9/luci-app-dnsfilter) |
+| [jerrykuku/luci-app-ttnode](https://github.com/jerrykuku/luci-app-ttnode) | 89 | 超过 1777 天无代码提交 | [进入取消 Star](https://github.com/jerrykuku/luci-app-ttnode) |
+| [KevinSHIT/NaiveSharp](https://github.com/KevinSHIT/NaiveSharp) | 97 | 超过 2222 天无代码提交 | [进入取消 Star](https://github.com/KevinSHIT/NaiveSharp) |
+| [prasmussen/gdrive](https://github.com/prasmussen/gdrive) | 8,935 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/prasmussen/gdrive) |
+| [tostercx/GTAO_Booster_PoC](https://github.com/tostercx/GTAO_Booster_PoC) | 2,859 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/tostercx/GTAO_Booster_PoC) |
+| [ilxp/luci-app-ikoolproxy](https://github.com/ilxp/luci-app-ikoolproxy) | 501 | 超过 632 天无代码提交 | [进入取消 Star](https://github.com/ilxp/luci-app-ikoolproxy) |
+| [kiddin9/luci-app-dnsfilter](https://github.com/kiddin9/luci-app-dnsfilter) | 123 | 超过 666 天无代码提交 | [进入取消 Star](https://github.com/kiddin9/luci-app-dnsfilter) |
 | [h31105/deployX.sh](https://github.com/h31105/deployX.sh) | 416 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/h31105/deployX.sh) |
-| [jerrykuku/openwrt-package](https://github.com/jerrykuku/openwrt-package) | 147 | 超过 1126 天无代码提交 | [进入取消 Star](https://github.com/jerrykuku/openwrt-package) |
-| [frainzy1477/luci-app-trojan](https://github.com/frainzy1477/luci-app-trojan) | 120 | 超过 2033 天无代码提交 | [进入取消 Star](https://github.com/frainzy1477/luci-app-trojan) |
-| [atrandys/xray](https://github.com/atrandys/xray) | 88 | 超过 1741 天无代码提交 | [进入取消 Star](https://github.com/atrandys/xray) |
-| [v2board/v2board](https://github.com/v2board/v2board) | 5,067 | 超过 990 天无代码提交 | [进入取消 Star](https://github.com/v2board/v2board) |
-| [ShadowsocksR-Live/iShadowsocksR](https://github.com/ShadowsocksR-Live/iShadowsocksR) | 601 | 超过 948 天无代码提交 | [进入取消 Star](https://github.com/ShadowsocksR-Live/iShadowsocksR) |
-| [SuperNG6/Aria2-Trackers](https://github.com/SuperNG6/Aria2-Trackers) | 308 | 超过 2140 天无代码提交 | [进入取消 Star](https://github.com/SuperNG6/Aria2-Trackers) |
-| [kakaruoterl/vless_install](https://github.com/kakaruoterl/vless_install) | 29 | 超过 2297 天无代码提交 | [进入取消 Star](https://github.com/kakaruoterl/vless_install) |
-| [stupidloud/nanopi-openwrt](https://github.com/stupidloud/nanopi-openwrt) | 5,505 | 超过 961 天无代码提交 | [进入取消 Star](https://github.com/stupidloud/nanopi-openwrt) |
-| [atrandys/trojan](https://github.com/atrandys/trojan) | 1,055 | 超过 1330 天无代码提交 | [进入取消 Star](https://github.com/atrandys/trojan) |
-| [programthink/zhao](https://github.com/programthink/zhao) | 14,185 | 超过 1950 天无代码提交 | [进入取消 Star](https://github.com/programthink/zhao) |
-| [RPRX/v2ray-vless](https://github.com/RPRX/v2ray-vless) | 389 | 超过 1376 天无代码提交 | [进入取消 Star](https://github.com/RPRX/v2ray-vless) |
+| [jerrykuku/openwrt-package](https://github.com/jerrykuku/openwrt-package) | 147 | 超过 1129 天无代码提交 | [进入取消 Star](https://github.com/jerrykuku/openwrt-package) |
+| [frainzy1477/luci-app-trojan](https://github.com/frainzy1477/luci-app-trojan) | 120 | 超过 2036 天无代码提交 | [进入取消 Star](https://github.com/frainzy1477/luci-app-trojan) |
+| [atrandys/xray](https://github.com/atrandys/xray) | 88 | 超过 1744 天无代码提交 | [进入取消 Star](https://github.com/atrandys/xray) |
+| [v2board/v2board](https://github.com/v2board/v2board) | 5,067 | 超过 993 天无代码提交 | [进入取消 Star](https://github.com/v2board/v2board) |
+| [ShadowsocksR-Live/iShadowsocksR](https://github.com/ShadowsocksR-Live/iShadowsocksR) | 600 | 超过 951 天无代码提交 | [进入取消 Star](https://github.com/ShadowsocksR-Live/iShadowsocksR) |
+| [SuperNG6/Aria2-Trackers](https://github.com/SuperNG6/Aria2-Trackers) | 308 | 超过 2143 天无代码提交 | [进入取消 Star](https://github.com/SuperNG6/Aria2-Trackers) |
+| [kakaruoterl/vless_install](https://github.com/kakaruoterl/vless_install) | 29 | 超过 2300 天无代码提交 | [进入取消 Star](https://github.com/kakaruoterl/vless_install) |
+| [stupidloud/nanopi-openwrt](https://github.com/stupidloud/nanopi-openwrt) | 5,502 | 超过 964 天无代码提交 | [进入取消 Star](https://github.com/stupidloud/nanopi-openwrt) |
+| [atrandys/trojan](https://github.com/atrandys/trojan) | 1,055 | 超过 1333 天无代码提交 | [进入取消 Star](https://github.com/atrandys/trojan) |
+| [programthink/zhao](https://github.com/programthink/zhao) | 14,187 | 超过 1953 天无代码提交 | [进入取消 Star](https://github.com/programthink/zhao) |
+| [RPRX/v2ray-vless](https://github.com/RPRX/v2ray-vless) | 389 | 超过 1379 天无代码提交 | [进入取消 Star](https://github.com/RPRX/v2ray-vless) |
 | [h2y/Shadowrocket-ADBlock-Rules](https://github.com/h2y/Shadowrocket-ADBlock-Rules) | 16,733 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/h2y/Shadowrocket-ADBlock-Rules) |
-| [p4gefau1t/trojan-go](https://github.com/p4gefau1t/trojan-go) | 8,384 | 超过 872 天无代码提交 | [进入取消 Star](https://github.com/p4gefau1t/trojan-go) |
-| [Jrohy/trojan](https://github.com/Jrohy/trojan) | 5,620 | 超过 963 天无代码提交 | [进入取消 Star](https://github.com/Jrohy/trojan) |
-| [mellow-io/mellow](https://github.com/mellow-io/mellow) | 3,534 | 超过 1454 天无代码提交 | [进入取消 Star](https://github.com/mellow-io/mellow) |
-| [Dawneng/luci-theme-atmaterial](https://github.com/Dawneng/luci-theme-atmaterial) | 11 | 超过 1506 天无代码提交 | [进入取消 Star](https://github.com/Dawneng/luci-theme-atmaterial) |
-| [trojan-gfw/igniter](https://github.com/trojan-gfw/igniter) | 3,270 | 超过 1103 天无代码提交 | [进入取消 Star](https://github.com/trojan-gfw/igniter) |
-| [openwrt-develop/luci-theme-atmaterial](https://github.com/openwrt-develop/luci-theme-atmaterial) | 68 | 超过 2451 天无代码提交 | [进入取消 Star](https://github.com/openwrt-develop/luci-theme-atmaterial) |
-| [trojan-gfw/trojan-quickstart](https://github.com/trojan-gfw/trojan-quickstart) | 243 | 超过 2052 天无代码提交 | [进入取消 Star](https://github.com/trojan-gfw/trojan-quickstart) |
-| [FunctionClub/ZBench](https://github.com/FunctionClub/ZBench) | 1,169 | 超过 2083 天无代码提交 | [进入取消 Star](https://github.com/FunctionClub/ZBench) |
-| [veekxt/v2ray-template](https://github.com/veekxt/v2ray-template) | 747 | 超过 2295 天无代码提交 | [进入取消 Star](https://github.com/veekxt/v2ray-template) |
-| [HMBSbige/ShadowsocksR-Windows](https://github.com/HMBSbige/ShadowsocksR-Windows) | 6,883 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/HMBSbige/ShadowsocksR-Windows) |
-| [trojan-gfw/trojan](https://github.com/trojan-gfw/trojan) | 19,752 | 超过 834 天无代码提交 | [进入取消 Star](https://github.com/trojan-gfw/trojan) |
+| [p4gefau1t/trojan-go](https://github.com/p4gefau1t/trojan-go) | 8,381 | 超过 876 天无代码提交 | [进入取消 Star](https://github.com/p4gefau1t/trojan-go) |
+| [Jrohy/trojan](https://github.com/Jrohy/trojan) | 5,618 | 超过 966 天无代码提交 | [进入取消 Star](https://github.com/Jrohy/trojan) |
+| [mellow-io/mellow](https://github.com/mellow-io/mellow) | 3,533 | 超过 1457 天无代码提交 | [进入取消 Star](https://github.com/mellow-io/mellow) |
+| [Dawneng/luci-theme-atmaterial](https://github.com/Dawneng/luci-theme-atmaterial) | 11 | 超过 1509 天无代码提交 | [进入取消 Star](https://github.com/Dawneng/luci-theme-atmaterial) |
+| [trojan-gfw/igniter](https://github.com/trojan-gfw/igniter) | 3,270 | 超过 1106 天无代码提交 | [进入取消 Star](https://github.com/trojan-gfw/igniter) |
+| [openwrt-develop/luci-theme-atmaterial](https://github.com/openwrt-develop/luci-theme-atmaterial) | 68 | 超过 2454 天无代码提交 | [进入取消 Star](https://github.com/openwrt-develop/luci-theme-atmaterial) |
+| [trojan-gfw/trojan-quickstart](https://github.com/trojan-gfw/trojan-quickstart) | 243 | 超过 2055 天无代码提交 | [进入取消 Star](https://github.com/trojan-gfw/trojan-quickstart) |
+| [FunctionClub/ZBench](https://github.com/FunctionClub/ZBench) | 1,169 | 超过 2086 天无代码提交 | [进入取消 Star](https://github.com/FunctionClub/ZBench) |
+| [veekxt/v2ray-template](https://github.com/veekxt/v2ray-template) | 747 | 超过 2298 天无代码提交 | [进入取消 Star](https://github.com/veekxt/v2ray-template) |
+| [HMBSbige/ShadowsocksR-Windows](https://github.com/HMBSbige/ShadowsocksR-Windows) | 6,879 | 作者已正式归档 (Archived) | [进入取消 Star](https://github.com/HMBSbige/ShadowsocksR-Windows) |
+| [trojan-gfw/trojan](https://github.com/trojan-gfw/trojan) | 19,750 | 超过 838 天无代码提交 | [进入取消 Star](https://github.com/trojan-gfw/trojan) |
 </details>
